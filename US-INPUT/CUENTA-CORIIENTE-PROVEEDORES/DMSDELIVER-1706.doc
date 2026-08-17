@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#DMSDELIVER-1706] Edición y Eliminación de Cuenta Corriente de proveedores</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://devactiva.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <b><a id="parent_issue_summary" href="https://devactiva.atlassian.net/browse/DMSDELIVER-1703">Cuenta Corriente de Proveedores</a></b>
+                <span style="font-size: 9px">(<a id="parent_issue_key" href="https://devactiva.atlassian.net/browse/DMSDELIVER-1703">DMSDELIVER-1703</a>)</span>
+                <h3 class="formtitle"><img src="https://devactiva.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
+                        [DMSDELIVER-1706]&nbsp;<a href="https://devactiva.atlassian.net/browse/DMSDELIVER-1706">Edición y Eliminación de Cuenta Corriente de proveedores</a>
+            <span class="subText">
+               Creada: 01/jul/26                   &nbsp;Actualizada: 23/jul/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Estado:</b></td>
+        <td width="80%">Ready To Develop</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Proyecto:</b></td>
+        <td width="80%"><a href="https://devactiva.atlassian.net/secure/BrowseProject.jspa?id=10005">DMS Delivery</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Componentes:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones afectadas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones corregidas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+    
+            <td width="20%"><b>Principal:</b></td>
+        <td width="80%"><a href="https://devactiva.atlassian.net/browse/DMSDELIVER-1703">Cuenta Corriente de Proveedores</a></td>
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Tipo:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Historia
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Prioridad:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                Medium
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Informador:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:c4a92e9d-a7e8-4ae8-85ac-dea5a675e8ce"
+                id="word_reporter_712020:c4a92e9d-a7e8-4ae8-85ac-dea5a675e8ce"
+                href="https://devactiva.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3Ac4a92e9d-a7e8-4ae8-85ac-dea5a675e8ce">
+                    Clara Gómez Arca
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Persona asignada:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:f1855dbb-b0c5-48b2-af64-8f33f760303e"
+                id="word_assignee_712020:f1855dbb-b0c5-48b2-af64-8f33f760303e"
+                href="https://devactiva.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3Af1855dbb-b0c5-48b2-af64-8f33f760303e">
+                    Pablo M. Vaccarezza
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolución:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Sin resolver
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Etiquetas:</b>
+        </td>
+        <td id="labels-43269-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            Ninguno
+                    </td>
+    </tr>
+    
+    	<tr>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Desconocido
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Tiempo Trabajado:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Desconocido
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Estimación original:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Desconocido
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+                <tr>
+            <td bgcolor="#f0f0f0" width=20% valign=top>
+                <b>Adjuntos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top">
+                                    <img src="https://devactiva.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20260723-185137.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://devactiva.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20260723-185213.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://devactiva.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="Archivo PNG">
+                    image-20260723-185157.png &nbsp;&nbsp;&nbsp;
+                            </td>
+        </tr>
+        
+    
+
+
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-43269-value" class="value" bgcolor="#ffffff" width="80%"></td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Descripción</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <p><b>Como</b> Usuario</p>
+
+<p><b>Quiero</b> editar o eliminar una Cuenta Corriente</p>
+
+<p><b>Para</b> actualizar la definición de la misma</p>
+
+
+
+<p><ins><b>Criterios de Aceptación</b></ins>:</p>
+
+<p><b>C1</b>: Desde el <a href="https://devactiva.atlassian.net/browse/DMSDELIVER-1705" class="external-link" rel="nofollow noreferrer">listado de Cuenta Corriente de Proveedores</a>, se debe permitir editar o eliminar una Cuenta Corriente.</p>
+
+<p><b>C2</b>: En la Edición de las Cuentas Corrientes, de debe permitir modificar los datos: Nombre de SubCuenta, Estado, Fecha de Baja/Suspensión, Motivo Baja/Suspensión.</p>
+
+<p><b>C3</b>: Si algunos los campos Nombre de SubCuenta o Estado no está informado, no se debe permitir guardar los cambios en la Cuenta Corriente.</p>
+
+<p><b>C4</b>: Si el usuario indica Estado = Baja o Estado = Suspendida, entonces los campos “Fecha de Baja/Suspensión” y “Motivo Baja/Suspensión” son obligatorios.</p>
+
+<p><b>C5</b>: Si el usuario indica “Fecha de Baja/Suspensión”, se deberá validar que la “Fecha de Baja/Suspensión” sea mayor o igual al dato informado en “Fecha de Alta”.</p>
+
+<p><b>C6</b>: Si, desde el listado de Cuentas Corrientes de Proveedores, el usuario decide la eliminación se deberá validar que la Cuenta Corriente no tenga Saldo pendiente.</p>
+
+<ul>
+	<li>En el caso que cuente con saldo pendiente, no se debe permitir su eliminación y se debe presentar un mensaje claro al usuario para advertir esta situación</li>
+	<li>En el caso que no cuente con saldo pendiente, se debe pedir confirmación de la eliminación antes de avanzar. Esta eliminación es solo lógica, para evitar perder relación con información o movimientos anteriores.</li>
+</ul>
+
+
+<p><b>C7</b>: Una Cuenta Corriente Eliminada, cambia su estado a “Eliminada” y deja de ser suceptible de edición.</p>
+
+<p><b>C8</b>: En cada movimiento de la Cuenta Corriente (edición o eliminación) se debe dejar registro del usuario y la fecha.</p>
+
+<p><b>C9</b>: Tanto la edición como la eliminación, solo estarán disponibles para Cuentas Corrientes cuyo estado sea diferente de “Eliminada”.</p>
+
+<p><span class="image-wrap" style=""><img src="https://devactiva.atlassian.net/rest/api/3/attachment/content/54002" alt="image-20260723-185137.png" width="1212" style="border: 0px solid black" /></span></p>
+
+<p><span class="image-wrap" style=""><img src="https://devactiva.atlassian.net/rest/api/3/attachment/content/54004" alt="image-20260723-185157.png" width="1197" style="border: 0px solid black" /></span></p>
+
+<p><span class="image-wrap" style=""><img src="https://devactiva.atlassian.net/rest/api/3/attachment/content/54003" alt="image-20260723-185213.png" width="1205" style="border: 0px solid black" /></span></p>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generado a las Mon Aug 17 19:28:30 UTC 2026 por manuel.contrera usando JIRA 1001.0.0-SNAPSHOT#100293-rev:56412dadeaf927dd37709c84cb8df7dee7ac7123.
+
+</body>
+</html>

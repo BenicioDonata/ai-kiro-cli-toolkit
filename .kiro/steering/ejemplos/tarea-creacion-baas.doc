@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#DEV-4054] L3 - Como desarrollador BE debo crear el BAAS para la gestión de Trabajos de Taller</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://devactiva.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <b><a id="parent_issue_summary" href="https://devactiva.atlassian.net/browse/DEV-4051">Maestro Trabajo de  taller</a></b>
+                <span style="font-size: 9px">(<a id="parent_issue_key" href="https://devactiva.atlassian.net/browse/DEV-4051">DEV-4051</a>)</span>
+                <h3 class="formtitle"><img src="https://devactiva.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
+                        [DEV-4054]&nbsp;<a href="https://devactiva.atlassian.net/browse/DEV-4054">L3 - Como desarrollador BE debo crear el BAAS para la gestión de Trabajos de Taller</a>
+            <span class="subText">
+               Creada: 31/jul/26                   &nbsp;Actualizada: 20/ago/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Estado:</b></td>
+        <td width="80%">En curso</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Proyecto:</b></td>
+        <td width="80%"><a href="https://devactiva.atlassian.net/secure/BrowseProject.jspa?id=10204">Dev</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Componentes:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones afectadas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones corregidas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+    
+            <td width="20%"><b>Principal:</b></td>
+        <td width="80%"><a href="https://devactiva.atlassian.net/browse/DEV-4051">Maestro Trabajo de  taller</a></td>
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Tipo:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Subtask
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Prioridad:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                Medium
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Informador:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:3ad9d631-5ff4-4a71-8d9c-2077331377f7"
+                id="word_reporter_712020:3ad9d631-5ff4-4a71-8d9c-2077331377f7"
+                href="https://devactiva.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A3ad9d631-5ff4-4a71-8d9c-2077331377f7">
+                    manuel.contrera
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Persona asignada:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:7e6df1df-7bdc-4c31-92e0-b7a6a730eda7"
+                id="word_assignee_712020:7e6df1df-7bdc-4c31-92e0-b7a6a730eda7"
+                href="https://devactiva.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A7e6df1df-7bdc-4c31-92e0-b7a6a730eda7">
+                    Silvio Arcich
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolución:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Sin resolver
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Etiquetas:</b>
+        </td>
+        <td id="labels-43762-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            Ninguno
+                    </td>
+    </tr>
+    
+    	<tr>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            4 hours
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Tiempo Trabajado:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Desconocido
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Estimación original:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            4 hours
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+        
+            <tr>
+            <td bgcolor="#f0f0f0" width="20%" valign="top">
+                <b>Enlaces de incidencias:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" class="noPadding">
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" class="blank">
+                                            <tr>
+                            <td colspan="4" bgcolor="#f0f0f0">
+                                <b>Blocks</b><br/>
+                            </td>
+                        </tr>
+                                    <tr>
+            <td>
+                blocks
+            </td>
+            <td>
+                <a href="https://devactiva.atlassian.net/browse/DEV-4060">
+                     DEV-4060                 </a>
+            </td>
+            <td>
+                L5 - Implementar un batch para realiz...
+            </td>
+            <td>
+                Tareas por hacer
+            </td>
+        </tr>
+                                                                    </table>
+            </td>
+        </tr>
+    
+
+
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-43762-value" class="value" bgcolor="#ffffff" width="80%">Sprint 45</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Clasificación:</b></td>
+                <td id="customfield_10019-43762-value" class="value" bgcolor="#ffffff" width="80%">      0|i018bh:
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Developer:</b></td>
+                <td id="customfield_10422-43762-value" class="value" bgcolor="#ffffff" width="80%">      Silvio Arcich
+  </td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Descripción</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <p>Como desarrollador Backend, quiero crear el servicio <tt>baas-lookup-workshop-works</tt> en Slim4 con PHP 8.2 implementando el patrón ADR, como así también las reglas básicas de desarrollo y buenas prácticas.</p>
+
+<p><b>Requerimiento</b></p>
+
+<ul>
+	<li><b>Crear el siguiente servicio de acuerdo a la tabla</b> acm_awr_workshop_works
+	<ul>
+		<li><tt>crear el baas-lookup-workshop-works</tt>-&gt; <a href="https://devactiva.atlassian.net/browse/DEV-4048" title="smart-link" class="external-link" rel="nofollow noreferrer">https://devactiva.atlassian.net/browse/DEV-4048</a></li>
+	</ul>
+	</li>
+	<li><b>Crear la siguiente Tabla</b> <tt>acm_awr_workshop_works</tt></li>
+</ul>
+
+
+<div class="code panel" style="border-width: 1px;"><div class="codeContent panelContent">
+<pre class="code-sql"><span class="code-keyword">CREATE</span> <span class="code-keyword">TABLE</span> acm_awr_workshop_works
+(
+  workshop_work_id                 <span class="code-keyword">INTEGER</span> <span class="code-keyword">GENERATED</span> <span class="code-keyword">ALWAYS</span> <span class="code-keyword">AS</span> <span class="code-keyword">IDENTITY</span> <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span>,
+  workshop_work_type_id            <span class="code-keyword">INTEGER</span>      <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span>,
+  workshop_work_user_speciality_id <span class="code-keyword">INTEGER</span>      <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span>,
+  workshop_work_user_skill_id      <span class="code-keyword">INTEGER</span>      <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span>,
+  workshop_work_code               <span class="code-keyword">VARCHAR</span>(50)  <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span>,
+  workshop_work_name               <span class="code-keyword">VARCHAR</span>(100) <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span>,
+  workshop_work_description        <span class="code-keyword">VARCHAR</span>(200),
+  workshop_work_is_active_flag     <span class="code-keyword">NUMERIC</span>(1)   <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span> <span class="code-keyword">DEFAULT</span> 1,
+  workshop_work_visible            <span class="code-keyword">NUMERIC</span>(1)   <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span> <span class="code-keyword">DEFAULT</span> 1,
+  workshop_work_visible_order      <span class="code-keyword">INTEGER</span>      <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span> <span class="code-keyword">DEFAULT</span> 99999,
+  workshop_work_deleted            <span class="code-keyword">NUMERIC</span>(1)   <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span> <span class="code-keyword">DEFAULT</span> 0,
+  workshop_work_created_dt         <span class="code-keyword">TIMESTAMP</span>    <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span> <span class="code-keyword">DEFAULT</span> <span class="code-keyword">CURRENT_TIMESTAMP</span>,
+  workshop_work_created_user_id    <span class="code-keyword">INTEGER</span>      <span class="code-keyword">NOT</span> <span class="code-keyword">NULL</span>,
+  workshop_work_updated_dt         <span class="code-keyword">TIMESTAMP</span>   ,
+  workshop_work_updated_user_id    <span class="code-keyword">INTEGER</span>     ,
+  workshop_work_deleted_dt         <span class="code-keyword">TIMESTAMP</span>   ,
+  workshop_work_deleted_user_id    <span class="code-keyword">INTEGER</span>     
+);
+
+<span class="code-keyword">ALTER</span> <span class="code-keyword">TABLE</span> acm_awr_workshop_works <span class="code-keyword">ADD</span> <span class="code-keyword">PRIMARY</span> <span class="code-keyword">KEY</span> (workshop_work_id);
+<span class="code-keyword">ALTER</span> <span class="code-keyword">TABLE</span> acm_awr_workshop_works <span class="code-keyword">ADD</span> <span class="code-keyword">CONSTRAINT</span> fk_work_types_TO_acm_awr_workshop_works <span class="code-keyword">FOREIGN</span> <span class="code-keyword">KEY</span> (workshop_work_type_id) <span class="code-keyword">REFERENCES</span> acm_awr_workshop_works_types(workshop_work_type_id);
+<span class="code-keyword">ALTER</span> <span class="code-keyword">TABLE</span> acm_awr_workshop_works <span class="code-keyword">ADD</span> <span class="code-keyword">CONSTRAINT</span> fk_user_specialities_TO_acm_awr_workshop_works <span class="code-keyword">FOREIGN</span> <span class="code-keyword">KEY</span> (workshop_work_user_speciality_id) <span class="code-keyword">REFERENCES</span> acm_awr_user_specialities(user_speciality_id);
+<span class="code-keyword">ALTER</span> <span class="code-keyword">TABLE</span> acm_awr_workshop_works <span class="code-keyword">ADD</span> <span class="code-keyword">CONSTRAINT</span> fk_user_skills_TO_acm_awr_workshop_works <span class="code-keyword">FOREIGN</span> <span class="code-keyword">KEY</span> (workshop_work_user_skill_id) <span class="code-keyword">REFERENCES</span> acm_awr_user_skills(user_skill_id);
+<span class="code-keyword">ALTER</span> <span class="code-keyword">TABLE</span> acm_awr_workshop_works <span class="code-keyword">ADD</span> <span class="code-keyword">CONSTRAINT</span> fk_users_TO_acm_awr_workshop_works_created_user <span class="code-keyword">FOREIGN</span> <span class="code-keyword">KEY</span> (workshop_work_created_user_id) <span class="code-keyword">REFERENCES</span> users(user_id);
+<span class="code-keyword">ALTER</span> <span class="code-keyword">TABLE</span> acm_awr_workshop_works <span class="code-keyword">ADD</span> <span class="code-keyword">CONSTRAINT</span> fk_users_TO_acm_awr_workshop_works_updated_user <span class="code-keyword">FOREIGN</span> <span class="code-keyword">KEY</span> (workshop_work_updated_user_id) <span class="code-keyword">REFERENCES</span> users(user_id);
+<span class="code-keyword">ALTER</span> <span class="code-keyword">TABLE</span> acm_awr_workshop_works <span class="code-keyword">ADD</span> <span class="code-keyword">CONSTRAINT</span> fk_users_TO_acm_awr_workshop_works_deleted_user <span class="code-keyword">FOREIGN</span> <span class="code-keyword">KEY</span> (workshop_work_deleted_user_id) <span class="code-keyword">REFERENCES</span> users(user_id);
+
+<span class="code-keyword">CREATE</span> <span class="code-keyword">UNIQUE</span> <span class="code-keyword">INDEX</span> UX_acm_awr_workshop_works_code <span class="code-keyword">ON</span> acm_awr_workshop_works(workshop_work_code) <span class="code-keyword">WHERE</span> (workshop_work_deleted = 0); 
+<span class="code-keyword">CREATE</span> <span class="code-keyword">INDEX</span> IDX_acm_awr_workshop_works_types_id <span class="code-keyword">ON</span> acm_awr_workshop_works(workshop_work_type_id) ;
+<span class="code-keyword">CREATE</span> <span class="code-keyword">INDEX</span> IDX_acm_awr_workshop_works_user_specialities_id <span class="code-keyword">ON</span> acm_awr_workshop_works(workshop_work_user_speciality_id) ;
+<span class="code-keyword">CREATE</span> <span class="code-keyword">INDEX</span> IDX_acm_awr_workshop_works_user_skills_id <span class="code-keyword">ON</span> acm_awr_workshop_works(workshop_work_user_skill_id) ;</pre>
+</div></div>
+
+<p><b>Criterio de aceptación:</b></p>
+
+<p><a href="https://devactiva.atlassian.net/browse/DMSDELIVER-1613" title="smart-link" class="external-link" rel="nofollow noreferrer">https://devactiva.atlassian.net/browse/DMSDELIVER-1613</a> </p>
+
+<p><a href="https://devactiva.atlassian.net/browse/DMSDELIVER-1594" title="smart-link" class="external-link" rel="nofollow noreferrer">https://devactiva.atlassian.net/browse/DMSDELIVER-1594</a> </p>
+
+<p>Nota a tener en cuenta en esta tarea las especialidades siguen siendo atadas al OPERARIO (TIPO DE FUNCION)</p>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generado a las Fri Aug 21 12:53:55 UTC 2026 por manuel.contrera usando JIRA 1001.0.0-SNAPSHOT#100293-rev:51db16d09affda6811b2365b55ba1c8ab381e058.
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+ANALISIS DE COMANDOS (objects) - DMSDELIVER-1815 Repuestos: Emision de Facturas
+==================================================================================
+
+Regla: object_name = nombre del mfe sin "mfe-" con "_" + accion.
+       object_type_id = 1 para el MODULO/MFE (cuelga de la raiz, object_parent_id = 0).
+       object_type_id = 2 para los COMANDOS (object_parent_id = object_id del modulo, NUNCA 0).
+
+----------------------------------------------------------------------------------
+MODULO DMS: mfe-spare-part-sale-invoices  (US-1816)
+  Categoria (object_title): 'Inventarios y Suministros'  ->  modulo "Comprobantes"
+  Registro modulo: object_type_id = 1, object_parent_id = 0, path '/mfe/spare-part-sale-invoices/'
+----------------------------------------------------------------------------------
+object_parent_id            | object_name                          | object_description                          | object_type_id
+del modulo mfe-spare-part-sale-invoices | spare_part_sale_invoices.read   | Permite leer un Comprobante de venta        | 2
+del modulo mfe-spare-part-sale-invoices | spare_part_sale_invoices.find   | Permite listar los Comprobantes de venta    | 2
+del modulo mfe-spare-part-sale-invoices | spare_part_sale_invoices.create | Permite crear/emitir un Comprobante de venta| 2
+del modulo mfe-spare-part-sale-invoices | spare_part_sale_invoices.update | Permite editar un Comprobante de venta       | 2
+del modulo mfe-spare-part-sale-invoices | spare_part_sale_invoices.print  | Permite imprimir un Comprobante de venta (PDF)| 2
+
+Nota: NO se agrega delete (la US no lo pide; la factura no se elimina). NC/ND fuera de alcance.
+Nota: la emision (US-1818) se cubre con create (al confirmar dispara la logica automatica:
+      percepciones, punto de venta/numeracion, cuotas, remito de egreso, linea de credito).
+
+----------------------------------------------------------------------------------
+MENU ADMIN: mfe-admin-lookup-collection-conditions  (US-1833)
+  Agrupador "Comprobantes" (YA existe, epica 1055) -> nuevo subitem "Condiciones de Cobro en Cuenta Corriente"
+  object_parent_id de los comandos = del submenu Comprobantes
+----------------------------------------------------------------------------------
+object_parent_id       | object_name                       | object_description                                 | object_type_id
+del submenu Comprobantes | collection_conditions.read   | Permite leer una Condicion de Cobro                 | 2
+del submenu Comprobantes | collection_conditions.find   | Permite listar las Condiciones de Cobro             | 2
+del submenu Comprobantes | collection_conditions.create | Permite crear una Condicion de Cobro                | 2
+del submenu Comprobantes | collection_conditions.update | Permite editar una Condicion de Cobro               | 2
+del submenu Comprobantes | collection_conditions.delete | Permite eliminar (logico) una Condicion de Cobro    | 2
+
+----------------------------------------------------------------------------------
+Tablas tecnicas de SOLO LECTURA (sin ABM propio, sin comandos):
+  - acm_awr_spare_part_sale_invoice_entry_types (Forma de ingreso)
+  - acm_awr_collection_condition_due_types (Tipo de vencimiento)
+  - acm_awr_iibb_alicuota_types (Tipo de alicuota IIBB)
+  - acm_awr_billing_statuses (Estado de facturacion del remito)
+  Se leen via su baas-lookup-* pero NO tienen modulo/menu ni comandos.
+
+----------------------------------------------------------------------------------
+Ampliaciones (MFE existentes que se modifican, NO llevan modulo/comando nuevo):
+  - mfe-partners (US-1840), mfe-admin-lookup-companies (US-1851),
+    mfe sucursales (US-1852), mfe remito de egreso/albaranes (US-1861).

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#DEV-3548] Creación de Playbook de importación de refuerzo comercial</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://devactiva.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <h3 class="formtitle">
+                        [DEV-3548]&nbsp;<a href="https://devactiva.atlassian.net/browse/DEV-3548">Creación de Playbook de importación de refuerzo comercial</a>
+            <span class="subText">
+               Creada: 18/jun/26                   &nbsp;Actualizada: 25/ago/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Estado:</b></td>
+        <td width="80%">TO VALIDATE</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Proyecto:</b></td>
+        <td width="80%"><a href="https://devactiva.atlassian.net/secure/BrowseProject.jspa?id=10204">Dev</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Componentes:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones afectadas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Versiones corregidas:</b></td>
+            <td>
+                            Ninguno
+                </td>
+    </tr>
+    
+            <tr>
+            <td><b>Nivel de Seguridad:</b></td>
+            <td>
+                631f45fe803b411e6b8f097b2914abca495aa43f2c1b550b0e9e65503e86eaec
+                                    <font size=1> (Restrictions created for Next Gen projects)</font>
+                            </td>
+       </tr>
+    
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Tipo:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Devops Task
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Prioridad:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                Medium
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Informador:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:3ad9d631-5ff4-4a71-8d9c-2077331377f7"
+                id="word_reporter_712020:3ad9d631-5ff4-4a71-8d9c-2077331377f7"
+                href="https://devactiva.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A3ad9d631-5ff4-4a71-8d9c-2077331377f7">
+                    manuel.contrera
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Persona asignada:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:8ece2d43-6a64-4a2a-bdd9-d56eef6cd514"
+                id="word_assignee_712020:8ece2d43-6a64-4a2a-bdd9-d56eef6cd514"
+                href="https://devactiva.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A8ece2d43-6a64-4a2a-bdd9-d56eef6cd514">
+                    Facundo Gil
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolución:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Sin resolver
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votos:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Etiquetas:</b>
+        </td>
+        <td id="labels-43010-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            Ninguno
+                    </td>
+    </tr>
+    
+    	<tr>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Trabajo restante estimado:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Desconocido
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Tiempo Trabajado:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Desconocido
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Estimación original:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Desconocido
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+        
+    
+
+
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Clasificación:</b></td>
+                <td id="customfield_10019-43010-value" class="value" bgcolor="#ffffff" width="80%">      0|i0149x:
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Severity:</b></td>
+                <td id="customfield_10109-43010-value" class="value" bgcolor="#ffffff" width="80%">    Sev-2
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-43010-value" class="value" bgcolor="#ffffff" width="80%">Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Descripción</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <p>Se solicita por intermedio de este tkt la creacion de playbook para la importación de refuerzo comercial para DEV, STAGE y PROD con el siguiente comando </p>
+
+<p>Parámetros requeridos (en la ejecución del comando lo defini como valor_parametro)</p>
+
+<ul>
+	<li>dns</li>
+	<li>importId</li>
+	<li>userId</li>
+	<li>sendEmailReport</li>
+</ul>
+
+
+<p>docker exec -it dms-app sh -c ". /export.sh &amp;&amp; php /srv/www/batch-sales-support-import/public/index.php /execute-import-events -v -dsn=valor_dns -importId=valor_importId -userId=valor_userId -formatPath= -sendEmailReport=valor_sendEmailReport"</p>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Comentarios</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%" class="grid" style="margin: 0;">
+                <tr id="comment-header-52364"><td bgcolor="#f0f0f0">
+              Comentado por
+                                                    
+                
+        
+            <a class="user-hover" rel="712020:1565606e-9f62-4791-85f2-a83836b771bd"
+                id="word_commented_712020:1565606e-9f62-4791-85f2-a83836b771bd"
+                href="https://devactiva.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A1565606e-9f62-4791-85f2-a83836b771bd">
+                    gustavo.rodriguez
+                </a>
+
+                                        <font size="-2">
+            [
+                <font color="#336699">24/ago/26</font>
+
+                            ]
+            </font>
+
+        </td></tr>
+        <tr id="comment-body-52364"><td bgcolor="#ffffff">
+            <p>Se agrego el job en los ambientes: DEV / STAGE / PROD </p>
+        </td></tr>
+            </table>
+Generado a las Sun Aug 30 18:51:30 UTC 2026 por manuel.contrera usando JIRA 1001.0.0-SNAPSHOT#100294-rev:699dda19a3d49050afba1f0e24e0b62d363c1be4.
+
+</body>
+</html>

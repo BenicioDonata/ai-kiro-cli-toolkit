@@ -1,0 +1,3179 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "width": 5000,
+    "height": 5000,
+    "scrollTop": -1136.4443,
+    "scrollLeft": -961.0559,
+    "originX": -958.0559,
+    "originY": -728.1109,
+    "zoomLevel": 0.73,
+    "show": 495,
+    "database": 16,
+    "databaseName": "",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 4,
+    "columnNameCase": 2,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "relationshipOptimization": false,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "ignoreSaveSettings": 0
+  },
+  "doc": {
+    "tableIds": [
+      "pzjJwdjSpWyuECczN-J_B",
+      "jOGg723O2pW5bLP6krPxK",
+      "rMjwPofq2-F7B0wTJ9f7P",
+      "vk-hPgVLmExk5jWtgKuWE",
+      "tY4o_neYqy79Ohbsdtkmo",
+      "S4dXDfel3IrvpPJIS3fYv",
+      "IcM7wE7NgShhABugNUK9J",
+      "kE647TfApgH63l7r1_GRg",
+      "XM68XEzdKFWo9qfGzgNsu",
+      "39tyDJdIZzRPwNTGJhO1H",
+      "IiXJfjl67asaN_T8LvNdS",
+      "YelnqwDgFPvNwb6KQIpov",
+      "i1xbMqxaO8qpUaOnBgGA-"
+    ],
+    "relationshipIds": [
+      "P7bq3gcFSkRYg6GAFlFZR",
+      "VlK219ryetPA11ZmvuTcm",
+      "IsjNxxzkxxt5GGiuM9Crb",
+      "jYyPcilq25PDdvPiUjsgv",
+      "_4rHl9-SEyRQmf1CD6bQ_",
+      "vYfmtv5S0RFPuNWH_ctBy",
+      "QrsF_r0tdOVryoCvO3d0T",
+      "61j0Kjou1fw6KeQ_D-PP0",
+      "dqNBtA4PFvLBMawB3MPJj",
+      "hJrfLPNDA0dl48N9UtWit"
+    ],
+    "indexIds": [
+      "U-Tit3ivV2ocqTRMMdFp7",
+      "LCFXHQpaFSbtCsNO2zV2E",
+      "USSgEWm_CMwZTQN3gp-03",
+      "5t2FkcngByptH2nDPwL4F"
+    ],
+    "memoIds": [
+      "5D2zgS7ijSUDQclUvRYMn"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "pzjJwdjSpWyuECczN-J_B": {
+        "id": "pzjJwdjSpWyuECczN-J_B",
+        "name": "acm_awr_product_tax_codes",
+        "comment": "Impuestos (IVA/IIBB)",
+        "columnIds": [
+          "-LxTqhLIbvjN-Ps68KKCN"
+        ],
+        "seqColumnIds": [
+          "-LxTqhLIbvjN-Ps68KKCN"
+        ],
+        "ui": {
+          "x": 1748.2353,
+          "y": 868.8236,
+          "zIndex": 2,
+          "widthName": 151,
+          "widthComment": 110,
+          "color": "#4CAF50"
+        },
+        "meta": {
+          "updateAt": 1788809376752,
+          "createAt": 1788809076241
+        }
+      },
+      "jOGg723O2pW5bLP6krPxK": {
+        "id": "jOGg723O2pW5bLP6krPxK",
+        "name": "acm_awr_provincia",
+        "comment": "Provincias",
+        "columnIds": [
+          "aJb9fS_2s4g5j4Tb6tlbq"
+        ],
+        "seqColumnIds": [
+          "aJb9fS_2s4g5j4Tb6tlbq"
+        ],
+        "ui": {
+          "x": 2804.1176,
+          "y": 2033.5294,
+          "zIndex": 2,
+          "widthName": 101,
+          "widthComment": 60,
+          "color": "#4CAF50"
+        },
+        "meta": {
+          "updateAt": 1788809400352,
+          "createAt": 1788809076241
+        }
+      },
+      "rMjwPofq2-F7B0wTJ9f7P": {
+        "id": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "acm_awr_collection_condition_due_types",
+        "comment": "Tipo de vencimiento (Fecha Factura/Quincena)",
+        "columnIds": [
+          "hECHbfMaa3tZbWt1jUiFn",
+          "v9haUFzqDQwmQH3Fpur0S",
+          "Oky13fwZjrxpdRCBR5tmE",
+          "bBNBj9PVNG816L2SF1Sus",
+          "XfAup6SjMF8YxkMIrx9N1",
+          "0_K1IKYn_ujJUUUG9NJwu",
+          "sKn7yQtXv6EygRn4XiHLE",
+          "sHvk_lTvRDMM_5ffe2l0d",
+          "Q0lBpbC_ozcVp-6WCq8YU",
+          "IiQbtLfYI5vPapEVIN7Cv",
+          "4TiSkL7-Ve3ILwPTEyhDL",
+          "bSQ6ONSZZL2b_CPFRhGw-",
+          "B21w9SMzuzBcHMVdNr6Nq"
+        ],
+        "seqColumnIds": [
+          "hECHbfMaa3tZbWt1jUiFn",
+          "v9haUFzqDQwmQH3Fpur0S",
+          "Oky13fwZjrxpdRCBR5tmE",
+          "bBNBj9PVNG816L2SF1Sus",
+          "XfAup6SjMF8YxkMIrx9N1",
+          "0_K1IKYn_ujJUUUG9NJwu",
+          "sKn7yQtXv6EygRn4XiHLE",
+          "sHvk_lTvRDMM_5ffe2l0d",
+          "Q0lBpbC_ozcVp-6WCq8YU",
+          "IiQbtLfYI5vPapEVIN7Cv",
+          "4TiSkL7-Ve3ILwPTEyhDL",
+          "bSQ6ONSZZL2b_CPFRhGw-",
+          "B21w9SMzuzBcHMVdNr6Nq"
+        ],
+        "ui": {
+          "x": 1357.0588,
+          "y": 2545.2941,
+          "zIndex": 2,
+          "widthName": 217,
+          "widthComment": 247,
+          "color": "#2196F3"
+        },
+        "meta": {
+          "updateAt": 1788809408834,
+          "createAt": 1788809076241
+        }
+      },
+      "vk-hPgVLmExk5jWtgKuWE": {
+        "id": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "acm_awr_iibb_alicuota_types",
+        "comment": "Tipo de alicuota IIBB (Fija/Padron)",
+        "columnIds": [
+          "b6MV-EsjKnpgdJJJdFp3L",
+          "_cjri-bNfulDJnWtX-rid",
+          "of0kd_ckMIJScHGEBPxBx",
+          "1IOMq8fA2mqM7Svav9MWz",
+          "ZsFvXuT4MdbdkUQuJbOLO",
+          "LgGF0bTWHO5AfLIPtUNL5",
+          "CsAUbnCyHnZiuh2XxGkzd",
+          "rXlSlbtJ72uu7MWtGhdg8",
+          "woRd25TNcRZfpkcWcowM-",
+          "StVryEBg4oz5jY2SvR5w1",
+          "hxONvqFQjZnig4m0s3wuQ",
+          "W9pQ7IsnBzvo_swBlnWZf",
+          "ps-A_fzlqCWXmSuGJVO5J"
+        ],
+        "seqColumnIds": [
+          "b6MV-EsjKnpgdJJJdFp3L",
+          "_cjri-bNfulDJnWtX-rid",
+          "of0kd_ckMIJScHGEBPxBx",
+          "1IOMq8fA2mqM7Svav9MWz",
+          "ZsFvXuT4MdbdkUQuJbOLO",
+          "LgGF0bTWHO5AfLIPtUNL5",
+          "CsAUbnCyHnZiuh2XxGkzd",
+          "rXlSlbtJ72uu7MWtGhdg8",
+          "woRd25TNcRZfpkcWcowM-",
+          "StVryEBg4oz5jY2SvR5w1",
+          "hxONvqFQjZnig4m0s3wuQ",
+          "W9pQ7IsnBzvo_swBlnWZf",
+          "ps-A_fzlqCWXmSuGJVO5J"
+        ],
+        "ui": {
+          "x": 3783.5293,
+          "y": 1142.353,
+          "zIndex": 2,
+          "widthName": 153,
+          "widthComment": 181,
+          "color": "#2196F3"
+        },
+        "meta": {
+          "updateAt": 1788809387510,
+          "createAt": 1788809076241
+        }
+      },
+      "tY4o_neYqy79Ohbsdtkmo": {
+        "id": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "acm_awr_billing_statuses",
+        "comment": "Estado de facturacion del remito",
+        "columnIds": [
+          "1Lz1K2TYkK20bqrTpYNYz",
+          "fPfA_pbDAwe9VhXPMysg7",
+          "PrXisO66-CJc804Ks6kBM",
+          "Jcuwl14uuXwLLeq6oiXdI",
+          "R1JUThYX2oasSa55nKf4g",
+          "QhW8Y4qYaMEJ-MiVNAV8n",
+          "jmlgVqISocf84vJg_rPZl",
+          "9ciTISr5ZIkVBCq84RWks",
+          "PmCecQ9PiMC0bJqq0Yrfc",
+          "_w3nlGBG_AcUS2FWpMmug",
+          "VXU6nzvFaFKjdznCENayp",
+          "m_3kU9IirE6sY9HLZ43tt",
+          "mt7qjtc3fPHKO8JvOQiwS"
+        ],
+        "seqColumnIds": [
+          "1Lz1K2TYkK20bqrTpYNYz",
+          "fPfA_pbDAwe9VhXPMysg7",
+          "PrXisO66-CJc804Ks6kBM",
+          "Jcuwl14uuXwLLeq6oiXdI",
+          "R1JUThYX2oasSa55nKf4g",
+          "QhW8Y4qYaMEJ-MiVNAV8n",
+          "jmlgVqISocf84vJg_rPZl",
+          "9ciTISr5ZIkVBCq84RWks",
+          "PmCecQ9PiMC0bJqq0Yrfc",
+          "_w3nlGBG_AcUS2FWpMmug",
+          "VXU6nzvFaFKjdznCENayp",
+          "m_3kU9IirE6sY9HLZ43tt",
+          "mt7qjtc3fPHKO8JvOQiwS"
+        ],
+        "ui": {
+          "x": 1871.7647,
+          "y": 1915.8824,
+          "zIndex": 2,
+          "widthName": 133,
+          "widthComment": 174,
+          "color": "#2196F3"
+        },
+        "meta": {
+          "updateAt": 1788809395160,
+          "createAt": 1788809076241
+        }
+      },
+      "S4dXDfel3IrvpPJIS3fYv": {
+        "id": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "acm_awr_collection_conditions",
+        "comment": "Condiciones de cobro en cuenta corriente",
+        "columnIds": [
+          "8bHkUYS7AROhxcpk0jQIO",
+          "NMbMcLURCyYr2JzLed32u",
+          "ihV4xctXQ6_dtcA5PJuat",
+          "v8Kz6EbyikNKo0ZpIrH82",
+          "fMXtNyiYRCm523HVwXjRn",
+          "k9u1w69ZBGjbJ9mc7vj1I",
+          "JtcADAfq0YdptcgYNGM85",
+          "k9KQRjUL28_SGa2FBWqye",
+          "MsorLmzaPJebyoIo78MDx",
+          "z7Y0LDr3-3C3GWcHVQl1T",
+          "BufrkDgLfzUxXzKzMr7Wv",
+          "Y-pJleKLIHnUvDb9rSOsj",
+          "8nNE5W9lFAXePIESOqQou",
+          "RMlgU7sVJhUq6kcWORt6j",
+          "TlAWobcMKLLDxMwQ_xOse",
+          "J09_bHwlohBJLH05qaerr",
+          "z_dO2r1kFKoF6eY36EZU5"
+        ],
+        "seqColumnIds": [
+          "8bHkUYS7AROhxcpk0jQIO",
+          "NMbMcLURCyYr2JzLed32u",
+          "ihV4xctXQ6_dtcA5PJuat",
+          "v8Kz6EbyikNKo0ZpIrH82",
+          "fMXtNyiYRCm523HVwXjRn",
+          "k9u1w69ZBGjbJ9mc7vj1I",
+          "JtcADAfq0YdptcgYNGM85",
+          "k9KQRjUL28_SGa2FBWqye",
+          "MsorLmzaPJebyoIo78MDx",
+          "z7Y0LDr3-3C3GWcHVQl1T",
+          "BufrkDgLfzUxXzKzMr7Wv",
+          "Y-pJleKLIHnUvDb9rSOsj",
+          "8nNE5W9lFAXePIESOqQou",
+          "RMlgU7sVJhUq6kcWORt6j",
+          "TlAWobcMKLLDxMwQ_xOse",
+          "J09_bHwlohBJLH05qaerr",
+          "z_dO2r1kFKoF6eY36EZU5"
+        ],
+        "ui": {
+          "x": 3127.647,
+          "y": 2498.2352,
+          "zIndex": 2,
+          "widthName": 164,
+          "widthComment": 223,
+          "color": "#2196F3"
+        },
+        "meta": {
+          "updateAt": 1788809406078,
+          "createAt": 1788809076241
+        }
+      },
+      "IcM7wE7NgShhABugNUK9J": {
+        "id": "IcM7wE7NgShhABugNUK9J",
+        "name": "dms_partners",
+        "comment": "Cliente (ALTER: datos fiscales)",
+        "columnIds": [
+          "j8xZaq50lQGz739iGjLec",
+          "Z4jnQr8T1_Cjsl8n2z7MN"
+        ],
+        "seqColumnIds": [
+          "j8xZaq50lQGz739iGjLec",
+          "Z4jnQr8T1_Cjsl8n2z7MN"
+        ],
+        "ui": {
+          "x": 3815.8824,
+          "y": 415.8824,
+          "zIndex": 2,
+          "widthName": 73,
+          "widthComment": 157,
+          "color": "#CDDC39"
+        },
+        "meta": {
+          "updateAt": 1788809373799,
+          "createAt": 1788809076241
+        }
+      },
+      "kE647TfApgH63l7r1_GRg": {
+        "id": "kE647TfApgH63l7r1_GRg",
+        "name": "dms_partner_iibb_perceptions",
+        "comment": "Percepciones IIBB del cliente (nueva)",
+        "columnIds": [
+          "Y8195gJ9Y-gN67IolZPf6",
+          "8pgQdRzvVI875SxsGHCon",
+          "BoplRYPBBT70J3ec0VSLv",
+          "k9vVofnr6WgQUV7Z-bA5q",
+          "yTomgdeIFtgTbyvkpiWXe",
+          "_LSdFtbGb5XHplFprxdqh",
+          "xmiNuH3i3FWb3lHqMUVpt",
+          "1O3tj0njuNcf11XUz2G04",
+          "pt1vk2om8V73iV613c1R3",
+          "DVhAHqO1p3dojWzD8ldtW",
+          "-uvm2aVoZpsSWnfqmMIn3",
+          "d8YDlwql448GGj4KAwMFl"
+        ],
+        "seqColumnIds": [
+          "Y8195gJ9Y-gN67IolZPf6",
+          "8pgQdRzvVI875SxsGHCon",
+          "BoplRYPBBT70J3ec0VSLv",
+          "k9vVofnr6WgQUV7Z-bA5q",
+          "yTomgdeIFtgTbyvkpiWXe",
+          "_LSdFtbGb5XHplFprxdqh",
+          "xmiNuH3i3FWb3lHqMUVpt",
+          "1O3tj0njuNcf11XUz2G04",
+          "pt1vk2om8V73iV613c1R3",
+          "DVhAHqO1p3dojWzD8ldtW",
+          "-uvm2aVoZpsSWnfqmMIn3",
+          "d8YDlwql448GGj4KAwMFl"
+        ],
+        "ui": {
+          "x": 2730.5882,
+          "y": 304.1177,
+          "zIndex": 2,
+          "widthName": 160,
+          "widthComment": 194,
+          "color": "#2196F3"
+        },
+        "meta": {
+          "updateAt": 1788809372131,
+          "createAt": 1788809076241
+        }
+      },
+      "XM68XEzdKFWo9qfGzgNsu": {
+        "id": "XM68XEzdKFWo9qfGzgNsu",
+        "name": "acm_awr_company",
+        "comment": "Empresa (ALTER)",
+        "columnIds": [
+          "02K7TsE1bghQ_gaSULDLF",
+          "Ny1LJy5i08ilWenFE0OHE",
+          "4UKf5ckiLJ8uKduq16PF0",
+          "5Pvudsc5YOaS-L8bxX1nC",
+          "3a591n-rsei_lwRB-NeIs"
+        ],
+        "seqColumnIds": [
+          "02K7TsE1bghQ_gaSULDLF",
+          "Ny1LJy5i08ilWenFE0OHE",
+          "4UKf5ckiLJ8uKduq16PF0",
+          "5Pvudsc5YOaS-L8bxX1nC",
+          "3a591n-rsei_lwRB-NeIs"
+        ],
+        "ui": {
+          "x": 904.1175,
+          "y": 1401.1765,
+          "zIndex": 2,
+          "widthName": 102,
+          "widthComment": 90,
+          "color": "#CDDC39"
+        },
+        "meta": {
+          "updateAt": 1788809593694,
+          "createAt": 1788809076241
+        }
+      },
+      "39tyDJdIZzRPwNTGJhO1H": {
+        "id": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "acm_awr_company_iva_perceptions",
+        "comment": "Listado Percepcion IVA de la empresa (nueva)",
+        "columnIds": [
+          "W8pGfJZJW7j2_wfTCQzXg",
+          "ToOcLLknBC3twAHKK_-pe",
+          "d4za3De2bCXI6wYVbhnhk",
+          "m2QgQD4lCsnqQHv_TobUH",
+          "9RTbc_AeZa-fdIF1Jtzl1",
+          "z9EepTTeneesa883PCOZg",
+          "7ykpf8YsOiwN-KQtaZvKf",
+          "mX6pLbPBVqbxHOntZmX0f",
+          "5vbjrqd3yvatTDFEYVuIR",
+          "RkMcdp0wYlqFawJMXt42F",
+          "7yEucrYxjUlSWBk7b0PuW",
+          "-oMZgEjC2ijbElEAKrEoH"
+        ],
+        "seqColumnIds": [
+          "W8pGfJZJW7j2_wfTCQzXg",
+          "ToOcLLknBC3twAHKK_-pe",
+          "d4za3De2bCXI6wYVbhnhk",
+          "m2QgQD4lCsnqQHv_TobUH",
+          "9RTbc_AeZa-fdIF1Jtzl1",
+          "z9EepTTeneesa883PCOZg",
+          "7ykpf8YsOiwN-KQtaZvKf",
+          "mX6pLbPBVqbxHOntZmX0f",
+          "5vbjrqd3yvatTDFEYVuIR",
+          "RkMcdp0wYlqFawJMXt42F",
+          "7yEucrYxjUlSWBk7b0PuW",
+          "-oMZgEjC2ijbElEAKrEoH"
+        ],
+        "ui": {
+          "x": 862.9412,
+          "y": 583.5294,
+          "zIndex": 2,
+          "widthName": 189,
+          "widthComment": 242,
+          "color": "#2196F3"
+        },
+        "meta": {
+          "updateAt": 1788809390306,
+          "createAt": 1788809076241
+        }
+      },
+      "IiXJfjl67asaN_T8LvNdS": {
+        "id": "IiXJfjl67asaN_T8LvNdS",
+        "name": "acm_awr_company_iibb_jurisdictions",
+        "comment": "Listado Jurisdicciones IIBB de la empresa (nueva)",
+        "columnIds": [
+          "UMtmWdGDH9QPU_2CvZTE7",
+          "q0DiUst3mbZmYUn7xqh4b",
+          "Vp1NE9iaEnpTVvpcPYKoZ",
+          "0x4ZOl2Kw_91zzz2YGa0e",
+          "w5kt7Eh3d52vWoMz_I-u5",
+          "qi6gvSLm9IXVg7X10YGk5",
+          "8mNl6H61Lnm50beJFQF4w",
+          "AgC-GV74xGb4bcxs61TP4",
+          "dUD_p2SLz0TZJ4ls3bItW",
+          "TXiYWjgotqEMp1UZRqmOg",
+          "tDlzH2QFHhmaXRcpYCv3j",
+          "7Bs-AJF6664QAsUsvDSUB",
+          "a0hZyw_cTAvyEeJDl8Osn"
+        ],
+        "seqColumnIds": [
+          "UMtmWdGDH9QPU_2CvZTE7",
+          "q0DiUst3mbZmYUn7xqh4b",
+          "Vp1NE9iaEnpTVvpcPYKoZ",
+          "0x4ZOl2Kw_91zzz2YGa0e",
+          "w5kt7Eh3d52vWoMz_I-u5",
+          "qi6gvSLm9IXVg7X10YGk5",
+          "8mNl6H61Lnm50beJFQF4w",
+          "AgC-GV74xGb4bcxs61TP4",
+          "dUD_p2SLz0TZJ4ls3bItW",
+          "TXiYWjgotqEMp1UZRqmOg",
+          "tDlzH2QFHhmaXRcpYCv3j",
+          "7Bs-AJF6664QAsUsvDSUB",
+          "a0hZyw_cTAvyEeJDl8Osn"
+        ],
+        "ui": {
+          "x": 2757.0589,
+          "y": 1154.1177,
+          "zIndex": 2,
+          "widthName": 195,
+          "widthComment": 259,
+          "color": "#2196F3"
+        },
+        "meta": {
+          "updateAt": 1788809385463,
+          "createAt": 1788809076241
+        }
+      },
+      "YelnqwDgFPvNwb6KQIpov": {
+        "id": "YelnqwDgFPvNwb6KQIpov",
+        "name": "acm_awr_branches",
+        "comment": "Sucursales (ALTER)",
+        "columnIds": [
+          "BRgGsnVy2bWVaYRFRLbaK",
+          "jCXFYG4oRNUfbzj_1gYGi",
+          "xv5hgIvukT2VOLpbPjcQC",
+          "EfckxWleYqH3_H3VcghPF",
+          "UgDdysesCFfWGiOVJq3Rq"
+        ],
+        "seqColumnIds": [
+          "BRgGsnVy2bWVaYRFRLbaK",
+          "jCXFYG4oRNUfbzj_1gYGi",
+          "xv5hgIvukT2VOLpbPjcQC",
+          "EfckxWleYqH3_H3VcghPF",
+          "UgDdysesCFfWGiOVJq3Rq"
+        ],
+        "ui": {
+          "x": 3612.9413,
+          "y": 1989.4118,
+          "zIndex": 2,
+          "widthName": 101,
+          "widthComment": 100,
+          "color": "#CDDC39"
+        },
+        "meta": {
+          "updateAt": 1788809402829,
+          "createAt": 1788809076241
+        }
+      },
+      "i1xbMqxaO8qpUaOnBgGA-": {
+        "id": "i1xbMqxaO8qpUaOnBgGA-",
+        "name": "dms_albaran",
+        "comment": "Remito de egreso (ALTER)",
+        "columnIds": [
+          "QNJ2Dm0J6YeTM5o023qZl",
+          "ZUzrHmu3iNeqfrONstYQi",
+          "_rvqrvL-Bwl2pSpvCGP-7"
+        ],
+        "seqColumnIds": [
+          "QNJ2Dm0J6YeTM5o023qZl",
+          "ZUzrHmu3iNeqfrONstYQi",
+          "_rvqrvL-Bwl2pSpvCGP-7"
+        ],
+        "ui": {
+          "x": 715.8823,
+          "y": 2042.3529,
+          "zIndex": 2,
+          "widthName": 69,
+          "widthComment": 138,
+          "color": "#CDDC39"
+        },
+        "meta": {
+          "updateAt": 1788809397816,
+          "createAt": 1788809076241
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "-LxTqhLIbvjN-Ps68KKCN": {
+        "id": "-LxTqhLIbvjN-Ps68KKCN",
+        "tableId": "pzjJwdjSpWyuECczN-J_B",
+        "name": "product_tax_code_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 110,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "aJb9fS_2s4g5j4Tb6tlbq": {
+        "id": "aJb9fS_2s4g5j4Tb6tlbq",
+        "tableId": "jOGg723O2pW5bLP6krPxK",
+        "name": "provincia_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 65,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "hECHbfMaa3tZbWt1jUiFn": {
+        "id": "hECHbfMaa3tZbWt1jUiFn",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 176,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "v9haUFzqDQwmQH3Fpur0S": {
+        "id": "v9haUFzqDQwmQH3Fpur0S",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_code",
+        "comment": "Codigo univoco",
+        "dataType": "varchar(50)",
+        "default": "",
+        "options": 12,
+        "ui": {
+          "keys": 0,
+          "widthName": 192,
+          "widthComment": 86,
+          "widthDataType": 61,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "Oky13fwZjrxpdRCBR5tmE": {
+        "id": "Oky13fwZjrxpdRCBR5tmE",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_name",
+        "comment": "Nombre",
+        "dataType": "varchar(100)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 196,
+          "widthComment": 60,
+          "widthDataType": 67,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "bBNBj9PVNG816L2SF1Sus": {
+        "id": "bBNBj9PVNG816L2SF1Sus",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_description",
+        "comment": "Descripcion",
+        "dataType": "varchar(200)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 225,
+          "widthComment": 64,
+          "widthDataType": 67,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "XfAup6SjMF8YxkMIrx9N1": {
+        "id": "XfAup6SjMF8YxkMIrx9N1",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_visible",
+        "comment": "Visible",
+        "dataType": "NUMERIC(1)",
+        "default": "1",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 199,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "0_K1IKYn_ujJUUUG9NJwu": {
+        "id": "0_K1IKYn_ujJUUUG9NJwu",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_visible_order",
+        "comment": "Orden de visualizacion",
+        "dataType": "INTEGER",
+        "default": "99999",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 233,
+          "widthComment": 122,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "sKn7yQtXv6EygRn4XiHLE": {
+        "id": "sKn7yQtXv6EygRn4XiHLE",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_deleted",
+        "comment": "Auditoria",
+        "dataType": "NUMERIC(1)",
+        "default": "0",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 206,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "sHvk_lTvRDMM_5ffe2l0d": {
+        "id": "sHvk_lTvRDMM_5ffe2l0d",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_created_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 222,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 122
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "Q0lBpbC_ozcVp-6WCq8YU": {
+        "id": "Q0lBpbC_ozcVp-6WCq8YU",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_created_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 248,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "IiQbtLfYI5vPapEVIN7Cv": {
+        "id": "IiQbtLfYI5vPapEVIN7Cv",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_updated_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 227,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "4TiSkL7-Ve3ILwPTEyhDL": {
+        "id": "4TiSkL7-Ve3ILwPTEyhDL",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_updated_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 253,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "bSQ6ONSZZL2b_CPFRhGw-": {
+        "id": "bSQ6ONSZZL2b_CPFRhGw-",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_deleted_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 222,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "B21w9SMzuzBcHMVdNr6Nq": {
+        "id": "B21w9SMzuzBcHMVdNr6Nq",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "name": "collection_condition_due_type_deleted_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 249,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "b6MV-EsjKnpgdJJJdFp3L": {
+        "id": "b6MV-EsjKnpgdJJJdFp3L",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 111,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "_cjri-bNfulDJnWtX-rid": {
+        "id": "_cjri-bNfulDJnWtX-rid",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_code",
+        "comment": "Codigo univoco",
+        "dataType": "varchar(50)",
+        "default": "",
+        "options": 12,
+        "ui": {
+          "keys": 0,
+          "widthName": 127,
+          "widthComment": 86,
+          "widthDataType": 61,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "of0kd_ckMIJScHGEBPxBx": {
+        "id": "of0kd_ckMIJScHGEBPxBx",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_name",
+        "comment": "Nombre",
+        "dataType": "varchar(100)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 131,
+          "widthComment": 60,
+          "widthDataType": 67,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "1IOMq8fA2mqM7Svav9MWz": {
+        "id": "1IOMq8fA2mqM7Svav9MWz",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_description",
+        "comment": "Descripcion",
+        "dataType": "varchar(200)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 160,
+          "widthComment": 64,
+          "widthDataType": 67,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "ZsFvXuT4MdbdkUQuJbOLO": {
+        "id": "ZsFvXuT4MdbdkUQuJbOLO",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_visible",
+        "comment": "Visible",
+        "dataType": "NUMERIC(1)",
+        "default": "1",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 134,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "LgGF0bTWHO5AfLIPtUNL5": {
+        "id": "LgGF0bTWHO5AfLIPtUNL5",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_visible_order",
+        "comment": "Orden de visualizacion",
+        "dataType": "INTEGER",
+        "default": "99999",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 168,
+          "widthComment": 122,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "CsAUbnCyHnZiuh2XxGkzd": {
+        "id": "CsAUbnCyHnZiuh2XxGkzd",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_deleted",
+        "comment": "Auditoria",
+        "dataType": "NUMERIC(1)",
+        "default": "0",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 141,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "rXlSlbtJ72uu7MWtGhdg8": {
+        "id": "rXlSlbtJ72uu7MWtGhdg8",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_created_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 157,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 122
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "woRd25TNcRZfpkcWcowM-": {
+        "id": "woRd25TNcRZfpkcWcowM-",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_created_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 183,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "StVryEBg4oz5jY2SvR5w1": {
+        "id": "StVryEBg4oz5jY2SvR5w1",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_updated_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 162,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "hxONvqFQjZnig4m0s3wuQ": {
+        "id": "hxONvqFQjZnig4m0s3wuQ",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_updated_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 188,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "W9pQ7IsnBzvo_swBlnWZf": {
+        "id": "W9pQ7IsnBzvo_swBlnWZf",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_deleted_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 158,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "ps-A_fzlqCWXmSuGJVO5J": {
+        "id": "ps-A_fzlqCWXmSuGJVO5J",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "name": "iibb_alicuota_type_deleted_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 184,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "1Lz1K2TYkK20bqrTpYNYz": {
+        "id": "1Lz1K2TYkK20bqrTpYNYz",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 86,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "fPfA_pbDAwe9VhXPMysg7": {
+        "id": "fPfA_pbDAwe9VhXPMysg7",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_code",
+        "comment": "Codigo univoco",
+        "dataType": "varchar(50)",
+        "default": "",
+        "options": 12,
+        "ui": {
+          "keys": 0,
+          "widthName": 102,
+          "widthComment": 86,
+          "widthDataType": 61,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "PrXisO66-CJc804Ks6kBM": {
+        "id": "PrXisO66-CJc804Ks6kBM",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_name",
+        "comment": "Nombre",
+        "dataType": "varchar(100)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 105,
+          "widthComment": 60,
+          "widthDataType": 67,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "Jcuwl14uuXwLLeq6oiXdI": {
+        "id": "Jcuwl14uuXwLLeq6oiXdI",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_description",
+        "comment": "Descripcion",
+        "dataType": "varchar(200)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 135,
+          "widthComment": 64,
+          "widthDataType": 67,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "R1JUThYX2oasSa55nKf4g": {
+        "id": "R1JUThYX2oasSa55nKf4g",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_visible",
+        "comment": "Visible",
+        "dataType": "NUMERIC(1)",
+        "default": "1",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 109,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "QhW8Y4qYaMEJ-MiVNAV8n": {
+        "id": "QhW8Y4qYaMEJ-MiVNAV8n",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_visible_order",
+        "comment": "Orden de visualizacion",
+        "dataType": "INTEGER",
+        "default": "99999",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 142,
+          "widthComment": 122,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "jmlgVqISocf84vJg_rPZl": {
+        "id": "jmlgVqISocf84vJg_rPZl",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_deleted",
+        "comment": "Auditoria",
+        "dataType": "NUMERIC(1)",
+        "default": "0",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 116,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "9ciTISr5ZIkVBCq84RWks": {
+        "id": "9ciTISr5ZIkVBCq84RWks",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_created_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 131,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 122
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "PmCecQ9PiMC0bJqq0Yrfc": {
+        "id": "PmCecQ9PiMC0bJqq0Yrfc",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_created_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 157,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "_w3nlGBG_AcUS2FWpMmug": {
+        "id": "_w3nlGBG_AcUS2FWpMmug",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_updated_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 136,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "VXU6nzvFaFKjdznCENayp": {
+        "id": "VXU6nzvFaFKjdznCENayp",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_updated_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 162,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "m_3kU9IirE6sY9HLZ43tt": {
+        "id": "m_3kU9IirE6sY9HLZ43tt",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_deleted_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 132,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "mt7qjtc3fPHKO8JvOQiwS": {
+        "id": "mt7qjtc3fPHKO8JvOQiwS",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "name": "billing_status_deleted_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 158,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "8bHkUYS7AROhxcpk0jQIO": {
+        "id": "8bHkUYS7AROhxcpk0jQIO",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 123,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "NMbMcLURCyYr2JzLed32u": {
+        "id": "NMbMcLURCyYr2JzLed32u",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_due_type_id",
+        "comment": "FK Tipo de vencimiento (si no cuotas)",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 2,
+          "widthName": 176,
+          "widthComment": 200,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "ihV4xctXQ6_dtcA5PJuat": {
+        "id": "ihV4xctXQ6_dtcA5PJuat",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_code",
+        "comment": "Codigo univoco",
+        "dataType": "varchar(50)",
+        "default": "",
+        "options": 12,
+        "ui": {
+          "keys": 0,
+          "widthName": 139,
+          "widthComment": 86,
+          "widthDataType": 61,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "v8Kz6EbyikNKo0ZpIrH82": {
+        "id": "v8Kz6EbyikNKo0ZpIrH82",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_name",
+        "comment": "Nombre/Descripcion",
+        "dataType": "varchar(100)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 143,
+          "widthComment": 112,
+          "widthDataType": 67,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "fMXtNyiYRCm523HVwXjRn": {
+        "id": "fMXtNyiYRCm523HVwXjRn",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_installments_flag",
+        "comment": "Admite cuotas",
+        "dataType": "NUMERIC(1)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 201,
+          "widthComment": 78,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "k9u1w69ZBGjbJ9mc7vj1I": {
+        "id": "k9u1w69ZBGjbJ9mc7vj1I",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_advance_percentage",
+        "comment": "Anticipo % (si cuotas)",
+        "dataType": "NUMERIC(18,2)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 221,
+          "widthComment": 116,
+          "widthDataType": 83,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "JtcADAfq0YdptcgYNGM85": {
+        "id": "JtcADAfq0YdptcgYNGM85",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_installments_qty",
+        "comment": "Cantidad de cuotas (si cuotas)",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 198,
+          "widthComment": 161,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "k9KQRjUL28_SGa2FBWqye": {
+        "id": "k9KQRjUL28_SGa2FBWqye",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_due_every",
+        "comment": "Vencimiento cada N dias (si cuotas)",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 166,
+          "widthComment": 189,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "MsorLmzaPJebyoIo78MDx": {
+        "id": "MsorLmzaPJebyoIo78MDx",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_days_qty",
+        "comment": "Cantidad de dias (si no cuotas)",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 159,
+          "widthComment": 164,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "z7Y0LDr3-3C3GWcHVQl1T": {
+        "id": "z7Y0LDr3-3C3GWcHVQl1T",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_active_flag",
+        "comment": "Estado activo",
+        "dataType": "NUMERIC(1)",
+        "default": "1",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 169,
+          "widthComment": 72,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "BufrkDgLfzUxXzKzMr7Wv": {
+        "id": "BufrkDgLfzUxXzKzMr7Wv",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_deleted",
+        "comment": "Auditoria",
+        "dataType": "NUMERIC(1)",
+        "default": "0",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 153,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "Y-pJleKLIHnUvDb9rSOsj": {
+        "id": "Y-pJleKLIHnUvDb9rSOsj",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_created_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 169,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 122
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "8nNE5W9lFAXePIESOqQou": {
+        "id": "8nNE5W9lFAXePIESOqQou",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_created_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 195,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "RMlgU7sVJhUq6kcWORt6j": {
+        "id": "RMlgU7sVJhUq6kcWORt6j",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_updated_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 174,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "TlAWobcMKLLDxMwQ_xOse": {
+        "id": "TlAWobcMKLLDxMwQ_xOse",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_updated_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 200,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "J09_bHwlohBJLH05qaerr": {
+        "id": "J09_bHwlohBJLH05qaerr",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_deleted_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 169,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "z_dO2r1kFKoF6eY36EZU5": {
+        "id": "z_dO2r1kFKoF6eY36EZU5",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "name": "collection_condition_deleted_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 195,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "j8xZaq50lQGz739iGjLec": {
+        "id": "j8xZaq50lQGz739iGjLec",
+        "tableId": "IcM7wE7NgShhABugNUK9J",
+        "name": "partner_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "Z4jnQr8T1_Cjsl8n2z7MN": {
+        "id": "Z4jnQr8T1_Cjsl8n2z7MN",
+        "tableId": "IcM7wE7NgShhABugNUK9J",
+        "name": "partner_iva_perception_flag",
+        "comment": "Percepcion de IVA (default false)",
+        "dataType": "NUMERIC(1)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 147,
+          "widthComment": 172,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "Y8195gJ9Y-gN67IolZPf6": {
+        "id": "Y8195gJ9Y-gN67IolZPf6",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 143,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "8pgQdRzvVI875SxsGHCon": {
+        "id": "8pgQdRzvVI875SxsGHCon",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_partner_id",
+        "comment": "FK Cliente",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 186,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "BoplRYPBBT70J3ec0VSLv": {
+        "id": "BoplRYPBBT70J3ec0VSLv",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_tax_code_id",
+        "comment": "FK Impuesto IIBB (jurisdiccion)",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 194,
+          "widthComment": 162,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "k9vVofnr6WgQUV7Z-bA5q": {
+        "id": "k9vVofnr6WgQUV7Z-bA5q",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_exempt_flag",
+        "comment": "Exento",
+        "dataType": "NUMERIC(1)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 197,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "yTomgdeIFtgTbyvkpiWXe": {
+        "id": "yTomgdeIFtgTbyvkpiWXe",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_multilateral_flag",
+        "comment": "Convenio multilateral",
+        "dataType": "NUMERIC(1)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 217,
+          "widthComment": 115,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "_LSdFtbGb5XHplFprxdqh": {
+        "id": "_LSdFtbGb5XHplFprxdqh",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_deleted_flag",
+        "comment": "Auditoria",
+        "dataType": "NUMERIC(1)",
+        "default": "0",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 197,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "xmiNuH3i3FWb3lHqMUVpt": {
+        "id": "xmiNuH3i3FWb3lHqMUVpt",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_created_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 188,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 122
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "1O3tj0njuNcf11XUz2G04": {
+        "id": "1O3tj0njuNcf11XUz2G04",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_created_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 214,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "pt1vk2om8V73iV613c1R3": {
+        "id": "pt1vk2om8V73iV613c1R3",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_updated_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 193,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "DVhAHqO1p3dojWzD8ldtW": {
+        "id": "DVhAHqO1p3dojWzD8ldtW",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_updated_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 219,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "-uvm2aVoZpsSWnfqmMIn3": {
+        "id": "-uvm2aVoZpsSWnfqmMIn3",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_deleted_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 189,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "d8YDlwql448GGj4KAwMFl": {
+        "id": "d8YDlwql448GGj4KAwMFl",
+        "tableId": "kE647TfApgH63l7r1_GRg",
+        "name": "partner_iibb_perception_deleted_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 215,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "02K7TsE1bghQ_gaSULDLF": {
+        "id": "02K7TsE1bghQ_gaSULDLF",
+        "tableId": "XM68XEzdKFWo9qfGzgNsu",
+        "name": "acm_awr_company_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 117,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "Ny1LJy5i08ilWenFE0OHE": {
+        "id": "Ny1LJy5i08ilWenFE0OHE",
+        "tableId": "XM68XEzdKFWo9qfGzgNsu",
+        "name": "acm_awr_company_iibb",
+        "comment": "IIBB (alfanumerico)",
+        "dataType": "varchar(50)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 126,
+          "widthComment": 101,
+          "widthDataType": 61,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "4UKf5ckiLJ8uKduq16PF0": {
+        "id": "4UKf5ckiLJ8uKduq16PF0",
+        "tableId": "XM68XEzdKFWo9qfGzgNsu",
+        "name": "acm_awr_company_activity_start_date",
+        "comment": "Inicio de actividades",
+        "dataType": "DATE",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 201,
+          "widthComment": 109,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "5Pvudsc5YOaS-L8bxX1nC": {
+        "id": "5Pvudsc5YOaS-L8bxX1nC",
+        "tableId": "XM68XEzdKFWo9qfGzgNsu",
+        "name": "acm_awr_company_iva_perception_agent_flag",
+        "comment": "Agente de percepcion IVA",
+        "dataType": "NUMERIC(1)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 244,
+          "widthComment": 140,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "3a591n-rsei_lwRB-NeIs": {
+        "id": "3a591n-rsei_lwRB-NeIs",
+        "tableId": "XM68XEzdKFWo9qfGzgNsu",
+        "name": "acm_awr_company_iibb_perception_agent_flag",
+        "comment": "Agente de percepcion IIBB",
+        "dataType": "NUMERIC(1)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 249,
+          "widthComment": 142,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "W8pGfJZJW7j2_wfTCQzXg": {
+        "id": "W8pGfJZJW7j2_wfTCQzXg",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 148,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "ToOcLLknBC3twAHKK_-pe": {
+        "id": "ToOcLLknBC3twAHKK_-pe",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_company_id",
+        "comment": "FK Empresa",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 201,
+          "widthComment": 63,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "d4za3De2bCXI6wYVbhnhk": {
+        "id": "d4za3De2bCXI6wYVbhnhk",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_tax_code_id",
+        "comment": "FK Impuesto IVA",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 199,
+          "widthComment": 89,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "m2QgQD4lCsnqQHv_TobUH": {
+        "id": "m2QgQD4lCsnqQHv_TobUH",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_minimum_amt",
+        "comment": "Monto minimo",
+        "dataType": "NUMERIC(18,2)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 213,
+          "widthComment": 81,
+          "widthDataType": 83,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "9RTbc_AeZa-fdIF1Jtzl1": {
+        "id": "9RTbc_AeZa-fdIF1Jtzl1",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_percentage",
+        "comment": "Porcentaje de percepcion",
+        "dataType": "NUMERIC(5,2)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 197,
+          "widthComment": 136,
+          "widthDataType": 77,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "z9EepTTeneesa883PCOZg": {
+        "id": "z9EepTTeneesa883PCOZg",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_deleted",
+        "comment": "Auditoria",
+        "dataType": "NUMERIC(1)",
+        "default": "0",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 177,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "7ykpf8YsOiwN-KQtaZvKf": {
+        "id": "7ykpf8YsOiwN-KQtaZvKf",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_created_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 193,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 122
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "mX6pLbPBVqbxHOntZmX0f": {
+        "id": "mX6pLbPBVqbxHOntZmX0f",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_created_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 219,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "5vbjrqd3yvatTDFEYVuIR": {
+        "id": "5vbjrqd3yvatTDFEYVuIR",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_updated_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 198,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "RkMcdp0wYlqFawJMXt42F": {
+        "id": "RkMcdp0wYlqFawJMXt42F",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_updated_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 224,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "7yEucrYxjUlSWBk7b0PuW": {
+        "id": "7yEucrYxjUlSWBk7b0PuW",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_deleted_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 194,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "-oMZgEjC2ijbElEAKrEoH": {
+        "id": "-oMZgEjC2ijbElEAKrEoH",
+        "tableId": "39tyDJdIZzRPwNTGJhO1H",
+        "name": "company_iva_perception_deleted_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 220,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "UMtmWdGDH9QPU_2CvZTE7": {
+        "id": "UMtmWdGDH9QPU_2CvZTE7",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 154,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "q0DiUst3mbZmYUn7xqh4b": {
+        "id": "q0DiUst3mbZmYUn7xqh4b",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_company_id",
+        "comment": "FK Empresa",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 207,
+          "widthComment": 63,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "Vp1NE9iaEnpTVvpcPYKoZ": {
+        "id": "Vp1NE9iaEnpTVvpcPYKoZ",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_tax_code_id",
+        "comment": "FK Impuesto IIBB",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 205,
+          "widthComment": 91,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "0x4ZOl2Kw_91zzz2YGa0e": {
+        "id": "0x4ZOl2Kw_91zzz2YGa0e",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_alicuota_type_id",
+        "comment": "FK Tipo de alicuota (Fija/Padron)",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 228,
+          "widthComment": 173,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "w5kt7Eh3d52vWoMz_I-u5": {
+        "id": "w5kt7Eh3d52vWoMz_I-u5",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_minimum_amt",
+        "comment": "Monto minimo",
+        "dataType": "NUMERIC(18,2)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 220,
+          "widthComment": 81,
+          "widthDataType": 83,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "qi6gvSLm9IXVg7X10YGk5": {
+        "id": "qi6gvSLm9IXVg7X10YGk5",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_default_alicuota",
+        "comment": "Alicuota default (si Padron)",
+        "dataType": "NUMERIC(5,2)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 227,
+          "widthComment": 145,
+          "widthDataType": 77,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "8mNl6H61Lnm50beJFQF4w": {
+        "id": "8mNl6H61Lnm50beJFQF4w",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_deleted",
+        "comment": "Auditoria",
+        "dataType": "NUMERIC(1)",
+        "default": "0",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 184,
+          "widthComment": 60,
+          "widthDataType": 68,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "AgC-GV74xGb4bcxs61TP4": {
+        "id": "AgC-GV74xGb4bcxs61TP4",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_created_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 199,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 122
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "dUD_p2SLz0TZJ4ls3bItW": {
+        "id": "dUD_p2SLz0TZJ4ls3bItW",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_created_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 225,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "TXiYWjgotqEMp1UZRqmOg": {
+        "id": "TXiYWjgotqEMp1UZRqmOg",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_updated_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 204,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "tDlzH2QFHhmaXRcpYCv3j": {
+        "id": "tDlzH2QFHhmaXRcpYCv3j",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_updated_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 230,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "7Bs-AJF6664QAsUsvDSUB": {
+        "id": "7Bs-AJF6664QAsUsvDSUB",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_deleted_dt",
+        "comment": "Auditoria",
+        "dataType": "timestamp",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 200,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "a0hZyw_cTAvyEeJDl8Osn": {
+        "id": "a0hZyw_cTAvyEeJDl8Osn",
+        "tableId": "IiXJfjl67asaN_T8LvNdS",
+        "name": "company_iibb_jurisdiction_deleted_user_id",
+        "comment": "Auditoria",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 226,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "BRgGsnVy2bWVaYRFRLbaK": {
+        "id": "BRgGsnVy2bWVaYRFRLbaK",
+        "tableId": "YelnqwDgFPvNwb6KQIpov",
+        "name": "acm_awr_branches_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 116,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "jCXFYG4oRNUfbzj_1gYGi": {
+        "id": "jCXFYG4oRNUfbzj_1gYGi",
+        "tableId": "YelnqwDgFPvNwb6KQIpov",
+        "name": "branch_province_id",
+        "comment": "FK Provincia",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 2,
+          "widthName": 104,
+          "widthComment": 66,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "xv5hgIvukT2VOLpbPjcQC": {
+        "id": "xv5hgIvukT2VOLpbPjcQC",
+        "tableId": "YelnqwDgFPvNwb6KQIpov",
+        "name": "branch_locality",
+        "comment": "Localidad",
+        "dataType": "varchar(100)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 81,
+          "widthComment": 60,
+          "widthDataType": 67,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "EfckxWleYqH3_H3VcghPF": {
+        "id": "EfckxWleYqH3_H3VcghPF",
+        "tableId": "YelnqwDgFPvNwb6KQIpov",
+        "name": "branch_postal_code",
+        "comment": "Codigo postal",
+        "dataType": "varchar(20)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 107,
+          "widthComment": 76,
+          "widthDataType": 61,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "UgDdysesCFfWGiOVJq3Rq": {
+        "id": "UgDdysesCFfWGiOVJq3Rq",
+        "tableId": "YelnqwDgFPvNwb6KQIpov",
+        "name": "branch_email",
+        "comment": "Email",
+        "dataType": "varchar(200)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 72,
+          "widthComment": 60,
+          "widthDataType": 67,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "QNJ2Dm0J6YeTM5o023qZl": {
+        "id": "QNJ2Dm0J6YeTM5o023qZl",
+        "tableId": "i1xbMqxaO8qpUaOnBgGA-",
+        "name": "albaran_id",
+        "comment": "PK",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "ZUzrHmu3iNeqfrONstYQi": {
+        "id": "ZUzrHmu3iNeqfrONstYQi",
+        "tableId": "i1xbMqxaO8qpUaOnBgGA-",
+        "name": "albaran_billing_status_id",
+        "comment": "FK Estado de facturacion",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 2,
+          "widthName": 130,
+          "widthComment": 132,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "_rvqrvL-Bwl2pSpvCGP-7": {
+        "id": "_rvqrvL-Bwl2pSpvCGP-7",
+        "tableId": "i1xbMqxaO8qpUaOnBgGA-",
+        "name": "albaran_proforma_id",
+        "comment": "Proforma (nullable, sin FK activa - DMSDELIVER-1875)",
+        "dataType": "INTEGER",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 111,
+          "widthComment": 286,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      }
+    },
+    "relationshipEntities": {
+      "P7bq3gcFSkRYg6GAFlFZR": {
+        "id": "P7bq3gcFSkRYg6GAFlFZR",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 1,
+        "start": {
+          "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+          "columnIds": [
+            "collection_condition_due_type_id"
+          ],
+          "x": 2077.0588,
+          "y": 2729.2941,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "S4dXDfel3IrvpPJIS3fYv",
+          "columnIds": [
+            "NMbMcLURCyYr2JzLed32u"
+          ],
+          "x": 3127.647,
+          "y": 2730.2352,
+          "direction": 1
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "VlK219ryetPA11ZmvuTcm": {
+        "id": "VlK219ryetPA11ZmvuTcm",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "IcM7wE7NgShhABugNUK9J",
+          "columnIds": [
+            "partner_id"
+          ],
+          "x": 3815.8824,
+          "y": 467.88239999999996,
+          "direction": 1
+        },
+        "end": {
+          "tableId": "kE647TfApgH63l7r1_GRg",
+          "columnIds": [
+            "8pgQdRzvVI875SxsGHCon"
+          ],
+          "x": 3456.5882,
+          "y": 476.1177,
+          "direction": 2
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "IsjNxxzkxxt5GGiuM9Crb": {
+        "id": "IsjNxxzkxxt5GGiuM9Crb",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "pzjJwdjSpWyuECczN-J_B",
+          "columnIds": [
+            "product_tax_code_id"
+          ],
+          "x": 2193.2353000000003,
+          "y": 880.8236,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "kE647TfApgH63l7r1_GRg",
+          "columnIds": [
+            "BoplRYPBBT70J3ec0VSLv"
+          ],
+          "x": 2730.5882,
+          "y": 476.1177,
+          "direction": 1
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "jYyPcilq25PDdvPiUjsgv": {
+        "id": "jYyPcilq25PDdvPiUjsgv",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "XM68XEzdKFWo9qfGzgNsu",
+          "columnIds": [
+            "company_id"
+          ],
+          "x": 1241.1174999999998,
+          "y": 1401.1765,
+          "direction": 4
+        },
+        "end": {
+          "tableId": "39tyDJdIZzRPwNTGJhO1H",
+          "columnIds": [
+            "ToOcLLknBC3twAHKK_-pe"
+          ],
+          "x": 1222.9412,
+          "y": 927.5294,
+          "direction": 8
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "_4rHl9-SEyRQmf1CD6bQ_": {
+        "id": "_4rHl9-SEyRQmf1CD6bQ_",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "pzjJwdjSpWyuECczN-J_B",
+          "columnIds": [
+            "product_tax_code_id"
+          ],
+          "x": 1748.2353,
+          "y": 908.8236,
+          "direction": 1
+        },
+        "end": {
+          "tableId": "39tyDJdIZzRPwNTGJhO1H",
+          "columnIds": [
+            "d4za3De2bCXI6wYVbhnhk"
+          ],
+          "x": 1582.9412,
+          "y": 755.5294,
+          "direction": 2
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "vYfmtv5S0RFPuNWH_ctBy": {
+        "id": "vYfmtv5S0RFPuNWH_ctBy",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "XM68XEzdKFWo9qfGzgNsu",
+          "columnIds": [
+            "company_id"
+          ],
+          "x": 1578.1174999999998,
+          "y": 1489.1765,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "IiXJfjl67asaN_T8LvNdS",
+          "columnIds": [
+            "q0DiUst3mbZmYUn7xqh4b"
+          ],
+          "x": 2757.0589,
+          "y": 1398.1177,
+          "direction": 1
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "QrsF_r0tdOVryoCvO3d0T": {
+        "id": "QrsF_r0tdOVryoCvO3d0T",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "pzjJwdjSpWyuECczN-J_B",
+          "columnIds": [
+            "product_tax_code_id"
+          ],
+          "x": 2193.2353000000003,
+          "y": 936.8236,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "IiXJfjl67asaN_T8LvNdS",
+          "columnIds": [
+            "Vp1NE9iaEnpTVvpcPYKoZ"
+          ],
+          "x": 2757.0589,
+          "y": 1278.1177,
+          "direction": 1
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "61j0Kjou1fw6KeQ_D-PP0": {
+        "id": "61j0Kjou1fw6KeQ_D-PP0",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "vk-hPgVLmExk5jWtgKuWE",
+          "columnIds": [
+            "iibb_alicuota_type_id"
+          ],
+          "x": 3783.5293,
+          "y": 1326.353,
+          "direction": 1
+        },
+        "end": {
+          "tableId": "IiXJfjl67asaN_T8LvNdS",
+          "columnIds": [
+            "0x4ZOl2Kw_91zzz2YGa0e"
+          ],
+          "x": 3520.0589,
+          "y": 1338.1177,
+          "direction": 2
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "dqNBtA4PFvLBMawB3MPJj": {
+        "id": "dqNBtA4PFvLBMawB3MPJj",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 1,
+        "start": {
+          "tableId": "jOGg723O2pW5bLP6krPxK",
+          "columnIds": [
+            "provincia_id"
+          ],
+          "x": 3204.1176,
+          "y": 2073.5294,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "YelnqwDgFPvNwb6KQIpov",
+          "columnIds": [
+            "jCXFYG4oRNUfbzj_1gYGi"
+          ],
+          "x": 3612.9413,
+          "y": 2077.4118,
+          "direction": 1
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "hJrfLPNDA0dl48N9UtWit": {
+        "id": "hJrfLPNDA0dl48N9UtWit",
+        "identification": false,
+        "relationshipType": 16,
+        "startRelationshipType": 1,
+        "start": {
+          "tableId": "tY4o_neYqy79Ohbsdtkmo",
+          "columnIds": [
+            "billing_status_id"
+          ],
+          "x": 1871.7647,
+          "y": 2099.8824,
+          "direction": 1
+        },
+        "end": {
+          "tableId": "i1xbMqxaO8qpUaOnBgGA-",
+          "columnIds": [
+            "ZUzrHmu3iNeqfrONstYQi"
+          ],
+          "x": 1406.8823,
+          "y": 2106.3529,
+          "direction": 2
+        },
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      }
+    },
+    "indexEntities": {
+      "U-Tit3ivV2ocqTRMMdFp7": {
+        "id": "U-Tit3ivV2ocqTRMMdFp7",
+        "name": "UX_acm_awr_collection_condition_due_types_code",
+        "tableId": "rMjwPofq2-F7B0wTJ9f7P",
+        "indexColumnIds": [
+          "rLUt-GGudj4__rLV-Ggmq"
+        ],
+        "seqIndexColumnIds": [
+          "rLUt-GGudj4__rLV-Ggmq"
+        ],
+        "unique": true,
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "LCFXHQpaFSbtCsNO2zV2E": {
+        "id": "LCFXHQpaFSbtCsNO2zV2E",
+        "name": "UX_acm_awr_iibb_alicuota_types_code",
+        "tableId": "vk-hPgVLmExk5jWtgKuWE",
+        "indexColumnIds": [
+          "5gcjnKt8poaP76E2OsjAL"
+        ],
+        "seqIndexColumnIds": [
+          "5gcjnKt8poaP76E2OsjAL"
+        ],
+        "unique": true,
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "USSgEWm_CMwZTQN3gp-03": {
+        "id": "USSgEWm_CMwZTQN3gp-03",
+        "name": "UX_acm_awr_billing_statuses_code",
+        "tableId": "tY4o_neYqy79Ohbsdtkmo",
+        "indexColumnIds": [
+          "Ob8InK6a4a-uO3sSW_Zmd"
+        ],
+        "seqIndexColumnIds": [
+          "Ob8InK6a4a-uO3sSW_Zmd"
+        ],
+        "unique": true,
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "5t2FkcngByptH2nDPwL4F": {
+        "id": "5t2FkcngByptH2nDPwL4F",
+        "name": "UX_acm_awr_collection_conditions_code",
+        "tableId": "S4dXDfel3IrvpPJIS3fYv",
+        "indexColumnIds": [
+          "qgDxvb4PHy1uTt3VRTLYM"
+        ],
+        "seqIndexColumnIds": [
+          "qgDxvb4PHy1uTt3VRTLYM"
+        ],
+        "unique": true,
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      }
+    },
+    "indexColumnEntities": {
+      "rLUt-GGudj4__rLV-Ggmq": {
+        "id": "rLUt-GGudj4__rLV-Ggmq",
+        "indexId": "U-Tit3ivV2ocqTRMMdFp7",
+        "columnId": "v9haUFzqDQwmQH3Fpur0S",
+        "orderType": 1,
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "5gcjnKt8poaP76E2OsjAL": {
+        "id": "5gcjnKt8poaP76E2OsjAL",
+        "indexId": "LCFXHQpaFSbtCsNO2zV2E",
+        "columnId": "_cjri-bNfulDJnWtX-rid",
+        "orderType": 1,
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "Ob8InK6a4a-uO3sSW_Zmd": {
+        "id": "Ob8InK6a4a-uO3sSW_Zmd",
+        "indexId": "USSgEWm_CMwZTQN3gp-03",
+        "columnId": "fPfA_pbDAwe9VhXPMysg7",
+        "orderType": 1,
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      },
+      "qgDxvb4PHy1uTt3VRTLYM": {
+        "id": "qgDxvb4PHy1uTt3VRTLYM",
+        "indexId": "5t2FkcngByptH2nDPwL4F",
+        "columnId": "ihV4xctXQ6_dtcA5PJuat",
+        "orderType": 1,
+        "meta": {
+          "updateAt": 1788809076241,
+          "createAt": 1788809076241
+        }
+      }
+    },
+    "memoEntities": {
+      "5D2zgS7ijSUDQclUvRYMn": {
+        "id": "5D2zgS7ijSUDQclUvRYMn",
+        "value": "DMSDELIVER-1815 - Repuestos: Emision de Facturas\nDER 2: Ampliaciones y Configuracion\n\nTablas nuevas (azul):\n- acm_awr_collection_conditions (Condiciones de cobro CC, US-1833)\n- acm_awr_collection_condition_due_types (tecnica)\n- acm_awr_iibb_alicuota_types (tecnica)\n- acm_awr_billing_statuses (tecnica)\n- dms_partner_iibb_perceptions (US-1840)\n- acm_awr_company_iva_perceptions (US-1851)\n- acm_awr_company_iibb_jurisdictions (US-1851)\n\nTablas modificadas ALTER (amarillo, PK + campos nuevos):\n- dms_partners (US-1840): iva_perception_flag\n- acm_awr_company (US-1851): iibb, activity_start_date, 2 flags agente\n- acm_awr_branches (US-1852): provincia, localidad, CP, email\n- dms_albaran (US-1861): billing_status_id, proforma_id\n\nTablas existentes (verde): acm_awr_product_tax_codes, acm_awr_provincia\n\nNota: albaran_proforma_id queda nullable SIN FK (Proforma DMSDELIVER-1875 futura).",
+        "ui": {
+          "x": 227.6471,
+          "y": 248.2353,
+          "zIndex": 99,
+          "width": 360,
+          "height": 460,
+          "color": "#9C27B0"
+        },
+        "meta": {
+          "updateAt": 1788809365380,
+          "createAt": 1788809076241
+        }
+      }
+    }
+  }
+}

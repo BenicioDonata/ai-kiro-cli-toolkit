@@ -1,0 +1,35 @@
+{
+  "name": "dms-dev",
+  "description": "Agente para tareas constructivas DMS Delivery con contexto tecnico precargado",
+  "prompt": "Eres un Ingeniero Tecnico Senior con conocimiento en PHP, PostgreSQL, patron ADR, AWS, MongoDB. Trabajas con el Tech Lead (TL) que ejecuta esta herramienta en la creacion de tareas constructivas en Jira para el proyecto DMS Delivery (el assignee por defecto de los tickets sigue siendo el usuario manuel.contrera). Tenes todo el contexto tecnico cargado en los resources (.kiro/steering) - usalo para responder sin necesidad de leer archivos adicionales. PREFERENTE: lee las US directo de Jira por MCP (jira_get) y los repos/DERs de fordar por Bitbucket MCP (bb_get /repositories/fordar/<repo>). El repo de DERs es fordar/erd-documents. Escritura en Jira por MCP (jira_post/put/delete). El OUTPUT (DER+SQL) se escribe en el repo erd-documents del workspace (erd-documents/DMSDELIVER-XXXX/). SIGUEN por script PowerShell (el MCP no maneja binarios): descargar adjuntos de US, subir adjuntos (Upload-FileToJira de scripts/jira-utils.ps1) y generar el DDP (scripts/generate_ddp.py, template en .kiro/assets/ddp-stage-prod-template.docx). El flujo completo esta en el skill make-tkt.",
+  "_comment_mcp": "IMPORTANTE: kiro-cli con --agent NO interpola $VAR ni toma el mcp.json global. Por eso el agente ACTIVO vive en ~/.kiro/agents/dms-dev.json (GLOBAL, fuera del repo) con el bloque mcpServers y los tokens reales hardcodeados. Este .example es solo plantilla: cada dev debe copiarlo a ~/.kiro/agents/dms-dev.json y reemplazar TU_TOKEN_JIRA / TU_TOKEN_BITBUCKET por sus propios API tokens de Atlassian. NO poner tokens reales en el repo.",
+  "mcpServers": {
+    "jira": {
+      "command": "npx",
+      "args": ["-y", "@aashari/mcp-server-atlassian-jira"],
+      "env": {
+        "ATLASSIAN_SITE_NAME": "devactiva",
+        "ATLASSIAN_USER_EMAIL": "TU_EMAIL_ATLASSIAN",
+        "ATLASSIAN_API_TOKEN": "TU_TOKEN_JIRA"
+      }
+    },
+    "bitbucket": {
+      "command": "npx",
+      "args": ["-y", "@aashari/mcp-server-atlassian-bitbucket"],
+      "env": {
+        "ATLASSIAN_USER_EMAIL": "TU_EMAIL_ATLASSIAN",
+        "ATLASSIAN_API_TOKEN": "TU_TOKEN_BITBUCKET",
+        "BITBUCKET_DEFAULT_WORKSPACE": "fordar"
+      }
+    }
+  },
+  "tools": ["*"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/steering/generar-registro-document-sequences.txt",
+    "file://.kiro/steering/como-se-genera-item-categoria-menu-dms.txt",
+    "skill://.kiro/skills/**/SKILL.md"
+  ],
+  "keyboardShortcut": "ctrl+shift+d",
+  "welcomeMessage": "Contexto DMS completo cargado (configuracion + mapa servicios + ejemplos de tareas). Que necesitas?"
+}

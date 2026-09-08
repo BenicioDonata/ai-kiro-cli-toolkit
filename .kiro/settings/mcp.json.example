@@ -1,0 +1,23 @@
+{
+  "_comment": "PLANTILLA. Copiar este archivo a ~/.kiro/settings/mcp.json (carpeta de usuario, NO el repo) y reemplazar los placeholders por tus valores reales. NUNCA versiones el archivo con tokens reales. Los tokens son 2 SEPARADOS: uno de Jira (scopes read/write:jira-work, read:jira-user) y otro de Bitbucket (read/write:repository/workspace/pullrequest).",
+  "mcpServers": {
+    "jira": {
+      "command": "npx",
+      "args": ["-y", "@aashari/mcp-server-atlassian-jira"],
+      "env": {
+        "ATLASSIAN_SITE_NAME": "devactiva",
+        "ATLASSIAN_USER_EMAIL": "<TU_EMAIL_ATLASSIAN>",
+        "ATLASSIAN_API_TOKEN": "<TU_TOKEN_JIRA>"
+      }
+    },
+    "bitbucket": {
+      "command": "npx",
+      "args": ["-y", "@aashari/mcp-server-atlassian-bitbucket"],
+      "env": {
+        "ATLASSIAN_USER_EMAIL": "<TU_EMAIL_ATLASSIAN>",
+        "ATLASSIAN_API_TOKEN": "<TU_TOKEN_BITBUCKET>",
+        "BITBUCKET_DEFAULT_WORKSPACE": "fordar"
+      }
+    }
+  }
+}

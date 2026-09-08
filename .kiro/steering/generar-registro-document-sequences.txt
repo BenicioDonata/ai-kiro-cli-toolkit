@@ -1,0 +1,7 @@
+ INSERT INTO public.acm_awr_document_sequences
+(document_sequence_id, document_sequence_code, document_sequence_name, document_sequence_prefix, document_sequence_sufix, document_sequence_size,
+document_sequence_step, document_sequence_next_number, document_sequence_last_use_dt, document_sequence_initiated_flag, document_sequence_visible,
+document_sequence_visible_order, document_sequence_deleted, document_sequence_created_dt, document_sequence_created_user_id, document_sequence_updated_dt,
+document_sequence_updated_user_id, document_sequence_deleted_dt, document_sequence_deleted_user_id)
+VALUES(23, 'pre', 'Secuencia para numerar ordenes de presupuesto', 'PRE-', '-%day%', 2, 1, 270, '2026-07-27 15:41:00.705', 1, 1, 100000, 0, '2026-05-06
+17:24:13.974', 1, NULL, NULL, NULL, NULL;

@@ -1,0 +1,39 @@
+# Temporales de sesiones (scripts descartables, logs de trabajo)
+.tmp/
+**/_*.ps1
+**/_*.py
+**/_*.txt
+**/_*.json
+
+# Archivos de trabajo temporales sueltos
+temp_*
+tmp_*
+
+# Python
+__pycache__/
+*.pyc
+
+# Credenciales (NUNCA versionar)
+credenciales-jira.json
+
+# Transcripciones de meets: versionar la CARPETA (existe al clonar) pero NO su contenido.
+# Se permiten solo el README (explica la convencion) y el .gitkeep.
+transcripciones-meets/*
+!transcripciones-meets/README.md
+!transcripciones-meets/.gitkeep
+
+# Config MCP con secretos (cada dev usa su ~/.kiro/settings/mcp.json local).
+# Si algun mcp.json cae dentro del repo, ignorarlo salvo el ejemplo.
+mcp.json
+!mcp.json.example
+.env
+.env.*
+!.env.example
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Editor
+.vscode/
+.idea/

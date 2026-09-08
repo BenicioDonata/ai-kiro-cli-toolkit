@@ -1,12 +1,61 @@
 # ================================================================
-# >>> RETOMAR AQUI (07/09) - PRUEBA REAL DMSDELIVER-1815 EN CURSO <<<
+# >>> OPTIMIZACION DE TOKENS + PROMPT DEL AGENTE (08/09) <<<
 # ================================================================
 
-## Donde quedamos
-Probando el flujo completo con la epica **DMSDELIVER-1815** (Repuestos: Emision de Facturas).
-Pasos hechos: **analize-us OK** + **design-db OK** (2 DERs) + **generate-sql OK** (07/09).
-PROXIMO PASO: exportar los 2 .png (GATE 2, manual desde ERD Editor) + **create-task 1815** (crea la TC en Jira).
-ANTES de create-task: PREGUNTAR la Epic DEV destino de la TC (no definida aun).
+## Que se hizo esta sesion (08/09) - refactor de contexto auto-cargado + reversion del prompt
+Objetivo: bajar tokens del contexto auto-cargado SIN perder detalle ni romper el flujo. Todo verificado.
+
+### Fase 1 - Split de plantillas de config-TC (bajo demanda)
+- NUEVO `.kiro/steering/configuracion-tareas-constructivas-plantillas.md` (inclusion: manual = bajo demanda) con las PLANTILLAS LITERALES de subtareas (L2 Admin, L2 DMS, L1 BAAS, L4 MFE, L5 Batch) y DevOps (scripts, repos).
+- En `configuracion-tareas-constructivas.md` esos bloques de plantilla se reemplazaron por PUNTEROS ("Plantilla literal en ...-plantillas.md, la lee create-task"). TODAS las REGLAS quedaron (object_title, object_parent_id nunca 0, links clickeables, Figma, servicios involucrados, DDP, Linkeo, REGLA OBLIGATORIA, patrones tecnicos, estandar de datos). config-TC: 52.7 -> 49.9 KB.
+- `create-task/SKILL.md`: la seccion "Ejemplos de subtareas (MOLDE)" ahora indica leer el nuevo archivo de plantillas con la tool read.
+- `.example` (_comment_resources) y README (estructura + tabla componentes + blockquote modelo de carga) actualizados. El archivo nuevo NO va en resources (es bajo demanda).
+
+### Fase 2 - Mover relaciones service-to-service duplicadas del mapa
+- Los 6 bloques `**Relaciones service-to-service (XXXX):**` (1671, 1679, 1683, 1687, 1807, 1815) se MOVIERON de `mapa-servicios.md` (auto-cargado) a `mapa-servicios-relaciones.md` (bajo demanda), en la seccion "Relaciones por epica (informes y facturacion)". En el mapa quedo un puntero de una linea por cada uno.
+- Verificado: los 6 quedaron INTEGROS en el archivo de relaciones ANTES de sacarlos del mapa (regla: primero agregar en destino, verificar, recien borrar del origen). mapa-servicios.md: 74.5 -> 71.8 KB. relaciones (bajo demanda): 12.2 KB.
+- NO se hizo la "opcion 2" (densificar notas): DESCARTADA por bajo beneficio (~3-5 KB) y ALTO riesgo silencioso (perder un dato al reescribir, sin verificacion posible). El grueso del mapa es INDICE acumulado (conocimiento que solo vive ahi, NO se versiona el analisis) -> no se comprime. Si el mapa crece, la mejor via futura es ARCHIVAR epicas cerradas a un mapa-servicios-historico.md (bajo demanda), no reescribir.
+
+### Reversion del PROMPT del agente
+- Reescrito el `"prompt"` en `.kiro/agents/dms-dev.json.example` (JSON validado OK, promptLen=2990): identidad anclada a los PATRONES REALES verificados (BAAS Slim4/PHP8.2 ADR con src/Action + src/Domain/<Entity>/{Model,Service,Data/BusinessRulesValidator} + CommandConstant + Routes; MFE ADR via MicroserviceClient/CONST_MS_NAME + Actions loadFromState + Twig; AWS S3/SQS/lambda/playbooks; MongoDB) + criterio de modelado y CONTABLE + triangulacion US/MEET/codigo + no inventar alcance + marcar discrepancias + consultar puntos tecnicos con el TL + flujo 4 pasos con 2 gates + herramientas MCP/scripts.
+- CLAVE de performance: el prompt NO duplica reglas del steering ("las reglas viven en el steering, seguilas de ahi, no las memorices"); corrige la contradiccion vieja del "no leas archivos" (ahora dice leer bajo demanda con read). Sin bloque de patrones-reglas para no duplicar.
+- **PENDIENTE LADO USUARIO:** el prompt ACTIVO esta en `~/.kiro/agents/dms-dev.json` (global, con tokens) - NO se pudo tocar (credenciales). El TL debe copiar el prompt nuevo del .example al global y reiniciar la sesion para que lo tome.
+
+### Archivos tocados (08/09)
+- NUEVO: .kiro/steering/configuracion-tareas-constructivas-plantillas.md
+- EDITADOS: .kiro/steering/configuracion-tareas-constructivas.md, .kiro/steering/mapa-servicios.md, .kiro/steering/mapa-servicios-relaciones.md, .kiro/skills/create-task/SKILL.md, .kiro/agents/dms-dev.json.example, README.md
+- Commit: pendiente (lo maneja el TL). Sin cambios en Jira ni en el flujo funcional.
+
+# ================================================================
+
+
+# ================================================================
+# >>> DMSDELIVER-1815 - FINALIZADA (TC + subtareas + DevOps creados en Jira) <<<
+# ================================================================
+
+## Estado: CERRADA
+Flujo completo corrido de punta a punta para **DMSDELIVER-1815** (Repuestos: Emision de Facturas):
+analyze-us OK + design-db OK (2 DERs) + generate-sql OK (validado en Docker) + create-task OK.
+**TC creada DEV-4597** (bajo Epic DEV-4587 "FACTURA COMPRA"). Subtareas: L1a=DEV-4598, L1b=DEV-4599,
+L1c=DEV-4600, L1d=DEV-4601, L2=DEV-4602, L4=DEV-4603. DevOps: DEV-4595 (repos), DEV-4596 (scripts).
+Registrada en mapa-servicios.md (entrada "TC CREADA"). Nada pendiente de esta epica.
+
+Pendiente MENOR (no bloqueante, comunicacion funcional): avisar al funcional que el TEXTO de C4/C5 de
+US-1843 quedo "(100/Alicuota)" y no coincide con su Excel de totales -> se implemento segun el Excel.
+
+## Contexto de la epica 1815 (referencia historica, ya bajada a Jira)
+- **Tipo:** mixto (tablas nuevas + ALTER + logica de calculo). Primera funcionalidad de FACTURACION de venta.
+- **14 US en alcance** (Ready To Develop). 1817 (desde OV) y 1873 (Contado) FUERA (To Be Approved). NC/ND = otra epica.
+- **Tabla nucleo:** `dms_spare_part_sale_invoices` (VENTA) - NO confundir con `dms_spare_part_invoices` (COMPRA/ingreso, epica 1770, ya existe en erd-documents/COMPRAS/COMPROBANTE-REPUESTOS/). Repos NUEVOS: `baas-spare-part-sale-invoices` + `mfe-spare-part-sale-invoices`.
+- **3 consultas funcionales: TODAS RESUELTAS** (ver CONSULTAS-FUNCIONALES-DMSDELIVER-1815.md):
+  - C1 (bloqueante): tabla de comprobantes = DOS TABLAS DISTINTAS (venta separada de compra). RESUELTA -> dms_spare_part_sale_invoices.
+  - C2: formulas de totales -> Clara corrigio la US-1843 + adjunto Excel (Ejemplo-totales-Factura-emitida.xlsx en la carpeta). Formula: Monto IVA = Base*Alicuota/100; Subtotal c/desc = Subtotal*(100-desc)/100; Total = Subtotal c/desc + Perc IVA + Perc IIBB (sin re-sumar IVA). Pendiente menor: avisar a Clara que el TEXTO de C4/C5 quedo "(100/Alicuota)" que no coincide con su Excel -> implementar segun Excel.
+  - C3: Forma de Ingreso = TABLA TECNICA `acm_awr_spare_part_sale_invoice_entry_types` (puede extenderse, NO flag). RESUELTA.
+
+## OUTPUT generado en erd-documents/DMSDELIVER-1815/
+- `ANALISIS-DMSDELIVER-1815.md` (completo, 3 bloques + re-analisis + correccion nombre tabla)
+- `CONSULTAS-FUNCIONALES-DMSDELIVER-1815.md` (3 consultas resueltas)
+- `nucleo-comprobante-venta.erd.json` (18 tablas, 19 rels, 1 UQ + memo) - cabecera/detalle/percepciones/cuotas/entry_types/rel + verdes
 
 ## generate-sql 1815 - COMPLETADO Y VALIDADO (07/09)
 SQL generado en erd-documents/DMSDELIVER-1815/ y VALIDADO contra Postgres 16 en Docker (los 3 pasan):
@@ -59,7 +108,7 @@ DevOps: repos NUEVOS SI (baas-spare-part-sale-invoices + mfe + baas-lookup-colle
 - **Regla 29** (proyecto-dms): solo se analizan US en Ready To Develop.
 - **Regla 30** (proyecto-dms): el analisis NO se corta por consultas bloqueantes; se analiza TODO y al final se listan ordenadas por prioridad; con las respuestas -> re-analisis; si cierra -> siguiente comando.
 - **Regla 31** (proyecto-dms): estandares OBLIGATORIOS al generar el DER (comentario en cada campo, DEFAULTs, NULL/NOT NULL exacto, UQ solo con respaldo, tecnica-catalogo vs detalle-1:N, memo morado, relaciones identification:false, consultar DERs existentes antes de nombrar). Reforzado tambien en skill design-db.
-- analize-us: cierre reescrito (lista consultas ordenadas por prioridad al final). make-tc Gate 1 alineado.
+- analyze-us: cierre reescrito (lista consultas ordenadas por prioridad al final). make-tc Gate 1 alineado.
 - Generalizacion de roles: "el TL" (antes Manuel) y "el funcional" (antes Clara). Assignee Jira sigue siendo manuel.contrera.
 - mapa-servicios.md: agregada la entrada de la epica 1815 (regla 27 - mapa vivo).
 
@@ -78,11 +127,11 @@ DevOps: repos NUEVOS SI (baas-spare-part-sale-invoices + mfe + baas-lookup-colle
 
 
 
-## >>> PRUEBA REAL EN CURSO - analize-us 1815 (07/09) <<<
-- Se esta probando el flujo con la epica DMSDELIVER-1815 (Repuestos: Emision de Facturas). analize-us corrio OK: leyo epica+16 US por MCP, detecto y extrajo la MEET (transcripciones-meets/MEET-DMSDELIVER-1815.docx, via python-docx), aplico reglas (RTD -> 1817/1873 fuera; selectores->tabla tecnica; criterio contable), consulto puntos tecnicos con el TL, genero ANALISIS + CONSULTAS-FUNCIONALES en erd-documents/DMSDELIVER-1815/.
+## >>> PRUEBA REAL EN CURSO - analyze-us 1815 (07/09) <<<
+- Se esta probando el flujo con la epica DMSDELIVER-1815 (Repuestos: Emision de Facturas). analyze-us corrio OK: leyo epica+16 US por MCP, detecto y extrajo la MEET (transcripciones-meets/MEET-DMSDELIVER-1815.docx, via python-docx), aplico reglas (RTD -> 1817/1873 fuera; selectores->tabla tecnica; criterio contable), consulto puntos tecnicos con el TL, genero ANALISIS + CONSULTAS-FUNCIONALES en erd-documents/DMSDELIVER-1815/.
 - Analisis completo de las 14 US en alcance (3 bloques). BLOQUEADO para design-db por Consulta 1 (tabla de comprobantes: unificacion repuestos/cliente/venta). Consultas 2 y 3 no bloqueantes. Esperando definiciones del funcional -> luego RE-ANALISIS.
-- **REGLA NUEVA 30 (VERIFICADA en la prueba)**: el analisis NO se corta por consultas bloqueantes; se analiza TODO de punta a punta y RECIEN AL FINAL se listan las consultas ordenadas por prioridad (bloqueantes primero). Con las definiciones -> re-analisis con lo que ya se tiene; si cierra, se sigue con design-db. Agregada a proyecto-dms.md (regla 30), analize-us (cierre reescrito) y make-tc (Gate 1). Correccion de comportamiento: en esta prueba fui frenando de a poco en cada consulta -> debe analizarse todo primero.
-- Tambien se agrego: cierre de analize-us lista consultas ordenadas por prioridad SIEMPRE (bloqueantes primero); regla 29 (solo US Ready To Develop).
+- **REGLA NUEVA 30 (VERIFICADA en la prueba)**: el analisis NO se corta por consultas bloqueantes; se analiza TODO de punta a punta y RECIEN AL FINAL se listan las consultas ordenadas por prioridad (bloqueantes primero). Con las definiciones -> re-analisis con lo que ya se tiene; si cierra, se sigue con design-db. Agregada a proyecto-dms.md (regla 30), analyze-us (cierre reescrito) y make-tc (Gate 1). Correccion de comportamiento: en esta prueba fui frenando de a poco en cada consulta -> debe analizarse todo primero.
+- Tambien se agrego: cierre de analyze-us lista consultas ordenadas por prioridad SIEMPRE (bloqueantes primero); regla 29 (solo US Ready To Develop).
 
 
 # ESTADO DE LA SESION - Suite Kiro (MCP + reestructuracion) - 2026-09-04
@@ -96,15 +145,15 @@ DevOps: repos NUEVOS SI (baas-spare-part-sale-invoices + mfe + baas-lookup-colle
 2. **README.md REESCRITO** como guia de onboarding (9 secciones). Nombre de repo/carpeta = `kiro-cli-toolkit`. SIN refs al repo personal de GitHub.
 3. **SETUP-MCP-CREDENCIALES.md REESCRITO** con el metodo Plan C REAL (agente global con tokens hardcodeados; descarta el metodo viejo $VAR).
 4. **Limpieza refs historicas KIRO-MANU-TEAM**: prompt-kiro.md (10 rutas -> refs relativas a ejemplos), configuracion-tareas-constructivas.md L685 (ruta portable). KIRO-COMO-USAR-ESTA-MARAVILLA.txt ELIMINADO por Manuel. erd-documents/ SE QUEDA (para probar el flujo local).
-5. **ORQUESTADOR creado**: `.kiro/skills/make-tc/SKILL.md`. Encadena los 4 pasos (analize-us -> design-db -> generate-sql -> create-task) con 2 GATES humanos: (G1) validar analisis tras analize-us; (G2) exportar el .png del DER a mano tras design-db+generate-sql (solo si hay DER). No toca Jira hasta el Tramo 4. Reusa los 4 skills, no duplica logica. El README ya menciona make-tc como el orquestador.
+5. **ORQUESTADOR creado**: `.kiro/skills/make-tc/SKILL.md`. Encadena los 4 pasos (analyze-us -> design-db -> generate-sql -> create-task) con 2 GATES humanos: (G1) validar analisis tras analyze-us; (G2) exportar el .png del DER a mano tras design-db+generate-sql (solo si hay DER). No toca Jira hasta el Tramo 4. Reusa los 4 skills, no duplica logica. El README ya menciona make-tc como el orquestador.
 6. **Render automatico del .png DESCARTADO** (investigado a fondo): el web component @dineug/erd-editor renderiza en **closed shadow root** y su API publica NO expone export a PNG (solo getSchemaSQL). El plugin de VS Code solo registra comandos showSource/showEditor (sin export). Puppeteer no puede extraer el PNG de forma limpia/estable. DECISION: el .png sigue siendo MANUAL (Kiro/usuario lo exporta desde ERD Editor); el orquestador para en GATE 2 y lo pide. Se probo Puppeteer + esm.run (el custom element carga, pero shadowRoot=null por ser closed) y se descarto.
-7. **Rama `develop` de erd-documents DOCUMENTADA**: verificado que master/main da 404 "Commit not found". Los DERs se leen de `bb_get /repositories/fordar/erd-documents/src/develop/<DOMINIO>/...`. Anotado en: analize-us, design-db, make-tc (SKILL.md) + configuracion-tareas-constructivas.md + proyecto-dms.md.
-8. **CONSULTAS FUNCIONALES en el flujo**: analize-us ahora DETECTA dudas para el funcional, las redacta CLARAS y autocontenidas (numeradas, BLOQUEANTE/NO BLOQUEANTE) en `CONSULTAS-FUNCIONALES-DMSDELIVER-XXXX.md` (enunciado + origen US + por que importa + opciones/recomendacion + campo Respuesta). El cierre de analize-us y el GATE 1 de make-tc: si hay BLOQUEANTES abiertas NO se avanza -> el usuario las pasa al funcional, trae respuestas, se vuelcan al archivo y se RE-ANALIZA; NO BLOQUEANTES permiten avanzar con supuesto explicito. Ajustado en analize-us (paso 13 + output + cierre) y make-tc (Tramo 1 + tabla gates + reglas).
-9. **DIRECTORIO transcripciones-meets/** (raiz del toolkit): creado con README + `.gitkeep`. Convencion `MEET-DMSDELIVER-XXXX.doc(x)`. analize-us mira ese directorio: si esta la meet la suma como contexto de refinamiento; si no esta, sigue SIN meet (no frena), avisando. RE-ANALISIS: relee las US de Jira + vuelve a mirar el directorio (por si se dejo la meet) + incorpora respuestas de consultas funcionales. Ajustado en analize-us (seccion Re-analisis + paso 3 MEET) + steering (proyecto-dms regla 16 y seccion MEET, configuracion-tareas-constructivas flujo + seccion MEET + tablas de fuentes). **Git: se VERSIONA la carpeta (README + .gitkeep) pero NO su contenido** (`.gitignore`: `transcripciones-meets/*` + excepciones README/.gitkeep). VERIFICADO con git check-ignore: la carpeta existe al clonar, las transcripciones .doc(x) quedan ignoradas.
-10. **MAPA DE SERVICIOS VIVO / ACUMULATIVO**: `mapa-servicios.md` (steering, auto-cargado) es el INDICE VIVO. Regla: cada vez que se mapea un repo/servicio nuevo o se crea/analiza un DER, se AGREGA/ACTUALIZA su entrada para futuros analisis sin re-mapear. analize-us lo actualiza al mapear (paso 5); create-task registra los servicios/tablas nuevos que crea la TC (cierre). Formato conciso (fila por servicio + relacion s2s); detalle profundo en el ANALISIS de la epica, no en el mapa (para que escale). Encabezado del mapa marcado como "Documento VIVO/acumulativo". Formalizado como regla 27 en proyecto-dms.md.
+7. **Rama `develop` de erd-documents DOCUMENTADA**: verificado que master/main da 404 "Commit not found". Los DERs se leen de `bb_get /repositories/fordar/erd-documents/src/develop/<DOMINIO>/...`. Anotado en: analyze-us, design-db, make-tc (SKILL.md) + configuracion-tareas-constructivas.md + proyecto-dms.md.
+8. **CONSULTAS FUNCIONALES en el flujo**: analyze-us ahora DETECTA dudas para el funcional, las redacta CLARAS y autocontenidas (numeradas, BLOQUEANTE/NO BLOQUEANTE) en `CONSULTAS-FUNCIONALES-DMSDELIVER-XXXX.md` (enunciado + origen US + por que importa + opciones/recomendacion + campo Respuesta). El cierre de analyze-us y el GATE 1 de make-tc: si hay BLOQUEANTES abiertas NO se avanza -> el usuario las pasa al funcional, trae respuestas, se vuelcan al archivo y se RE-ANALIZA; NO BLOQUEANTES permiten avanzar con supuesto explicito. Ajustado en analyze-us (paso 13 + output + cierre) y make-tc (Tramo 1 + tabla gates + reglas).
+9. **DIRECTORIO transcripciones-meets/** (raiz del toolkit): creado con README + `.gitkeep`. Convencion `MEET-DMSDELIVER-XXXX.doc(x)`. analyze-us mira ese directorio: si esta la meet la suma como contexto de refinamiento; si no esta, sigue SIN meet (no frena), avisando. RE-ANALISIS: relee las US de Jira + vuelve a mirar el directorio (por si se dejo la meet) + incorpora respuestas de consultas funcionales. Ajustado en analyze-us (seccion Re-analisis + paso 3 MEET) + steering (proyecto-dms regla 16 y seccion MEET, configuracion-tareas-constructivas flujo + seccion MEET + tablas de fuentes). **Git: se VERSIONA la carpeta (README + .gitkeep) pero NO su contenido** (`.gitignore`: `transcripciones-meets/*` + excepciones README/.gitkeep). VERIFICADO con git check-ignore: la carpeta existe al clonar, las transcripciones .doc(x) quedan ignoradas.
+10. **MAPA DE SERVICIOS VIVO / ACUMULATIVO**: `mapa-servicios.md` (steering, auto-cargado) es el INDICE VIVO. Regla: cada vez que se mapea un repo/servicio nuevo o se crea/analiza un DER, se AGREGA/ACTUALIZA su entrada para futuros analisis sin re-mapear. analyze-us lo actualiza al mapear (paso 5); create-task registra los servicios/tablas nuevos que crea la TC (cierre). Formato conciso (fila por servicio + relacion s2s); detalle profundo en el ANALISIS de la epica, no en el mapa (para que escale). Encabezado del mapa marcado como "Documento VIVO/acumulativo". Formalizado como regla 27 en proyecto-dms.md.
 11. **VALIDADOR DE SQL (delegado a Postgres en Docker)**: creado `scripts/validate_sql.py`. Levanta un Postgres efimero, crea STUBS (solo PK) de tablas externas referenciadas por FK + funcion `udf_super_admin_user_id()`, corre el DDL con ON_ERROR_STOP=1 y reporta OK/error con linea. VERIFICADO: SQL valido -> exit 0 "SQL VALIDO" + nota de tablas externas; SQL con error -> exit 1 con el error exacto de Postgres. Integrado en generate-sql (paso "Validacion del SQL") y make-tc (Tramo 5b). Red de seguridad: si no hay Docker, avisa y continua (no bloqueo duro). Detecta errores de sintaxis/tipos/constraints antes de crear la TC.
 12. **README: seccion ARQUITECTURA Y ORQUESTACION** agregada (seccion 2): componentes (agente/steering/skills/MCP/scripts), modelo de delegacion (que resuelve cada herramienta), diagrama de gates humanos, conocimiento acumulativo. Secciones renumeradas 1-10. validate_sql.py en tabla de scripts + estructura. (Nota: hubo que corregir mojibake por un Set-Content -Encoding UTF8; los diagramas quedaron en ASCII simple.)
-13. **PUNTO TECNICO A DEFINIR = consultar con el TL, NO decidir solo**: si tras el analisis (o durante DER/SQL) surge una decision de IMPLEMENTACION no resuelta por US/MEET/estandares (nombre ambiguo, separar/unificar BAAS, modelado dudoso, indice/FK opcional, nombre menu-component/agrupador/categoria, etc.), se CONSULTA con el TL (punto + opciones + recomendacion) antes de decidir/bajar a TC. Distinto de consulta funcional (esa va al funcional). Agregado en: analize-us (paso 14 + output "Puntos tecnicos a definir" + cierre 2b), design-db (seccion punto tecnico), generate-sql (seccion punto tecnico), make-tc (Gate 1 + regla transversal), proyecto-dms.md (regla 28), README (Gate 1 arquitectura).
+13. **PUNTO TECNICO A DEFINIR = consultar con el TL, NO decidir solo**: si tras el analisis (o durante DER/SQL) surge una decision de IMPLEMENTACION no resuelta por US/MEET/estandares (nombre ambiguo, separar/unificar BAAS, modelado dudoso, indice/FK opcional, nombre menu-component/agrupador/categoria, etc.), se CONSULTA con el TL (punto + opciones + recomendacion) antes de decidir/bajar a TC. Distinto de consulta funcional (esa va al funcional). Agregado en: analyze-us (paso 14 + output "Puntos tecnicos a definir" + cierre 2b), design-db (seccion punto tecnico), generate-sql (seccion punto tecnico), make-tc (Gate 1 + regla transversal), proyecto-dms.md (regla 28), README (Gate 1 arquitectura).
 
 14. **GENERALIZACION DE ROLES (04/09)**: (a) consultas funcionales van "al funcional" (sin nombre; antes "Clara"); (b) el rol que valida/decide y ejecuta la herramienta es "el TL" (Tech Lead; antes "Manuel"). OJO: el **assignee** de TC/subtareas/DevOps en Jira SIGUE siendo `manuel.contrera` (dato operativo, NO se toca). Cambiado en skills, steering (proyecto-dms + configuracion-tareas), README y agente example (JSON validado OK). Se conservan menciones historicas (VERIFICADO con Manuel, CONFIRMADO Clara, git, ejemplos) como trazabilidad.
 15. **CORRECCION parent de la TC en create-task**: decia "parent = Epic DMSDELIVER-XXXX" (MAL). Corregido: la TC cuelga de la **Epic del proyecto DEV** que el TL indique (ej. COMPRAS DEV-4349); a las US de DMSDELIVER se linkea por `implements`. Precondicion ahora exige preguntar la Epic destino de DEV. README seccion 6 nueva "Valores y parametros de trabajo": las 2 epicas (funcional DMSDELIVER vs Epic DEV destino), datos fijos Jira (proyecto DEV, assignee manuel.contrera, priority/severity/label kiro_tasks), ramas (repos master>stage>develop, erd-documents develop), roles TL/funcional. Secciones renumeradas 1-11.
@@ -138,7 +187,7 @@ DevOps: repos NUEVOS SI (baas-spare-part-sale-invoices + mfe + baas-lookup-colle
 - Candidato: MCP `ITSpecialist111/MicrosoftGraph_Transcript_MCP` (trae transcripts de Teams via Microsoft Graph API, OAuth OBO). API oficial: Graph `List transcripts` / `Get callTranscript`.
 - **BLOQUEANTE (requiere IT/admin del tenant):** app registrada en Azure AD/Entra ID (client ID + secret) + permisos Graph (`OnlineMeetingTranscript.Read.All`, `Files.Read.All`/`Sites.Read.All`) con **consentimiento de admin**. La doc de Graph aclara: "Access to this API is governed by tenant administrator settings". El acceso de USUARIO a SharePoint NO alcanza para la API.
 - El transcript se obtiene por meetingId/transcriptId de Graph, NO por la URL de SharePoint -> habria que resolver el meeting.
-- **DECISION (04/09): seguimos MANUAL** (bajar el Transcript desde Stream y pegarlo en `transcripciones-meets/MEET-DMSDELIVER-XXXX.docx`). Cuando IT provea la app de Azure AD, integrar el MCP al agente dms-dev (igual que Jira/Bitbucket) + un paso/skill de transcripcion que delegue en el MCP y deje el .doc en transcripciones-meets/, previo a analize-us.
+- **DECISION (04/09): seguimos MANUAL** (bajar el Transcript desde Stream y pegarlo en `transcripciones-meets/MEET-DMSDELIVER-XXXX.docx`). Cuando IT provea la app de Azure AD, integrar el MCP al agente dms-dev (igual que Jira/Bitbucket) + un paso/skill de transcripcion que delegue en el MCP y deje el .doc en transcripciones-meets/, previo a analyze-us.
 
 ---
 
@@ -190,10 +239,10 @@ jira_get /myself OK, bb_get repos OK, jira escritura/delete OK (ver historial ma
 ---
 
 ## >>> FLUJO SEPARADO EN 4 COMANDOS (04/09) - skills creados, PENDIENTE PROBAR <<<
-El monolito make-tkt se separo en 4 skills individuales (make-tkt NO se toco, queda como referencia; el orquestador se vera mas adelante). Cada comando = un skill en `.kiro/skills/<nombre>/SKILL.md`. Se invocan por nombre: "analize-us XXXX" (XXXX = numero de epica -> DMSDELIVER-XXXX).
+El monolito make-tkt se separo en 4 skills individuales (make-tkt NO se toco, queda como referencia; el orquestador se vera mas adelante). Cada comando = un skill en `.kiro/skills/<nombre>/SKILL.md`. Se invocan por nombre: "analyze-us XXXX" (XXXX = numero de epica -> DMSDELIVER-XXXX).
 
 ### Cadena secuencial (cada paso verifica el output del anterior):
-1. **analize-us XXXX** -> lee epica+US por MCP (JQL parent, fallback issuelinks Polaris), mapea repos/DERs por MCP, analiza (lider tecnico + criterio contable). Determina el TIPO DE EPICA (tablas-nuevas/alter/reporte-funcion/mixto) y esboza comandos. Escribe `erd-documents/DMSDELIVER-XXXX/ANALISIS-DMSDELIVER-XXXX.md`. ES EL CHECKPOINT: presenta el analisis y espera confirmacion del usuario. NO toca Jira.
+1. **analyze-us XXXX** -> lee epica+US por MCP (JQL parent, fallback issuelinks Polaris), mapea repos/DERs por MCP, analiza (lider tecnico + criterio contable). Determina el TIPO DE EPICA (tablas-nuevas/alter/reporte-funcion/mixto) y esboza comandos. Escribe `erd-documents/DMSDELIVER-XXXX/ANALISIS-DMSDELIVER-XXXX.md`. ES EL CHECKPOINT: presenta el analisis y espera confirmacion del usuario. NO toca Jira.
 2. **design-db XXXX** -> lee el ANALISIS, confecciona el DER `*.erd.json` (segun TIPO: reporte-funcion no lleva DER). NO toca Jira. Recuerda exportar el .png manual.
 3. **generate-sql XXXX** -> lee DER+analisis, genera `*.sql` (DDL maestro o funcion fn_*) + `*-datos-tablas-tecnicas.sql` + `analisis-comandos.txt`. NO toca Jira.
 4. **create-task XXXX** -> verifica analisis+DER+SQL+.png, crea en Jira por MCP: DevOps (repos/scripts), TC + subtareas (L1-L5, sin L6), links (implements->US, is blocked by<-DevOps), adjuntos (por script: .png/.sql/DDP/prototipos). UNICO que escribe en Jira.
@@ -201,7 +250,7 @@ El monolito make-tkt se separo en 4 skills individuales (make-tkt NO se toco, qu
 ### Puntos de diseno clave:
 - INPUT (US, repos, DERs) por MCP. OUTPUT en `erd-documents/DMSDELIVER-XXXX/` del workspace. Los 4 skills verifican que el repo erd-documents este en el workspace antes de escribir.
 - El .png del DER es MANUAL del usuario (export desde ERD Editor). create-task lo verifica y frena si falta.
-- El TIPO DE EPICA (definido en analize-us) fluye a design-db y generate-sql para decidir DER/DDL/funcion sin ambiguedad.
+- El TIPO DE EPICA (definido en analyze-us) fluye a design-db y generate-sql para decidir DER/DDL/funcion sin ambiguedad.
 - Los 3 primeros pasos NO tocan Jira (solo create-task escribe) -> se puede iterar/ajustar sin ensuciar Jira.
 
 ### PENDIENTE: probar el flujo completo con una epica nueva (Manuel la tendria hoy 04/09).

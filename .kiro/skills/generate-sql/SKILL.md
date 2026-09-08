@@ -6,7 +6,7 @@ description: Paso 3 del flujo de Tarea Constructiva. Toma el DER (.erd.json) y e
 # Skill: generate-sql (paso 3 - SQL)
 
 Invocacion: "generate-sql XXXX" (XXXX = numero de epica -> DMSDELIVER-XXXX).
-Tercer comando: analize-us -> design-db -> **generate-sql** -> create-task.
+Tercer comando: analyze-us -> design-db -> **generate-sql** -> create-task.
 Genera el/los .sql. NO crea nada en Jira.
 
 ## Precondicion (verificar antes de arrancar)

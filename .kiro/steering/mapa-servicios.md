@@ -1,7 +1,7 @@
 # Mapa de Servicios - DMS Delivery
 
 > **Documento VIVO / acumulativo.** Cada vez que se mapea un repo/servicio nuevo o se crea/analiza un DER
-> (en `analize-us` o al crear una TC en `create-task`), se AGREGA/ACTUALIZA su entrada aca para que los
+> (en `analyze-us` o al crear una TC en `create-task`), se AGREGA/ACTUALIZA su entrada aca para que los
 > futuros analisis lo tengan disponible sin re-mapear. Es el INDICE VIVO de servicios/tablas: entradas
 > compactas (una fila por servicio: BAAS/MFE, tabla principal, funcion; + relacion service-to-service si aplica).
 > El detalle profundo (paths de Model/Action, campos exactos) vive en el ANALISIS de cada epica
@@ -242,10 +242,7 @@ Campos agregados a `dms_chart_of_accounts`:
 | `mfe-ledger-balances` | Contabilidad (modulo DMS landing, object_title='Contabilidad') | Landing 'Balances y Mayores' (SIN BAAS). Agrupa cards de informes; en esta epica solo Mayor activo (resto url '#': Balance Suma y Saldos, Balances, Balances Personalizados, Diario, Archivo SnapOp, Impuestos, Archivos). Comandos: ledger_balances.find/read (visibilidad por perfil) |
 | `mfe-general-ledger` | Contabilidad (via landing mfe-ledger-balances) | Informe Mayor: filtros (Ejercicio, Fecha Desde/Hasta, Ajusta Inflacion, Centro de Costo opcional, grilla Cuentas nivel 'Cuenta' con toggle Incluir) + resultado (Fecha/Asiento/Leyenda/Cuenta/CC/Descripcion/Debe/Haber) + impresion Detallado/Totalizado a Pantalla/PDF/CSV (US-1677). PDF via baas-document-templates + baas-templates-merge, CSV directo |
 
-**Relaciones service-to-service (1671):**
-- `baas-general-ledger` lee `dms_journal_entries`/`dms_journal_entry_lines` (Asientos, DEV-4493), `dms_chart_of_accounts` (inflation_adjustment_flag, 1123/DEV-4481), `dms_coefficient_acc_periods`, `dms_cost_centers`, `dms_accounting_periods`.
-- `baas-general-ledger` -> `baas-document-templates` (plantilla del reporte por entity_code) + `baas-templates-merge` (POST /merge -> PDF).
-- `mfe-general-ledger` consume `baas-general-ledger`, `baas-accounting-periods`, `baas-cost-centers`, `baas-chart-of-accounts`.
+**Relaciones service-to-service (1671):** ver `mapa-servicios-relaciones.md`.
 
 ---
 
@@ -261,7 +258,7 @@ Campos agregados a `dms_chart_of_accounts`:
 |-----|---------------|---------|
 | `mfe-trial-balance` | Contabilidad (via landing mfe-ledger-balances) | Balance de Sumas y Saldos: filtros (Ejercicio, Fecha Desde/Hasta, Ajuste Inflacion, Saldos en cero, Destino) + pantalla (una fila por cuenta con Periodo y Acumulado Debe/Haber/Saldo) + impresion PDF (via document-templates+templates-merge) / CSV 8 columnas. Se accede desde la landing (card url '#' -> /mfe/trial-balance/) |
 
-**Relaciones service-to-service (1679):** `baas-trial-balance` lee `dms_journal_entries`/`dms_journal_entry_lines` (DEV-4493), `dms_chart_of_accounts` (is_leaf + inflation_adjustment_flag), `dms_coefficient_acc_periods`, `dms_accounting_periods`; -> `baas-document-templates` + `baas-templates-merge` (PDF). `mfe-trial-balance` consume `baas-trial-balance`, `baas-accounting-periods`, `baas-chart-of-accounts`.
+**Relaciones service-to-service (1679):** ver `mapa-servicios-relaciones.md`.
 
 ---
 
@@ -277,7 +274,7 @@ Campos agregados a `dms_chart_of_accounts`:
 |-----|---------------|---------|
 | `mfe-balance-sheet` | Contabilidad (via landing mfe-ledger-balances) | Cuadro de Balance: filtros (Ejercicio, Fecha Hasta, Destino) + consulta jerarquica (plan de cuentas ordenado por nivel; agrupadores muestran Total, hojas muestran Saldo) + impresion PDF (via document-templates+templates-merge) / CSV 3 columnas (Nombre, Saldo, Total). Se accede desde la landing (card 'Balances' url '#' -> /mfe/balance-sheet/) |
 
-**Relaciones service-to-service (1683):** `baas-balance-sheet` lee `dms_journal_entries`/`dms_journal_entry_lines` (DEV-4493), `dms_chart_of_accounts` (parent_id jerarquia + is_leaf + level + code), `dms_accounting_periods`; -> `baas-document-templates` + `baas-templates-merge` (PDF). `mfe-balance-sheet` consume `baas-balance-sheet`, `baas-accounting-periods`, `baas-chart-of-accounts`.
+**Relaciones service-to-service (1683):** ver `mapa-servicios-relaciones.md`.
 
 ---
 
@@ -293,7 +290,7 @@ Campos agregados a `dms_chart_of_accounts`:
 |-----|---------------|---------|
 | `mfe-custom-report-balance` | Contabilidad (via landing mfe-ledger-balances) | Balance Personalizado: filtros (Ejercicio, Balance Personalizado, Fecha Desde/Hasta) + listado por cuenta (Cuenta/Descripcion/Saldo/Signo) + consulta de asientos (drill-down, vista dentro del MFE) + descarga Pantalla/PDF/CSV con totalizador Deudor/Acreedor. Se accede desde la landing (card url '#' -> /mfe/custom-report-balance/) |
 
-**Relaciones service-to-service (1687):** `baas-custom-report-balance` lee `dms_custom_accounting_reports`/`dms_custom_accounting_report_accounts` (definicion informe, 1615/DEV-4486), `dms_journal_entries`/`dms_journal_entry_lines` (DEV-4493, desde su propio dominio), `dms_chart_of_accounts`, `dms_accounting_periods`; -> `baas-document-templates` + `baas-templates-merge` (PDF). `mfe-custom-report-balance` consume `baas-custom-report-balance`, `baas-custom-accounting-reports` (selector de informes), `baas-accounting-periods`.
+**Relaciones service-to-service (1687):** ver `mapa-servicios-relaciones.md`.
 
 ---
 
@@ -357,10 +354,7 @@ Campos agregados a `dms_chart_of_accounts`:
 
 **US-1809 (Aplicar Saldos de Clientes) - BLOQUEADA:** categoria Marketing, repos futuros `baas-customer-balance-applications` + `mfe-customer-balance-applications`. NO existe la tabla de comprobantes de cliente donde persistir los DB/CR de Transferencias (confirmado por Clara: se hara a futuro con la facturacion de ventas). Sin esa tabla, el nucleo (C5-C11) no tiene datos. Se retoma espejando la de proveedores. Detalle en OUTPUT/DMSDELIVER-1807/MAPEO-BLOQUEO-1809.md.
 
-**Relaciones service-to-service (1807):**
-- `baas-supplier-balance-applications` lee/actualiza `dms_supplier_invoices` + `dms_supplier_invoice_installments` (comprobantes deudor/acreedor + cuotas: paid_flag + applied_amt).
-- `baas-supplier-balance-applications` -> `baas-supplier-accounts` (Sub Cuenta / Cuenta Corriente), `baas-partners` (Proveedor).
-- El signo Deudor/Acreedor sale de la config de comprobantes (`voucher_type_account_nature_id`, US-1716/1790). Considera comprobantes de cuenta corriente y los generados por Transferencias (1768).
+**Relaciones service-to-service (1807):** ver `mapa-servicios-relaciones.md`.
 
 ---
 
@@ -827,4 +821,4 @@ CommercialCatalog, CommercialCatalogKit, VolumeDiscount, ProductCompatiblVehicle
 
 **ALTER a tablas existentes (1815, sin repos nuevos):** `dms_partners` (+ `dms_partner_iibb_perceptions` nueva: percepcion IVA flag + listado IIBB del cliente), `acm_awr_company` (PK `acm_awr_company_id`; columnas nuevas con prefijo `acm_awr_company_`: iibb, activity_start_date, iva_perception_agent_flag, iibb_perception_agent_flag; + `acm_awr_company_iva_perceptions` + `acm_awr_company_iibb_jurisdictions` nuevas: datos fiscales empresa), `acm_awr_branches` (localidad/provincia/CP/email), `dms_albaran` (billing_status_id + proforma_id nullable sin FK). + `rel_albaran_spare_part_sale_invoices` (N:M remito-factura). La cabecera `dms_spare_part_sale_invoices` tiene FK a `dms_price_lists` (Lista de Precios, baas-price-lists) y a `acm_awr_voucher_type_forms` (Formularios, tabla nueva de 1716).
 
-**Relaciones service-to-service (1815):** `baas-spare-part-sale-invoices` consume: baas-partners (cliente, IVA, domicilio, linea credito, percepciones), baas-lookup-companies (agente percepcion, listados IVA/IIBB), baas-commercial-catalog (repuesto/precio/impuesto), baas-kardex (costo), baas-accounting-concepts (concepto/grava/ejercicio + imputaciones de venta), baas-albaranes (lotes + genera remito), baas-lookup-voucher-types (FC/formularios), baas-lookup-sale-points + baas-lookup-voucher-booklets (punto de venta/talonario), baas-iibb-padron (padron IIBB epica 1589), baas-lookup-so-payment-conditions (condicion de pago), baas-document-templates + baas-templates-merge (PDF). Integracion ARCA (numero electronico) pendiente.
+**Relaciones service-to-service (1815):** ver `mapa-servicios-relaciones.md`.

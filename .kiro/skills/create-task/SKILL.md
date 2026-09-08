@@ -6,13 +6,13 @@ description: Paso 4 (final) del flujo de Tarea Constructiva. Crea en Jira la Tar
 # Skill: create-task (paso 4 - Creacion en Jira)
 
 Invocacion: "create-task XXXX" (XXXX = numero de epica -> DMSDELIVER-XXXX).
-Ultimo comando: analize-us -> design-db -> generate-sql -> **create-task**.
+Ultimo comando: analyze-us -> design-db -> generate-sql -> **create-task**.
 Crea todo en Jira por MCP + adjunta binarios por script.
 
 ## Precondicion (verificar antes de arrancar) - FRENAR si falta algo
 - Verificar que el repo `erd-documents` este disponible en el workspace (carpeta `erd-documents/`). Si no, avisar y frenar.
 En `erd-documents/DMSDELIVER-XXXX/` deben existir (segun el TIPO DE EPICA del analisis):
-1. `ANALISIS-DMSDELIVER-XXXX.md` (de analize-us). Si falta -> "Corre analize-us XXXX".
+1. `ANALISIS-DMSDELIVER-XXXX.md` (de analyze-us). Si falta -> "Corre analyze-us XXXX".
 2. El DER `*.erd.json` (de design-db) SALVO tipo `reporte-funcion` o `alter` sin FK externa. Si corresponde y falta -> "Corre design-db XXXX".
 3. El `*.sql` (de generate-sql: DDL maestro o funcion fn_*). Si falta -> "Corre generate-sql XXXX".
 4. El `*.png` del DER exportado manualmente (cuando hay DER). Si falta -> avisar: "Falta el .png del DER. Exportalo desde ERD Editor a la carpeta antes de continuar." y FRENAR.
@@ -26,7 +26,8 @@ Confirmar con el usuario la **Epic del proyecto DEV** bajo la cual se creara la 
   - Generar DDP: scripts/generate_ddp.py (template en .kiro/assets/ddp-stage-prod-template.docx).
 
 ## Ejemplos de subtareas (MOLDE) - carga BAJO DEMANDA
-Los ejemplos de tareas (`.kiro/steering/ejemplos/*.md`: TC, BAAS, MFE, batch, menu DMS/admin, DevOps) YA NO se auto-cargan (para ahorrar tokens). Cuando necesites el formato exacto de una subtarea, LEELO en ese momento con la tool `read` segun el tipo:
+Las **plantillas de estructura** (molde literal de cada subtarea/DevOps) viven en `.kiro/steering/configuracion-tareas-constructivas-plantillas.md` (NO se auto-carga). LEELA con la tool `read` al empezar a redactar los tickets (trae L1/L2 Admin/L2 DMS/L4/L5 + DevOps scripts/repos en un solo archivo).
+Los ejemplos de tareas REALES (`.kiro/steering/ejemplos/*.md`: TC, BAAS, MFE, batch, menu DMS/admin, DevOps) tampoco se auto-cargan. Cuando necesites el formato exacto de una subtarea, LEELO en ese momento con la tool `read` segun el tipo:
 - L1 BAAS + tabla -> `tarea-creacion-baas.md`; tabla tecnica solo-lectura + precarga -> `tarea-crear-tablas-solo-lectura-tecnicas.md`
 - L4 MFE -> `tarea-creacion-mfe.md`; L5 batch -> `tarea-creacion-batch.md`
 - L2 menu DMS -> `tarea-menu-dms.md`; menu admin -> `tarea-menu-admin.md`; menu-component dentro de modulo -> `tarea-crear-menu-dentro-modulo.md`

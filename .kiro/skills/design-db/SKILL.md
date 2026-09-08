@@ -1,18 +1,18 @@
 ---
 name: design-db
-description: Paso 2 del flujo de Tarea Constructiva. Toma el analisis ya generado por analize-us y confecciona el DER en formato .erd.json (plugin ERD Editor). Usar cuando el usuario diga "design-db XXXX" (XXXX = numero de epica DMSDELIVER). Dominio DMS Delivery.
+description: Paso 2 del flujo de Tarea Constructiva. Toma el analisis ya generado por analyze-us y confecciona el DER en formato .erd.json (plugin ERD Editor). Usar cuando el usuario diga "design-db XXXX" (XXXX = numero de epica DMSDELIVER). Dominio DMS Delivery.
 ---
 
 # Skill: design-db (paso 2 - DER)
 
 Invocacion: "design-db XXXX" (XXXX = numero de epica -> DMSDELIVER-XXXX).
-Segundo comando de la cadena: analize-us -> **design-db** -> generate-sql -> create-task.
+Segundo comando de la cadena: analyze-us -> **design-db** -> generate-sql -> create-task.
 Genera SOLO el DER (.erd.json). NO genera el .sql (eso es generate-sql) ni crea nada en Jira.
 
 ## Precondicion (verificar antes de arrancar)
 - Verificar que el repo `erd-documents` este disponible en el workspace (carpeta `erd-documents/` en la raiz). Si no, avisar y frenar.
-- Debe existir la carpeta `erd-documents/DMSDELIVER-XXXX/` con el `ANALISIS-DMSDELIVER-XXXX.md` (output de analize-us).
-- Si NO existe el analisis, avisar: "Falta el analisis. Corre primero analize-us XXXX." y FRENAR.
+- Debe existir la carpeta `erd-documents/DMSDELIVER-XXXX/` con el `ANALISIS-DMSDELIVER-XXXX.md` (output de analyze-us).
+- Si NO existe el analisis, avisar: "Falta el analisis. Corre primero analyze-us XXXX." y FRENAR.
 - Leer el **TIPO DE EPICA** del ANALISIS:
   - Si es `reporte-funcion` (sin tablas) -> NO corresponde DER. Avisar y sugerir pasar directo a `generate-sql` (que generara la funcion fn_*).
   - Si es `alter` sin FK a tabla externa -> puede no requerir DER (solo memo). Confirmar con el analisis.

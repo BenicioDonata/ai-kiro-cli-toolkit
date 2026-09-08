@@ -1,4 +1,4 @@
-﻿# kiro-cli-toolkit - Suite de Tareas Constructivas DMS Delivery
+# kiro-cli-toolkit - Suite de Tareas Constructivas DMS Delivery
 
 Suite para **Kiro CLI** que automatiza el armado de Tareas Constructivas en Jira para el
 proyecto **DMS Delivery**: analiza las US de una epica, disena el DER, genera el DDL SQL y
@@ -33,7 +33,7 @@ Kiro no "hace todo" - coordina un pipeline y delega cada tarea a la herramienta 
 | Componente | Rol | Donde vive |
 |------------|-----|-----------|
 | **Agente `dms-dev`** | Contexto tecnico precargado (estandares, config TC, indice del mapa de servicios) + los MCP. Es "quien sabe" del dominio. Los ejemplos y el detalle service-to-service NO se precargan (bajo demanda). | `~/.kiro/agents/dms-dev.json` (global, con tokens) / `.example` en el repo |
-| **Steering** (`.kiro/steering/`) | Conocimiento estable. **Auto-cargado en cada sesion** (nucleo): reglas (`proyecto-dms.md`), config TC (`configuracion-tareas-constructivas.md`), indice del mapa de servicios (`mapa-servicios.md`). **Bajo demanda** (NO auto-cargado, se lee cuando se necesita): ejemplos de tareas (`ejemplos/*.md`) y detalle service-to-service (`mapa-servicios-relaciones.md`). | repo (el agente declara que se auto-carga en `resources`) |
+| **Steering** (`.kiro/steering/`) | Conocimiento estable. **Auto-cargado en cada sesion** (nucleo): reglas (`proyecto-dms.md`), config TC -reglas- (`configuracion-tareas-constructivas.md`), indice del mapa de servicios (`mapa-servicios.md`). **Bajo demanda** (NO auto-cargado, se lee cuando se necesita): plantillas literales de subtareas/DevOps (`configuracion-tareas-constructivas-plantillas.md`), ejemplos de tareas (`ejemplos/*.md`) y detalle service-to-service (`mapa-servicios-relaciones.md`). | repo (el agente declara que se auto-carga en `resources`) |
 | **Skills** (`.kiro/skills/`) | Los pasos del flujo. Cada uno orquesta una etapa (analizar / disenar / generar SQL / crear TC) y el `make-tc` los encadena. | repo (invocables por nombre) |
 | **MCP** (Jira + Bitbucket) | Herramienta delegada para leer/escribir datos: US, repos, DERs (Bitbucket) y crear TC/subtareas/links (Jira). | servers npx, config en el agente |
 | **Scripts** (`scripts/`) | Herramientas delegadas para lo que el MCP no hace: binarios/adjuntos (PowerShell), DDP (python-docx), validacion de SQL (Postgres en Docker). | repo, portables |
@@ -51,7 +51,7 @@ Kiro no "hace todo" - coordina un pipeline y delega cada tarea a la herramienta 
 El pipeline no es "fire-and-forget": tiene **2 paradas humanas obligatorias** que Kiro respeta.
 
 ```
-  analize-us
+  analyze-us
      |
   [GATE 1: validar alcance + resolver consultas funcionales]
      |
@@ -78,7 +78,8 @@ Las **relaciones service-to-service** (quien consume a quien) se registran apart
 
 > **Modelo de carga de contexto (optimizacion de tokens):** el agente auto-carga solo el steering NUCLEO
 > (`proyecto-dms.md`, `configuracion-tareas-constructivas.md`, `mapa-servicios.md` + los 2 `.txt`) y los skills.
-> Los **ejemplos de tareas** (`.kiro/steering/ejemplos/*.md`) y el **detalle service-to-service**
+> Los **ejemplos de tareas** (`.kiro/steering/ejemplos/*.md`), las **plantillas literales de subtareas/DevOps**
+> (`configuracion-tareas-constructivas-plantillas.md`) y el **detalle service-to-service**
 > (`mapa-servicios-relaciones.md`) NO se auto-cargan: los skills los leen con la tool `read` cuando los necesitan
 > (o se traen a mano con `/context add`). Esto se controla en el `resources` del agente (`dms-dev.json`), que
 > declara globs explicitos en vez de `steering/**/*.md`.
@@ -150,7 +151,7 @@ ensuciar nada); solo el ultimo escribe.
 
 | # | Comando | Que hace | Toca Jira? | Output |
 |---|---------|----------|-----------|--------|
-| 1 | `analize-us XXXX` | Lee epica+US por MCP, mapea repos/DERs, analiza (tecnico + contable), determina tipo de epica. **Checkpoint**: presenta el analisis y espera tu OK. | No | `erd-documents/DMSDELIVER-XXXX/ANALISIS-DMSDELIVER-XXXX.md` |
+| 1 | `analyze-us XXXX` | Lee epica+US por MCP, mapea repos/DERs, analiza (tecnico + contable), determina tipo de epica. **Checkpoint**: presenta el analisis y espera tu OK. | No | `erd-documents/DMSDELIVER-XXXX/ANALISIS-DMSDELIVER-XXXX.md` |
 | 2 | `design-db XXXX` | Lee el analisis y confecciona el DER `.erd.json` (segun tipo; reporte-funcion no lleva DER). | No | `*.erd.json` |
 | 3 | `generate-sql XXXX` | Lee DER + analisis, genera el DDL maestro (o funcion `fn_*`) + precargas + analisis-comandos. **Valida el SQL contra Postgres en Docker**. | No | `*.sql`, `*-datos-tablas-tecnicas.sql`, `analisis-comandos.txt` |
 | 4 | `create-task XXXX` | Verifica analisis+DER+SQL+.png y crea todo en Jira: DevOps, TC + subtareas, links, adjuntos. | **Si** | TC + subtareas + DevOps en Jira |
@@ -162,7 +163,7 @@ ensuciar nada); solo el ultimo escribe.
 Si preferis correr todo de una, `make-tc XXXX` encadena los 4 pasos respetando 2 paradas humanas
 obligatorias (gates):
 
-- **GATE 1** (tras `analize-us`): confirmas que el alcance cierra. Si el analisis levanta **consultas
+- **GATE 1** (tras `analyze-us`): confirmas que el alcance cierra. Si el analisis levanta **consultas
   funcionales** (dudas para el funcional), se listan claras y numeradas; las **bloqueantes** frenan
   el flujo hasta que traigas las respuestas -> se re-analiza. Las no bloqueantes avanzan con un supuesto explicito.
   Si hay **puntos tecnicos a definir** (decisiones de implementacion no resueltas), se consultan con el TL antes
@@ -173,14 +174,14 @@ obligatorias (gates):
 
 ### Consultas funcionales
 
-Cuando `analize-us` detecta dudas que necesitan decision del funcional, las deja en
+Cuando `analyze-us` detecta dudas que necesitan decision del funcional, las deja en
 `erd-documents/DMSDELIVER-XXXX/CONSULTAS-FUNCIONALES-DMSDELIVER-XXXX.md` (numeradas, marcando
 BLOQUEANTE / NO BLOQUEANTE) listas para enviar al funcional. Con las respuestas cargadas se re-analiza.
 
 ### MEET de refinamiento
 
 Si tenes la transcripcion de la reunion de refinamiento, dejala en
-`transcripciones-meets/MEET-DMSDELIVER-XXXX.doc(x)`. `analize-us` la detecta sola y la suma como
+`transcripciones-meets/MEET-DMSDELIVER-XXXX.doc(x)`. `analyze-us` la detecta sola y la suma como
 contexto. Si no esta, sigue sin meet (no frena). En un re-analisis vuelve a mirar el directorio.
 
 ### El `.png` del DER (paso manual)
@@ -207,7 +208,7 @@ El flujo maneja dos "epicas" distintas:
 
 | Epica | Que es | Cuando se usa |
 |-------|--------|---------------|
-| **Funcional `DMSDELIVER-XXXX`** | La epica de negocio con las US. Es el INPUT: se leen sus US para analizar. Es el `XXXX` que se pasa a los comandos. | En todos los comandos (`analize-us XXXX`, etc.). |
+| **Funcional `DMSDELIVER-XXXX`** | La epica de negocio con las US. Es el INPUT: se leen sus US para analizar. Es el `XXXX` que se pasa a los comandos. | En todos los comandos (`analyze-us XXXX`, etc.). |
 | **Epic del proyecto DEV** (ej. COMPRAS `DEV-4349`) | La Epic del proyecto DEV bajo la cual **cuelga la TC** (parent de la Tarea Constructiva). | Se PREGUNTA antes de `create-task` (el paso que escribe en Jira). |
 
 - La TC (tipo "Tarea") se crea como **hija de la Epic de DEV**, NO de la epica DMSDELIVER.
@@ -261,10 +262,11 @@ kiro-cli-toolkit/
     steering/                      Contexto tecnico del agente
       - proyecto-dms.md, mapa-servicios.md, configuracion-tareas-constructivas.md   (AUTO-CARGADO)
       - generar-registro-document-sequences.txt, como-se-genera-item-categoria-menu-dms.txt   (AUTO-CARGADO)
+      - configuracion-tareas-constructivas-plantillas.md   (BAJO DEMANDA: plantillas literales de subtareas/DevOps, las lee create-task)
       - mapa-servicios-relaciones.md   (BAJO DEMANDA: detalle service-to-service, no auto-cargado)
       - ejemplos/                  Tareas de ejemplo (TC, BAAS, MFE, batch, menus, DevOps) - BAJO DEMANDA (no auto-cargado)
     assets/                        Binarios (template DDP, estandar de datos PDF, graficas)
-    skills/                        analize-us, design-db, generate-sql, create-task, make-tc, make-tkt
+    skills/                        analyze-us, design-db, generate-sql, create-task, make-tc, make-tkt
     SETUP-MCP-CREDENCIALES.md      Guia de setup del agente + MCP
     ESTADO-SESION-SUITE.md         Estado de trabajo entre sesiones
   scripts/                         jira-utils.ps1, generate_ddp.py, validate_sql.py, create_devops_scripts.py

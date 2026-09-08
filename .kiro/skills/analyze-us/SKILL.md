@@ -1,12 +1,12 @@
 ---
-name: analize-us
-description: Paso 1 del flujo de Tarea Constructiva. Analiza las US de una epica DMSDELIVER como lider tecnico senior + criterio contable y genera el archivo de analisis. Usar cuando el usuario diga "analize-us XXXX" (XXXX = numero de epica DMSDELIVER). Es el punto de control: se valida que el analisis cierre antes de seguir con design-db. Dominio DMS Delivery.
+name: analyze-us
+description: Paso 1 del flujo de Tarea Constructiva. Analiza las US de una epica DMSDELIVER como lider tecnico senior + criterio contable y genera el archivo de analisis. Usar cuando el usuario diga "analyze-us XXXX" (XXXX = numero de epica DMSDELIVER). Es el punto de control: se valida que el analisis cierre antes de seguir con design-db. Dominio DMS Delivery.
 ---
 
-# Skill: analize-us (paso 1 - Analisis)
+# Skill: analyze-us (paso 1 - Analisis)
 
-Invocacion: "analize-us XXXX" donde XXXX es el numero de la epica funcional (se resuelve a `DMSDELIVER-XXXX`).
-Es el PRIMER comando de la cadena: analize-us -> design-db -> generate-sql -> create-task.
+Invocacion: "analyze-us XXXX" donde XXXX es el numero de la epica funcional (se resuelve a `DMSDELIVER-XXXX`).
+Es el PRIMER comando de la cadena: analyze-us -> design-db -> generate-sql -> create-task.
 NO crea nada en Jira ni genera DER/SQL. Solo lee, analiza y deja el analisis escrito para revision.
 
 ## Precondicion

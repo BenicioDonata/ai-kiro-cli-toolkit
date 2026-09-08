@@ -83,12 +83,23 @@ inclusion: manual
 
 ## Relaciones por epica (informes y facturacion)
 
-> Las relaciones service-to-service de las epicas de reportes (1671, 1679, 1683, 1687, 1696) y de
-> facturacion (1807, 1815) estan documentadas en el ANALISIS de cada epica
-> (`erd-documents/DMSDELIVER-XXXX/`). Resumen rapido de las mas consultadas:
+> Detalle service-to-service de las epicas de reportes (1671, 1679, 1683, 1687) y de facturacion
+> (1807, 1815), movido aca desde el indice (`mapa-servicios.md`) para no inflar el auto-cargado.
 
-**1671 (Mayor):** `baas-general-ledger` lee `dms_journal_entries`/`dms_journal_entry_lines`, `dms_chart_of_accounts`, `dms_coefficient_acc_periods`, `dms_cost_centers`, `dms_accounting_periods`; -> `baas-document-templates` + `baas-templates-merge` (PDF).
+**1671 (Mayor):**
+- `baas-general-ledger` lee `dms_journal_entries`/`dms_journal_entry_lines` (Asientos, DEV-4493), `dms_chart_of_accounts` (inflation_adjustment_flag, 1123/DEV-4481), `dms_coefficient_acc_periods`, `dms_cost_centers`, `dms_accounting_periods`.
+- `baas-general-ledger` -> `baas-document-templates` (plantilla del reporte por entity_code) + `baas-templates-merge` (POST /merge -> PDF).
+- `mfe-general-ledger` consume `baas-general-ledger`, `baas-accounting-periods`, `baas-cost-centers`, `baas-chart-of-accounts`.
 
-**1815 (Facturacion venta repuestos):** `baas-spare-part-sale-invoices` consume baas-partners, baas-lookup-companies, baas-commercial-catalog, baas-kardex, baas-accounting-concepts, baas-albaranes, baas-lookup-voucher-types, baas-lookup-sale-points, baas-lookup-voucher-booklets, baas-iibb-padron, baas-lookup-so-payment-conditions, baas-document-templates + baas-templates-merge. (Detalle completo en `erd-documents/DMSDELIVER-1815/`.)
+**1679 (Balance de Sumas y Saldos):** `baas-trial-balance` lee `dms_journal_entries`/`dms_journal_entry_lines` (DEV-4493), `dms_chart_of_accounts` (is_leaf + inflation_adjustment_flag), `dms_coefficient_acc_periods`, `dms_accounting_periods`; -> `baas-document-templates` + `baas-templates-merge` (PDF). `mfe-trial-balance` consume `baas-trial-balance`, `baas-accounting-periods`, `baas-chart-of-accounts`.
 
-**1807 (Aplicar Saldos):** `baas-supplier-balance-applications` lee/actualiza `dms_supplier_invoices` + `dms_supplier_invoice_installments`; -> `baas-supplier-accounts`, `baas-partners`.
+**1683 (Cuadro de Balance / Balance General):** `baas-balance-sheet` lee `dms_journal_entries`/`dms_journal_entry_lines` (DEV-4493), `dms_chart_of_accounts` (parent_id jerarquia + is_leaf + level + code), `dms_accounting_periods`; -> `baas-document-templates` + `baas-templates-merge` (PDF). `mfe-balance-sheet` consume `baas-balance-sheet`, `baas-accounting-periods`, `baas-chart-of-accounts`.
+
+**1687 (Balances Personalizados):** `baas-custom-report-balance` lee `dms_custom_accounting_reports`/`dms_custom_accounting_report_accounts` (definicion informe, 1615/DEV-4486), `dms_journal_entries`/`dms_journal_entry_lines` (DEV-4493, desde su propio dominio), `dms_chart_of_accounts`, `dms_accounting_periods`; -> `baas-document-templates` + `baas-templates-merge` (PDF). `mfe-custom-report-balance` consume `baas-custom-report-balance`, `baas-custom-accounting-reports` (selector de informes), `baas-accounting-periods`.
+
+**1807 (Aplicar Saldos):**
+- `baas-supplier-balance-applications` lee/actualiza `dms_supplier_invoices` + `dms_supplier_invoice_installments` (comprobantes deudor/acreedor + cuotas: paid_flag + applied_amt).
+- `baas-supplier-balance-applications` -> `baas-supplier-accounts` (Sub Cuenta / Cuenta Corriente), `baas-partners` (Proveedor).
+- El signo Deudor/Acreedor sale de la config de comprobantes (`voucher_type_account_nature_id`, US-1716/1790). Considera comprobantes de cuenta corriente y los generados por Transferencias (1768).
+
+**1815 (Facturacion venta repuestos):** `baas-spare-part-sale-invoices` consume: baas-partners (cliente, IVA, domicilio, linea credito, percepciones), baas-lookup-companies (agente percepcion, listados IVA/IIBB), baas-commercial-catalog (repuesto/precio/impuesto), baas-kardex (costo), baas-accounting-concepts (concepto/grava/ejercicio + imputaciones de venta), baas-albaranes (lotes + genera remito), baas-lookup-voucher-types (FC/formularios), baas-lookup-sale-points + baas-lookup-voucher-booklets (punto de venta/talonario), baas-iibb-padron (padron IIBB epica 1589), baas-lookup-so-payment-conditions (condicion de pago), baas-document-templates + baas-templates-merge (PDF). Integracion ARCA (numero electronico) pendiente.

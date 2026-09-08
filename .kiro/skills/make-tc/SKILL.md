@@ -1,6 +1,6 @@
 ---
 name: make-tc
-description: Orquestador del flujo completo de Tarea Constructiva. Encadena los 4 pasos (analize-us -> design-db -> generate-sql -> create-task) respetando los 2 puntos de control humanos (validacion del analisis y export manual del .png del DER). Usar cuando el usuario diga "make-tc XXXX" (XXXX = numero de epica DMSDELIVER) y quiera correr todo el flujo de punta a punta con paradas. Dominio DMS Delivery.
+description: Orquestador del flujo completo de Tarea Constructiva. Encadena los 4 pasos (analyze-us -> design-db -> generate-sql -> create-task) respetando los 2 puntos de control humanos (validacion del analisis y export manual del .png del DER). Usar cuando el usuario diga "make-tc XXXX" (XXXX = numero de epica DMSDELIVER) y quiera correr todo el flujo de punta a punta con paradas. Dominio DMS Delivery.
 ---
 
 # Skill: make-tc (orquestador del flujo de Tarea Constructiva)
@@ -9,7 +9,7 @@ Invocacion: "make-tc XXXX" (XXXX = numero de epica -> DMSDELIVER-XXXX).
 
 Este skill NO reimplementa nada: CONDUCE la cadena de los 4 skills individuales en orden,
 deteniendose en los 2 puntos de control humanos. Cada paso sigue TAL CUAL su propio SKILL.md
-(analize-us, design-db, generate-sql, create-task). El orquestador solo decide cuando avanzar,
+(analyze-us, design-db, generate-sql, create-task). El orquestador solo decide cuando avanzar,
 cuando parar y que verificar entre paso y paso.
 
 ## Filosofia
@@ -18,7 +18,7 @@ cuando parar y que verificar entre paso y paso.
   para y lo pide; create-task lo verifica.
 - Los 3 primeros pasos NO tocan Jira. Solo create-task escribe. Si algo falla antes, se corrige sin
   ensuciar Jira.
-- Reutiliza el TIPO DE EPICA que define analize-us para saltear pasos que no corresponden
+- Reutiliza el TIPO DE EPICA que define analyze-us para saltear pasos que no corresponden
   (ej. reporte-funcion no lleva DER ni .png).
 
 ## Precondicion global
@@ -30,7 +30,7 @@ cuando parar y que verificar entre paso y paso.
 ## Flujo por tramos
 
 ### Tramo 1 - Analisis  [GATE 1: humano]
-1. Ejecutar el proceso completo del skill **analize-us XXXX**. **El analisis NO se corta a mitad**: se analiza TODO (todos los bloques/US en alcance) aunque surjan consultas bloqueantes o puntos tecnicos; se registran y se sigue. Recien al final se presenta.
+1. Ejecutar el proceso completo del skill **analyze-us XXXX**. **El analisis NO se corta a mitad**: se analiza TODO (todos los bloques/US en alcance) aunque surjan consultas bloqueantes o puntos tecnicos; se registran y se sigue. Recien al final se presenta.
 2. **PARAR** (recien con el analisis COMPLETO). Presentar el resumen (TIPO DE EPICA + alcance) y, AL FINAL, el listado de CONSULTAS FUNCIONALES ordenado por prioridad (BLOQUEANTES primero, luego NO BLOQUEANTES) + los PUNTOS TECNICOS a definir con el TL.
    - Consultas **BLOQUEANTES abiertas** -> NO avanzar al Tramo 2. El usuario las lleva al funcional; con las respuestas se hace **RE-ANALISIS** (relee US+meet+incorpora respuestas) para ver si cierra todo.
    - Consultas **NO BLOQUEANTES** -> se puede avanzar con el supuesto adoptado (dejarlo escrito).
@@ -67,7 +67,7 @@ Leer el TIPO DE EPICA del ANALISIS y actuar segun corresponda:
 ## Resumen de gates
 | Gate | Cuando | Que se espera del usuario |
 |------|--------|---------------------------|
-| GATE 1 | Tras analize-us | Confirmar que el alcance cierra. Si hay CONSULTAS FUNCIONALES bloqueantes: pasarlas al funcional, traer las respuestas -> se re-analiza. No se avanza con bloqueantes abiertas |
+| GATE 1 | Tras analyze-us | Confirmar que el alcance cierra. Si hay CONSULTAS FUNCIONALES bloqueantes: pasarlas al funcional, traer las respuestas -> se re-analiza. No se avanza con bloqueantes abiertas |
 | GATE 2 | Tras design-db+generate-sql, solo si hay DER | Exportar el .png del DER a la carpeta y avisar |
 
 ## Reglas
@@ -82,5 +82,5 @@ Leer el TIPO DE EPICA del ANALISIS y actuar segun corresponda:
 
 ## Alternativa
 Si el usuario prefiere control fino, puede correr los 4 comandos por separado
-(analize-us -> design-db -> generate-sql -> create-task). make-tc es el atajo que los encadena
+(analyze-us -> design-db -> generate-sql -> create-task). make-tc es el atajo que los encadena
 con los gates. El monolito `make-tkt` queda como referencia historica.

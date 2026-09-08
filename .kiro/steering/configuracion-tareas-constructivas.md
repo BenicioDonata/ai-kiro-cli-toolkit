@@ -627,7 +627,7 @@ Cuando un modulo DMS se accede desde una landing page existente (ej: `mfe-accoun
 
 | Path | Descripción |
 |------|-------------|
-| `.kiro/steering/` | Estandares, config TC, mapa servicios y ejemplos (auto-cargado por el agente) |
+| `.kiro/steering/` | Estandares, config TC y reglas (auto-cargado). Los ejemplos (`ejemplos/`) y el detalle service-to-service (`mapa-servicios-relaciones.md`) NO se auto-cargan: se leen bajo demanda |
 | `.kiro/assets/` | Binarios (template DDP, estandar de datos, graficas) usados por scripts |
 | `scripts/` | Scripts utilitarios (jira-utils.ps1, generate_ddp.py) |
 | `credenciales-jira.json` | Credenciales API Jira (raiz, NO versionada) |

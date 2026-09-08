@@ -16,6 +16,11 @@ __pycache__/
 # Credenciales (NUNCA versionar)
 credenciales-jira.json
 
+# Output por epica (analisis + DER + SQL + prototipos + DDP de cada TC).
+# Es trabajo generado, no parte del toolkit. Se ignora todo lo que sea DMSDELIVER-*.
+erd-documents/DMSDELIVER-*/
+**/DMSDELIVER-*/
+
 # Transcripciones de meets: versionar la CARPETA (existe al clonar) pero NO su contenido.
 # Se permiten solo el README (explica la convencion) y el .gitkeep.
 transcripciones-meets/*

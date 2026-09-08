@@ -25,6 +25,14 @@ Confirmar con el usuario la **Epic del proyecto DEV** bajo la cual se creara la 
   - Descargar prototipos de US: Invoke-WebRequest sobre la URL `content` del adjunto (Basic auth).
   - Generar DDP: scripts/generate_ddp.py (template en .kiro/assets/ddp-stage-prod-template.docx).
 
+## Ejemplos de subtareas (MOLDE) - carga BAJO DEMANDA
+Los ejemplos de tareas (`.kiro/steering/ejemplos/*.md`: TC, BAAS, MFE, batch, menu DMS/admin, DevOps) YA NO se auto-cargan (para ahorrar tokens). Cuando necesites el formato exacto de una subtarea, LEELO en ese momento con la tool `read` segun el tipo:
+- L1 BAAS + tabla -> `tarea-creacion-baas.md`; tabla tecnica solo-lectura + precarga -> `tarea-crear-tablas-solo-lectura-tecnicas.md`
+- L4 MFE -> `tarea-creacion-mfe.md`; L5 batch -> `tarea-creacion-batch.md`
+- L2 menu DMS -> `tarea-menu-dms.md`; menu admin -> `tarea-menu-admin.md`; menu-component dentro de modulo -> `tarea-crear-menu-dentro-modulo.md`
+- TC padre -> `tarea-constructiva.md`; DevOps repos -> `tarea-devops-creacion-repos.md`; DevOps scripts -> `tarea-creacion-tkt-devops.md`
+Idem el detalle service-to-service: si necesitas cómo se integra un servicio, leé `.kiro/steering/mapa-servicios-relaciones.md` (tampoco se auto-carga).
+
 ## Orden estricto de creacion (para tener keys y linkear)
 1. **DevOps Task de REPOS** (si el analisis marca repos nuevos) -> obtener key DEV-XXXX. Tipo "Devops Task", Priority Medium (id 3), Severity Sev-3 (customfield_10109 id 10092), assignee manuel.contrera, duedate por regla de dias, label kiro_tasks. Un solo tkt para TODOS los repos.
 2. **DevOps Task de SCRIPTS** (si hay CREATE TABLE nuevas) -> crear por MCP. Generar el DDP con generate_ddp.py y adjuntar DDP + .sql con Upload-FileToJira. (ALTER/INSERT/SP existente/funcion fn_* de reporte = NO lleva DevOps de scripts.)
@@ -50,5 +58,5 @@ Confirmar con el usuario la **Epic del proyecto DEV** bajo la cual se creara la 
 - Verificar el arbol final por MCP: `jira_get /rest/api/3/issue/DEV-XXXX?fields=summary,subtasks,issuelinks,labels,parent` de la TC.
 - Confirmar: subtareas creadas (L1..L5 segun corresponda), link implements->US, link is blocked by<-DevOps con direccion correcta, adjuntos (.png+.sql en TC, DDP+.sql en DevOps scripts, prototipos en L4), label kiro_tasks en todo.
 - Revisar que las L1 y L4 tengan el link clickeable al DevOps de repos (no texto "pendiente").
-- **MAPEO ACUMULATIVO (conocimiento persistente)**: registrar en `.kiro/steering/mapa-servicios.md` los servicios/tablas NUEVOS que esta TC crea (BAAS/MFE nuevos, tablas nuevas, DER nuevo) como filas compactas en la tabla del dominio correspondiente, + relaciones service-to-service si aplica. Asi los futuros analisis ya conocen estos servicios sin re-mapear. Formato conciso (una fila por servicio); el detalle vive en el ANALISIS/DER de la epica. Referenciar la epica (DMSDELIVER-XXXX) en el encabezado de la seccion si se crea una nueva.
+- **MAPEO ACUMULATIVO (conocimiento persistente)**: registrar los servicios/tablas NUEVOS que esta TC crea. La FILA COMPACTA (BAAS/MFE nuevos, tabla principal, funcion) va en `.kiro/steering/mapa-servicios.md` (INDICE auto-cargado, una fila por servicio, referenciando la epica DMSDELIVER-XXXX en el encabezado). Las RELACIONES service-to-service (si aplica) van en `.kiro/steering/mapa-servicios-relaciones.md` (REFERENCIA, NO auto-cargada). El detalle vive en el ANALISIS/DER de la epica. Asi los futuros analisis conocen los servicios sin re-mapear y sin inflar el contexto.ezado de la seccion si se crea una nueva.
 - Entregar al usuario los links de todo lo creado (TC, subtareas, DevOps).

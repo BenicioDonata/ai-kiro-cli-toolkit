@@ -25,11 +25,14 @@
   },
   "tools": ["*"],
   "resources": [
-    "file://.kiro/steering/**/*.md",
+    "file://.kiro/steering/proyecto-dms.md",
+    "file://.kiro/steering/configuracion-tareas-constructivas.md",
+    "file://.kiro/steering/mapa-servicios.md",
     "file://.kiro/steering/generar-registro-document-sequences.txt",
     "file://.kiro/steering/como-se-genera-item-categoria-menu-dms.txt",
     "skill://.kiro/skills/**/SKILL.md"
   ],
+  "_comment_resources": "Auto-cargado (siempre en contexto): solo el steering NUCLEO (proyecto-dms, config-TC, mapa-servicios indice) + los 2 .txt + los skills. CARGA BAJO DEMANDA (traer con /context add cuando se necesiten, NO se auto-cargan para ahorrar tokens): 'file://.kiro/steering/mapa-servicios-relaciones.md' (detalle service-to-service), 'file://.kiro/steering/ejemplos/**/*.md' (ejemplos de tareas TC/BAAS/MFE/batch/menus/DevOps). Los skills ya indican cuando traerlos.",
   "keyboardShortcut": "ctrl+shift+d",
-  "welcomeMessage": "Contexto DMS completo cargado (configuracion + mapa servicios + ejemplos de tareas). Que necesitas?"
+  "welcomeMessage": "Contexto DMS cargado (config TC + reglas + indice del mapa de servicios). Ejemplos y detalle service-to-service se leen bajo demanda. Que necesitas?"
 }

@@ -68,6 +68,12 @@ El agente ACTIVO debe vivir **fuera del repo**, en tu carpeta global de Kiro.
    - **Origen (en el repo):** `.kiro/agents/dms-dev.json.example`
    - **Destino (tu maquina):** `C:\Users\<TU_USUARIO>\.kiro\agents\dms-dev.json`
 
+   > Si la carpeta `~/.kiro/agents/` no existe todavia, crearla primero. En PowerShell:
+   > ```powershell
+   > New-Item -ItemType Directory -Force -Path "$HOME\.kiro\agents"
+   > Copy-Item ".kiro\agents\dms-dev.json.example" "$HOME\.kiro\agents\dms-dev.json"
+   > ```
+
 2. Abrir el destino (`~/.kiro/agents/dms-dev.json`) y reemplazar los placeholders del
    bloque `mcpServers` por tus valores reales:
 

@@ -32,8 +32,8 @@ Kiro no "hace todo" - coordina un pipeline y delega cada tarea a la herramienta 
 
 | Componente | Rol | Donde vive |
 |------------|-----|-----------|
-| **Agente `dms-dev`** | Contexto tecnico precargado (estandares, mapa de servicios, config TC, ejemplos) + los MCP. Es "quien sabe" del dominio. | `~/.kiro/agents/dms-dev.json` (global, con tokens) / `.example` en el repo |
-| **Steering** (`.kiro/steering/`) | Conocimiento estable auto-cargado en cada sesion: reglas, nomenclatura, mapa de servicios VIVO, ejemplos. | repo (auto-cargado por el agente) |
+| **Agente `dms-dev`** | Contexto tecnico precargado (estandares, config TC, indice del mapa de servicios) + los MCP. Es "quien sabe" del dominio. Los ejemplos y el detalle service-to-service NO se precargan (bajo demanda). | `~/.kiro/agents/dms-dev.json` (global, con tokens) / `.example` en el repo |
+| **Steering** (`.kiro/steering/`) | Conocimiento estable. **Auto-cargado en cada sesion** (nucleo): reglas (`proyecto-dms.md`), config TC (`configuracion-tareas-constructivas.md`), indice del mapa de servicios (`mapa-servicios.md`). **Bajo demanda** (NO auto-cargado, se lee cuando se necesita): ejemplos de tareas (`ejemplos/*.md`) y detalle service-to-service (`mapa-servicios-relaciones.md`). | repo (el agente declara que se auto-carga en `resources`) |
 | **Skills** (`.kiro/skills/`) | Los pasos del flujo. Cada uno orquesta una etapa (analizar / disenar / generar SQL / crear TC) y el `make-tc` los encadena. | repo (invocables por nombre) |
 | **MCP** (Jira + Bitbucket) | Herramienta delegada para leer/escribir datos: US, repos, DERs (Bitbucket) y crear TC/subtareas/links (Jira). | servers npx, config en el agente |
 | **Scripts** (`scripts/`) | Herramientas delegadas para lo que el MCP no hace: binarios/adjuntos (PowerShell), DDP (python-docx), validacion de SQL (Postgres en Docker). | repo, portables |
@@ -71,8 +71,17 @@ El pipeline no es "fire-and-forget": tiene **2 paradas humanas obligatorias** qu
 ### Conocimiento acumulativo
 
 El `mapa-servicios.md` es un **indice vivo**: cada repo/servicio mapeado o DER creado se agrega/actualiza ahi
-(fila compacta) para que los futuros analisis lo conozcan sin re-mapear. El detalle profundo vive en el
-analisis de cada epica (`erd-documents/DMSDELIVER-XXXX/`), asi el mapa escala sin inflar el contexto.
+(fila compacta: BAAS/MFE, tabla principal, funcion) para que los futuros analisis lo conozcan sin re-mapear.
+Las **relaciones service-to-service** (quien consume a quien) se registran aparte en `mapa-servicios-relaciones.md`
+(REFERENCIA, **no auto-cargada** — se lee bajo demanda). El detalle profundo vive en el analisis de cada epica
+(`erd-documents/DMSDELIVER-XXXX/`). Asi el indice auto-cargado se mantiene chico y el contexto no se infla.
+
+> **Modelo de carga de contexto (optimizacion de tokens):** el agente auto-carga solo el steering NUCLEO
+> (`proyecto-dms.md`, `configuracion-tareas-constructivas.md`, `mapa-servicios.md` + los 2 `.txt`) y los skills.
+> Los **ejemplos de tareas** (`.kiro/steering/ejemplos/*.md`) y el **detalle service-to-service**
+> (`mapa-servicios-relaciones.md`) NO se auto-cargan: los skills los leen con la tool `read` cuando los necesitan
+> (o se traen a mano con `/context add`). Esto se controla en el `resources` del agente (`dms-dev.json`), que
+> declara globs explicitos en vez de `steering/**/*.md`.
 
 ---
 
@@ -249,10 +258,11 @@ El flujo maneja dos "epicas" distintas:
 kiro-cli-toolkit/
   .kiro/
     agents/dms-dev.json.example    Plantilla del agente (sin secretos)
-    steering/                      Contexto auto-cargado por el agente
-      - proyecto-dms.md, mapa-servicios.md, configuracion-tareas-constructivas.md
-      - generar-registro-document-sequences.txt, como-se-genera-item-categoria-menu-dms.txt
-      - ejemplos/                  Tareas de ejemplo (TC, BAAS, MFE, batch, menus, DevOps)
+    steering/                      Contexto tecnico del agente
+      - proyecto-dms.md, mapa-servicios.md, configuracion-tareas-constructivas.md   (AUTO-CARGADO)
+      - generar-registro-document-sequences.txt, como-se-genera-item-categoria-menu-dms.txt   (AUTO-CARGADO)
+      - mapa-servicios-relaciones.md   (BAJO DEMANDA: detalle service-to-service, no auto-cargado)
+      - ejemplos/                  Tareas de ejemplo (TC, BAAS, MFE, batch, menus, DevOps) - BAJO DEMANDA (no auto-cargado)
     assets/                        Binarios (template DDP, estandar de datos PDF, graficas)
     skills/                        analize-us, design-db, generate-sql, create-task, make-tc, make-tkt
     SETUP-MCP-CREDENCIALES.md      Guia de setup del agente + MCP

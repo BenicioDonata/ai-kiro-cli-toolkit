@@ -1,7 +1,7 @@
 # kiro-cli-toolkit - Suite de Tareas Constructivas DMS Delivery
 
 Suite para **Kiro CLI** que automatiza el armado de Tareas Constructivas en Jira para el
-proyecto **DMS Delivery**: analiza las US de una epica, disena el DER, genera el DDL SQL y
+proyecto **DMS Delivery**: analiza las US de una epica, diseña el DER, genera el DDL SQL y
 crea la TC con sus subtareas, DevOps y links en Jira.
 
 Todo el contexto tecnico (estandares, mapa de servicios, config de TC, ejemplos) viene
@@ -34,7 +34,7 @@ Kiro no "hace todo" - coordina un pipeline y delega cada tarea a la herramienta 
 |------------|-----|-----------|
 | **Agente `dms-dev`** | Contexto tecnico precargado (estandares, config TC, indice del mapa de servicios) + los MCP. Es "quien sabe" del dominio. Los ejemplos y el detalle service-to-service NO se precargan (bajo demanda). | `~/.kiro/agents/dms-dev.json` (global, con tokens) / `.example` en el repo |
 | **Steering** (`.kiro/steering/`) | Conocimiento estable. **Auto-cargado en cada sesion** (nucleo): reglas (`proyecto-dms.md`), config TC -reglas- (`configuracion-tareas-constructivas.md`), indice del mapa de servicios (`mapa-servicios.md`). **Bajo demanda** (NO auto-cargado, se lee cuando se necesita): plantillas literales de subtareas/DevOps (`configuracion-tareas-constructivas-plantillas.md`), ejemplos de tareas (`ejemplos/*.md`) y detalle service-to-service (`mapa-servicios-relaciones.md`). | repo (el agente declara que se auto-carga en `resources`) |
-| **Skills** (`.kiro/skills/`) | Los pasos del flujo. Cada uno orquesta una etapa (analizar / disenar / generar SQL / crear TC) y el `make-tc` los encadena. | repo (invocables por nombre) |
+| **Skills** (`.kiro/skills/`) | Los pasos del flujo. Cada uno orquesta una etapa (analizar / diseñar / generar SQL / crear TC) y el `make-tc` los encadena. | repo (invocables por nombre) |
 | **MCP** (Jira + Bitbucket) | Herramienta delegada para leer/escribir datos: US, repos, DERs (Bitbucket) y crear TC/subtareas/links (Jira). | servers npx, config en el agente |
 | **Scripts** (`scripts/`) | Herramientas delegadas para lo que el MCP no hace: binarios/adjuntos (PowerShell), DDP (python-docx), validacion de SQL (Postgres en Docker). | repo, portables |
 

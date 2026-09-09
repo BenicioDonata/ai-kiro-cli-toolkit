@@ -39,7 +39,7 @@ Genera SOLO el DER (.erd.json). NO genera el .sql (eso es generate-sql) ni crea 
 5. Validar que el `.erd.json` sea JSON parseable.
 
 ## Punto tecnico a definir (consultar, NO decidir solo)
-Si al disenar el DER surge una decision de implementacion NO resuelta por el analisis/US/MEET/estandares
+Si al diseñar el DER surge una decision de implementacion NO resuelta por el analisis/US/MEET/estandares
 (ej. separar en 2 tablas vs una, rel_ vs FK directa, un indice/constraint opcional, nombre ambiguo),
 **consultarla con el TL ANTES de plasmarla en el DER**. Presentar el punto + opciones + recomendacion.
 No decidir unilateralmente ni bajar a ticket con la decision tomada.

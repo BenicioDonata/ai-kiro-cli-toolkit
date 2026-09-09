@@ -419,7 +419,7 @@ Jira auth/lectura/escritura/delete + Bitbucket auth/lectura de codigo: TODOS OK 
 - Recomendacion: inicializar git ANTES del renombrado grande (para revertir).
 
 ### 5. make-code-review (SIN DEFINIR)
-- Depende del MCP de Bitbucket (traer diff/PR). Se disena mas adelante.
+- Depende del MCP de Bitbucket (traer diff/PR). Se diseña mas adelante.
 
 ## DATOS UTILES
 - Epic COMPRAS = DEV-4349. Ultima TC creada: DEV-4579 (Aplicar Saldos Proveedores) + DEV-4580/4581/4582 + DevOps DEV-4577/4578.

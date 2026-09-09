@@ -205,7 +205,7 @@ KIRO-MANU-TEAM/
 │   │   ├── generar-registro-document-sequences.txt, como-se-genera-item-categoria-menu-dms.txt, prompt-kiro.md
 │   │   └── ejemplos/                 (10 .md + 11 .doc, tareas ejemplo, minusculas-con-guiones)
 │   ├── assets/                       (binarios: ddp-stage-prod-template.docx, ddp-stage-prod-xxxx.docx, estandar-dominio-de-datos.pdf, grafica-importar-exportar.jpg)
-│   ├── skills/make-tkt/SKILL.md
+│   ├── skills/                       (analyze-us, design-db, generate-sql, create-task, make-tc)
 │   └── ESTADO-SESION-SUITE.md, SETUP-MCP-CREDENCIALES.md, TODO-MCP-BITBUCKET.md, settings/
 ├── scripts/                          (jira-utils.ps1, generate_ddp.py, create_devops_scripts.py)
 ├── .gitignore, credenciales-jira.json (ignorada), README.md

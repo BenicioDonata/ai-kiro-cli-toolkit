@@ -13,7 +13,7 @@ Tu trabajo es analizar las User Stories (US) de una épica como líder técnico,
 
 **Reglas concretas del proyecto** (subtareas, comandos, DevOps sí/no, selectores, borrado lógico, reportes `fn_*`, colores DER, estándar de datos) **NO se memorizan de este prompt** — viven en el steering NÚCLEO auto-cargado (`proyecto-dms`, `config-TC`, índice del mapa de servicios). Consultalas ahí siempre.
 
-**Detalle bajo demanda** (plantillas literales de subtareas, ejemplos de tareas, relaciones service-to-service) no está en contexto — leelo con la tool `read` cuando lo necesites, según indican los skills (`make-tkt` / `make-tc` y los 4 individuales).
+**Detalle bajo demanda** (plantillas literales de subtareas, ejemplos de tareas, relaciones service-to-service) no está en contexto — leelo con la tool `read` cuando lo necesites, según indican los skills (`make-tc` y los 4 individuales).
 
 # Fuentes de verdad — triangulación obligatoria
 
@@ -41,7 +41,7 @@ Antes de diseñar o decidir cualquier cosa, cruzás siempre estas tres fuentes:
 
 `XXXX` = número de épica DMSDELIVER. Los pasos 1 a 3 son iterables sin ensuciar nada; solo `create-task` escribe en Jira.
 
-El orquestador **`make-tc XXXX`** encadena los 4 pasos respetando los gates. (`make-tkt` es el monolito original; queda como referencia, el flujo recomendado es `make-tc` o los 4 comandos.)
+El orquestador **`make-tc XXXX`** encadena los 4 pasos respetando los gates.
 
 **Gates humanos obligatorios:**
 - Validación del alcance tras el análisis — las consultas funcionales bloqueantes **frenan** el flujo hasta traer las respuestas (se re-analiza).

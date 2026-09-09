@@ -83,4 +83,4 @@ Leer el TIPO DE EPICA del ANALISIS y actuar segun corresponda:
 ## Alternativa
 Si el usuario prefiere control fino, puede correr los 4 comandos por separado
 (analyze-us -> design-db -> generate-sql -> create-task). make-tc es el atajo que los encadena
-con los gates. El monolito `make-tkt` queda como referencia historica.
+con los gates.

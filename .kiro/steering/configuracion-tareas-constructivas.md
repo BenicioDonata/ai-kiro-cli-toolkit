@@ -540,7 +540,7 @@ Cuando un modulo DMS se accede desde una landing page existente (ej: `mfe-accoun
 ## Flujo Completo
 
 1. Leer las US de la epica por MCP de Jira (`jira_get /rest/api/3/issue/DMSDELIVER-XXXX` + US hijas)
-2. Mirar el directorio `transcripciones-meets/` por `MEET-DMSDELIVER-XXXX.doc(x)`. Si esta, leerla como contexto de refinamiento; si no esta, continuar SIN meet (no frenar), avisando
+2. Mirar el directorio `transcripciones-meets/` por TODAS las que matcheen `MEET-DMSDELIVER-XXXX*.doc(x)` (meet única sin sufijo o multi-tanda con sufijo). Si hay, leerlas como contexto de refinamiento (triangular todas); si no hay ninguna, continuar SIN meet (no frenar), avisando
 3. Analizar como líder técnico senior, triangulando: US (fuente de verdad) + MEET (el porqué/alcance) + DER existentes + repos/MAPA_SERVICIOS
 4. Consultar DERs existentes en `erd-documents/`
 5. Generar OUTPUT: `.erd.json` + `.sql` + `datos-tablas-tecnicas.sql` + `analisis-comandos.txt`
@@ -552,7 +552,8 @@ Cuando un modulo DMS se accede desde una landing page existente (ej: `mfe-accoun
 
 ### Documento de reunión de refinamiento (MEET-DMSDELIVER-XXXX.doc)
 
-- **Convención de nombre:** `MEET-DMSDELIVER-XXXX.doc` o `.docx` dentro de `transcripciones-meets/` (raiz del toolkit; XXXX = número de épica).
+- **Convención de nombre:** `MEET-DMSDELIVER-XXXX.doc(x)` (meet única) o `MEET-DMSDELIVER-XXXX-<sufijo>.doc(x)` (varias meets / refinamiento en tandas) dentro de `transcripciones-meets/` (raiz del toolkit; XXXX = número de épica). El sufijo es libre (`-A/-B/-C`, fecha, o US cubiertas) y solo sirve para no pisar la meet anterior; **no carga lógica de alcance**. Nunca borrar una meet vieja.
+- **Detección por PATRÓN:** el flujo lee **TODAS** las transcripciones que matcheen `MEET-DMSDELIVER-XXXX*.doc(x)` (con y sin sufijo) y las triangula. Qué US se refinaron sale de **Jira** (estado RTD), NO de la meet ni de su letra. El análisis registra qué meets se leyeron.
 - **Uso:** contexto de refinamiento (el porqué, casos borde, decisiones de alcance, aclaraciones de cómo se cargan los campos). NO es instrucción ejecutable.
 - **Triangulación de fuentes:**
   - **US** = fuente de verdad del modelo de datos y criterios de aceptación

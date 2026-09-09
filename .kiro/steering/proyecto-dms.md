@@ -46,7 +46,7 @@ Cuando el criterio contable y la letra de la US/MEET difieran, señalar la discr
 > **PREFERENTE:** el agente `dms-dev` tiene MCP de Jira y Bitbucket funcionando. Leer las US directo de Jira (`jira_get /rest/api/3/issue/DMSDELIVER-XXXX`) y los repos de fordar por Bitbucket (`bb_get /repositories/fordar/<repo>/src/<rama>/<path>`). Ya NO hace falta descargar US ni clonar repos para el analisis.
 > **Escritura Jira por MCP:** crear TC/subtareas/DevOps, comentar y linkear con `jira_post`/`jira_put`/`jira_delete`.
 > **Siguen por script (el MCP no maneja binarios):** descargar adjuntos/prototipos de una US (Invoke-WebRequest sobre la URL `content` del adjunto), subir adjuntos (`Upload-FileToJira`), y generar el DDP (`generate_ddp.py`).
-> El detalle del flujo esta en el skill `make-tkt` (`.kiro/skills/make-tkt/SKILL.md`).
+> El detalle del flujo esta en los skills del flujo (`.kiro/skills/`: analyze-us, design-db, generate-sql, create-task y el orquestador make-tc).
 
 ## Script para extraer US de archivos .doc (FALLBACK - solo si el MCP no esta disponible)
 
@@ -106,7 +106,7 @@ Convención: las transcripciones de las reuniones de refinamiento se dejan en el
 13. Link DevOps repos: crear PRIMERO el DevOps de repos y embeber su key clickeable en L1 y L4 (nunca "pendiente").
 14. Acceso desde landing: si el modulo DMS se accede desde una landing existente, la L4 debe indicarlo.
 15. `object_parent_id` de comandos (type 2) = object_id del modulo (type 1, este cuelga de raiz 0); en admin, del submenu. NUNCA 0.
-16. MEET de refinamiento: en `transcripciones-meets/MEET-DMSDELIVER-XXXX.doc(x)`; si esta se triangula (US=verdad, MEET=porque), si no esta se sigue sin frenar avisando.
+16. MEET de refinamiento: en `transcripciones-meets/`. Deteccion por PATRON `MEET-DMSDELIVER-XXXX*.doc(x)` -> se leen TODAS las que matcheen (meet unica sin sufijo o multi-tanda con sufijo libre -A/-B/fecha; el sufijo es solo etiqueta, NO carga logica de alcance). Se triangulan todas (US=verdad, MEET=porque); si no hay ninguna se sigue sin frenar avisando. Que US se refinaron sale de JIRA (estado RTD), no de la meet. Registrar en el analisis que meets se leyeron.
 17. Dependencias LX (hibrido): el numero LX es el orden implicito, dentro de la TC no se linkean subtareas; Blocks/is blocked by solo para dependencias externas (DevOps blocks TC: DevOps=outward). Verificar siempre la direccion.
 18. SP/function/procedure EXISTENTE (CREATE OR REPLACE) = sin DevOps (lo lleva el dev).
 19. Tablas verdes en el DER = solo PK; amarillas (ALTER) = PK + campos nuevos.
@@ -122,6 +122,7 @@ Convención: las transcripciones de las reuniones de refinamiento se dejan en el
 29. Solo se analizan US en estado `Ready To Develop`; el resto queda fuera de alcance y se retoma cuando pase a RTD.
 30. El analisis NO se corta por consultas bloqueantes: se analiza todo de punta a punta, se juntan consultas/puntos y se presentan AL FINAL (bloqueantes primero); con las respuestas se re-analiza.
 31. Estandares OBLIGATORIOS del DER (.erd.json): comentario en cada campo (auditoria="Auditoria"); DEFAULT donde corresponde; NULL/NOT NULL exacto; UQ solo con respaldo de US (tecnicas siempre UQ en _code WHERE deleted=0); distinguir tecnica-catalogo de detalle 1:N; colores azul/amarillo/verde/morado + memo; relaciones identification:false + relationshipType:16 + startRelationshipType:2; users solo si hay FK de negocio; verificar colision de nombres en erd-documents/develop ANTES de nombrar tablas.
+32. review-us (ampliacion de epica ya bajada): cuando una epica YA tiene ANALISIS + TC y llega un DELTA (US que recien pasaron a RTD, meet nueva de otra tanda, comentarios/definiciones nuevas), usar el skill `review-us XXXX` (NO analyze-us). Detecta el delta comparando JIRA (estado de US) contra el analisis previo, y AMPLIA los artefactos existentes (edita SQL/subtareas no ejecutados, agrega subtareas/links/comentarios) en vez de rehacer. Gates humanos: (1) destino TC nueva vs ampliar TC existente; (2) si el delta cambia el DDL, verificar si el DevOps de scripts previo se ejecuto -> pendiente=sumar al SQL existente, ejecutado=ALTER nuevo. Registrar en PENDIENTES-VALIDACION-CLIENTE-* los comentarios/definiciones que impacten subtareas ya creadas.
 
 ## Proyecto Jira
 

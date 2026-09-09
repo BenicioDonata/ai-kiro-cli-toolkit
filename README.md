@@ -68,6 +68,16 @@ El pipeline no es "fire-and-forget": tiene **2 paradas humanas obligatorias** qu
 - **GATE 2** (tras DER+SQL, solo si hay DER): el humano exporta el `.png` a mano.
 - Los 3 primeros pasos **no tocan Jira**; solo `create-task` escribe. Se puede iterar sin ensuciar Jira.
 
+### Fuera del pipeline lineal: `review-us` (ampliacion)
+
+Ademas de los 4 pasos + `make-tc`, la suite tiene el skill **`review-us`** para el caso en que una epica
+**YA fue analizada y bajada a una TC** y llega un DELTA (US que recien pasaron a `Ready To Develop`, una meet
+nueva de otra tanda, o comentarios/definiciones nuevas del funcional). No arranca de cero: **detecta el delta
+comparando Jira contra el analisis previo** y **AMPLIA** los artefactos existentes (edita SQL/subtareas aun no
+ejecutados, agrega subtareas/links/comentarios). Tiene sus propios 2 gates humanos: (1) destino -ampliar TC
+existente vs TC nueva-; (2) si el delta cambia el DDL, segun el DevOps de scripts previo este pendiente
+(sumar al SQL existente) o ya ejecutado (ALTER nuevo). Detalle en la seccion 5.
+
 ### Conocimiento acumulativo
 
 El `mapa-servicios.md` es un **indice vivo**: cada repo/servicio mapeado o DER creado se agrega/actualiza ahi
@@ -158,6 +168,20 @@ ensuciar nada); solo el ultimo escribe.
 
 > `XXXX` es el numero de epica -> se resuelve a `DMSDELIVER-XXXX`.
 
+### Ampliacion / re-revision: `review-us XXXX`
+
+Para el caso en que una epica **YA fue analizada y bajada a una TC** y llega **algo nuevo** (una nueva tanda de
+refinamiento -meet `-B/-C`-, US que recien pasaron a `Ready To Develop`, o comentarios/definiciones nuevas del
+funcional). No es `analyze-us` (ese arranca de cero): `review-us` **detecta el DELTA** comparando **Jira** (estado
+actual de las US) contra el analisis previo, y lo baja **AMPLIANDO** los artefactos existentes (edita SQL/subtareas
+aun no ejecutados, agrega subtareas/links/comentarios) en vez de rehacer.
+
+- **Detecta el delta desde Jira**, no desde el nombre de la meet: US en RTD que aun no estaban bajadas.
+- **Lee TODAS las meets por patron** `MEET-DMSDELIVER-XXXX*.doc(x)` (ver `transcripciones-meets/README.md`).
+- **Gate 1 (destino):** ampliar la TC existente vs crear una TC nueva (decision del TL).
+- **Gate 2 (DevOps de scripts):** si el delta cambia el DDL, segun el DevOps de scripts previo este pendiente
+  (sumar el cambio al SQL existente) o ya ejecutado (ALTER nuevo).
+
 ### Orquestador: `make-tc XXXX`
 
 Si preferis correr todo de una, `make-tc XXXX` encadena los 4 pasos respetando 2 paradas humanas
@@ -194,9 +218,6 @@ el web component renderiza en shadow root cerrado, sin API de export). `make-tc`
 
 Correr **paso a paso** (o con `make-tc` que ya para en los gates), validando el output antes de
 encadenar. Si algo falla en un paso, se ajusta y se repite (los 3 primeros no crean nada en Jira).
-
-> Existe tambien el skill `make-tkt` (monolito original con las 3 fases juntas). Queda como
-> referencia; el flujo recomendado es el de 4 comandos o el orquestador `make-tc`.
 
 ---
 
@@ -266,7 +287,7 @@ kiro-cli-toolkit/
       - mapa-servicios-relaciones.md   (BAJO DEMANDA: detalle service-to-service, no auto-cargado)
       - ejemplos/                  Tareas de ejemplo (TC, BAAS, MFE, batch, menus, DevOps) - BAJO DEMANDA (no auto-cargado)
     assets/                        Binarios (template DDP, estandar de datos PDF, graficas)
-    skills/                        analyze-us, design-db, generate-sql, create-task, make-tc, make-tkt
+    skills/                        analyze-us, design-db, generate-sql, create-task, make-tc, review-us
     SETUP-MCP-CREDENCIALES.md      Guia de setup del agente + MCP
     ESTADO-SESION-SUITE.md         Estado de trabajo entre sesiones
   scripts/                         jira-utils.ps1, generate_ddp.py, validate_sql.py, create_devops_scripts.py

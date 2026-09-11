@@ -756,6 +756,13 @@ Las US funcionales incluyen tablas con la definición de cada campo. Estas tabla
 
 Cuando se mapean servicios existentes (por MCP Bitbucket, `bb_get /repositories/fordar/<repo>`), se enriquecen las subtareas con info concreta del código existente:
 
+**Resolución cruzada (actualizar índice + nota en el análisis, NO tocar tickets):**
+- Si al mapear/analizar se detecta que algo que un ANÁLISIS previo daba por pendiente/inexistente/bloqueado **ya fue resuelto en otro ticket o épica** (tabla/FK que no existía y ahora sí, dependencia externa creada, etc.):
+  1. Actualizar los índices (`mapa-servicios.md` / `mapa-servicios-relaciones.md`).
+  2. Dejar una **NOTA FECHADA en el ANÁLISIS afectado** indicando qué se resolvió y en qué ticket/épica (ej. "ACTUALIZACION 10/09: dms_work_orders ya existe - épica 1760; la FK diferida se activa desde su script").
+  3. **NO** modificar las subtareas/TC ya creadas (son secuenciales del desarrollo). La nota vive solo a nivel análisis (memoria/trazabilidad).
+  4. Si el hallazgo impacta algo aún no ejecutado y en to-do, evaluarlo aparte con el TL.
+
 **Regla de ramas y actualización:**
 - **SIEMPRE** antes de mapear un repo, hacer `git pull` para tener la última versión
 - Verificar primero la rama `master`. Si no tiene estructura ADR (`src/Action/`, `src/Domain/`, `config/Routes.php`), cambiar a `stage`

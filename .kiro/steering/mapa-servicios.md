@@ -352,7 +352,7 @@ Campos agregados a `dms_chart_of_accounts`:
 
 **Remanente (CONFIRMADO Clara 03/09):** comprobante SIN cuotas -> remanente a nivel comprobante (supplier_invoice_applied_amt), se ve consolidado. Comprobante CON cuotas -> remanente a nivel cuota (supplier_invoice_installment_applied_amt), en el listado se ven las cuotas por separado. La FK a cuota (debit/credit_installment_id) va informada solo cuando la fila aplicada es una cuota.
 
-**US-1809 (Aplicar Saldos de Clientes) - BLOQUEADA:** categoria Marketing, repos futuros `baas-customer-balance-applications` + `mfe-customer-balance-applications`. NO existe la tabla de comprobantes de cliente donde persistir los DB/CR de Transferencias (confirmado por Clara: se hara a futuro con la facturacion de ventas). Sin esa tabla, el nucleo (C5-C11) no tiene datos. Se retoma espejando la de proveedores. Detalle en OUTPUT/DMSDELIVER-1807/MAPEO-BLOQUEO-1809.md.
+**US-1809 (Aplicar Saldos de Clientes) - BLOQUEADA:** categoria Marketing, repos futuros `baas-customer-balance-applications` + `mfe-customer-balance-applications`. NO existe la tabla de comprobantes de cliente donde persistir los DB/CR de Transferencias (confirmado por Clara: se hara a futuro con la facturacion de ventas). Sin esa tabla, el nucleo (C5-C11) no tiene datos. Se retoma espejando la de proveedores. Detalle en OUTPUT/DMSDELIVER-1807/MAPEO-BLOQUEO-1809.md. **CONFIRMADO 14/09 (re-mapeo de desbloqueo):** verificado contra el DER de la epica 1767 (`erd-documents/COMPRAS/TRANSFERENCIA-SALDOS/transferencia-saldos.sql`, tickets 1768/1769/1788/1790/1791/1802/1803/1805/1806): la 1767 solo crea `dms_balance_transfers` + tablas tecnicas y agrega `voucher_type_customer_account_nature_id` a `acm_awr_voucher_types` (config, 1790); NO crea tabla de comprobante de cliente. `dms_supplier_invoices` es exclusiva de proveedor; `dms_spare_part_sale_invoices` (1815) no tiene saldo/naturaleza/pagado/aplicado ni credit_line. 1809 SIGUE BLOQUEADA. Detalle y alcance esbozado en erd-documents/DMSDELIVER-1807/MAPEO-1809-DESBLOQUEO.md.
 
 **Relaciones service-to-service (1807):** ver `mapa-servicios-relaciones.md`.
 
@@ -658,6 +658,40 @@ GET /{dsn}/partners/list?filter[0][column]=name&filter[0][operator]=ILIKE&filter
 
 ---
 
+## BAAS y MFE Nuevos (Epica DMSDELIVER-1755 - Pedidos del Taller - TC DEV-4635)
+
+> **Nota:** Epica bajo DEV-1055. Repos en DevOps DEV-4633, scripts DEV-4634. Dominio Post-Venta/Taller, Modulo Repuestos (rol Repuestero). El Pedido de Taller nace 1:1 con la Orden de Reparacion (1760) al recepcionar. Es donde se gestionan TODOS los repuestos de la OR. La OR (dms_work_orders) NO tiene detalle de repuestos: el detalle vive en el pedido. **CIERRA el consumo de acm_awr_work_order_charges que quedo inconcluso en 1760** (via charge_id en el detalle).
+
+| BAAS | Tablas principales | Funcion |
+|------|-------------------|---------|
+| `baas-workshop-orders` | `dms_workshop_orders` (cabecera), `dms_workshop_order_items` (detalle repuestos), `dms_workshop_order_observations` (1:N append-only por servicio) | Pedido de Taller: find (listado OR abiertas)/read (consulta pedido) + ABM repuestos + reservar/liberar/rechazar/pedir-al-proveedor + observaciones + print. Cabecera+detalle+observaciones en un solo BAAS. Creacion automatica 1:1 al crear la OR (disparada por el flujo de recepcion 1760). Reserva/liberacion/rechazo reutilizan SP de Orden de Venta. Pedir al proveedor reutiliza flujo OC de OV (1253). Comandos: workshop_orders.find/read/reserve/release/reject/print/request_supplier + workshop_order_items.create/update/delete + workshop_order_observations.find/create |
+
+| MFE | Categoria menu | Funcion |
+|-----|---------------|---------|
+| `mfe-workshop-orders` | Modulo DMS propio "Pedidos del Taller" (cuelga de la raiz; el Modulo Repuestos contenedor aun NO existe) | Listado de OR Abiertas (diferencia color si hay repuestos pendientes de despacho) + Consulta de Pedido (grilla pedido/entregado/rechazado/pendiente/reservado/pedido-proveedor/devuelto) + ABM repuestos + reservar/liberar/rechazar + pedir al proveedor (modal Nueva Compra/Ver OC) + observaciones + imprimir PDF. Acciones Despachar/Devoluciones/Vale/Garantia = acceso a sus propias epicas |
+
+**ALTER (sin repos ni DevOps de scripts):** `dms_purchase_order_items` + FK `purchase_order_item_workshop_order_id` -> dms_workshop_orders (US-1871; el front reutiliza la columna origen "Orden de Venta" del detalle de OC para mostrar el Pedido de Taller). El dev lo lleva.
+
+**Fuera de alcance:** Pedir Garantia (US-1885, DESESTIMADA por el funcional en la meet); Despachar (1743)/Devoluciones (1884)/Imprimir Vale (1880) tienen sus propias epicas (el listado solo agrega el acceso).
+
+**Relaciones service-to-service (1755):** ver `mapa-servicios-relaciones.md`.
+
+---
+
+## MFE Nuevo (Epica DMSDELIVER-1879 - Novedades de los Pedidos de Taller - TC DEV-4640)
+
+> **Nota:** Epica bajo DEV-1055. Repos (solo MFE) en DevOps DEV-4639. 1 sola US (1872). REPORTE/CONSULTA sin tablas ni BAAS propio: patron espejo de `mfe-spare-parts-news` (Novedades OV, HU-1259). Blocked by TC 1755 (DEV-4635, consume baas-workshop-orders). Modulo DMS propio (el Modulo Repuestos contenedor NO existe).
+
+| MFE | Categoria menu | Funcion |
+|-----|---------------|---------|
+| `mfe-workshop-orders-news` | Modulo DMS propio "Novedades de Pedidos de Taller" (cuelga de la raiz) | Listado de repuestos pendientes de entrega de los pedidos de taller, 2 solapas Para despachar (stock>0) / Esperando stock (stock=0). Solo consulta + reservar/liberar. Se arma EN PHP combinando baas-workshop-orders (items pendientes + reservar/liberar, 1755) + baas-dms-inventory (stock por producto/sucursal). Sin funcion SQL, sin tablas, sin DER. Comandos: workshop_orders_news.find/book/cancel_reservation/view_details/view_workshop_order |
+
+**Sin DevOps de scripts** (reporte sin tablas). Solo repo MFE nuevo (DEV-4639). Prototipos guia de DMSDELIVER-1259 (solo referencia).
+
+**Relaciones service-to-service (1879):** `mfe-workshop-orders-news` consume `baas-workshop-orders` (1755) + `baas-dms-inventory` (stock). Espejo de `mfe-spare-parts-news` que consume `baas-sale-orders` + `baas-dms-inventory`.
+
+---
+
 ## BAAS y MFE - Catalogo Comercial de Productos/Repuestos (mapeados desde repos)
 
 > **Nota:** Dominio Abastecimiento/Inventario. Repos clonados el 28-08 (rama stage). Servicio grande y central para productos, repuestos y unidades.
@@ -822,3 +856,36 @@ CommercialCatalog, CommercialCatalogKit, VolumeDiscount, ProductCompatiblVehicle
 **ALTER a tablas existentes (1815, sin repos nuevos):** `dms_partners` (+ `dms_partner_iibb_perceptions` nueva: percepcion IVA flag + listado IIBB del cliente), `acm_awr_company` (PK `acm_awr_company_id`; columnas nuevas con prefijo `acm_awr_company_`: iibb, activity_start_date, iva_perception_agent_flag, iibb_perception_agent_flag; + `acm_awr_company_iva_perceptions` + `acm_awr_company_iibb_jurisdictions` nuevas: datos fiscales empresa), `acm_awr_branches` (localidad/provincia/CP/email), `dms_albaran` (billing_status_id + proforma_id nullable sin FK). + `rel_albaran_spare_part_sale_invoices` (N:M remito-factura). La cabecera `dms_spare_part_sale_invoices` tiene FK a `dms_price_lists` (Lista de Precios, baas-price-lists) y a `acm_awr_voucher_type_forms` (Formularios, tabla nueva de 1716).
 
 **Relaciones service-to-service (1815):** ver `mapa-servicios-relaciones.md`.
+
+## BAAS y MFE Nuevos (Epica DMSDELIVER-1794 - Adecuaciones Unidades Usadas I-II - EN REVISION / GATE 1)
+
+> **Nota:** Epica bajo DEV (segmento Usados). Analisis 14/09 + review 16/09. Mandato (TC-2) y Adecuaciones
+> stock-units (TC-3) DISEÑADOS y estables. **El bloque de Movimientos Comerciales (Bloque A/B) esta EN PAUSA
+> por 3 consultas funcionales bloqueantes (16/09 tarde):** las US 1623/1637/1712 se actualizaron e introdujeron
+> DOS movimientos: MCV (Ventas, 1814) y MCC (Compras, 1921, To Be Approved -> fuera de alcance). PENDIENTE de
+> definicion: (A) alcance de MCC/1921; (B) si el MCV es TABLA PROPIA o el ALTER sobre dms_spare_part_sale_invoices
+> del 16/09 -esto puede revertir la decision de abajo-; (C) contradiccion en 1712 (NC reversa vs genera nuevo MCV).
+> Detalle en erd-documents/DMSDELIVER-1794/CONSULTAS-FUNCIONALES + ESTADO-RETOMA-16-09-TARDE.md. NADA en Jira aun.
+>
+> **DECISION 16/09 (SUJETA A REVISION por Consulta B):** Movimientos = ALTER sobre `dms_spare_part_sale_invoices`
+> (1815); NO se crea `dms_commercial_sale_movements`. Si el funcional define MCV como tabla propia (Consulta B),
+> este bloque pasa a ser tabla nueva y se rehace el ALTER.
+> **ModuloOrigen (US-1814, RESUELTO 16/09):** codigo VARCHAR(50) que aporta cada modulo generador (constante propia,
+> snake_case). NO es tabla tecnica ni FK. Si MCV pasa a tabla propia, la columna se muda a esa tabla.
+
+| BAAS | Tablas principales | Función |
+|------|-------------------|---------|
+| (Movimientos, US-1814) | `dms_spare_part_sale_invoices` (ALTER, tabla de 1815) | Repositorio UNICO de movimientos comerciales por venta = la tabla de comprobante de venta de 1815. El ALTER agrega los campos de movimientos que faltaban (ModuloOrigen codigo, IdOperacionOrigen, Sector, Talonario, Vencimiento, SaldoPendiente, datos historicos cliente CUIT/provincia/cond IVA, desglose importes, Moneda/Cotizacion, Vendedor, IdAsientoContable, anulacion), todos NULL. Sin BAAS nuevo: escritura por logica de los comprobantes. Sin DevOps (ALTER sobre tabla existente) |
+| `baas-used-vehicle-vouchers` | `dms_used_vehicle_vouchers` + `acm_awr_used_vehicle_voucher_types` (tecnica: take/invoice/credit_note) | Comprobantes de Toma del Bien Usado: Toma BU (medio de pago o independiente) + Factura BU (factura de 3ro, NO emitida por el concesionario) + NC BU (sobre factura, por total). Una tabla con TIPO + FK a factura origen (NCBU) + % composicion. Datos cliente/unidad historicos. Cabecera en un solo BAAS. Anulacion (1751) recalcula composicion. Imputacion Credito Ventas -> genera movimiento en dms_spare_part_sale_invoices / Debito Proveedores -> no genera. find/read/create/create_invoice/create_credit_note/void/print |
+| `baas-mandate-vouchers` | `dms_mandate_vouchers` | Comprobantes de Mandato (US-1624/1837/1838/1752). Vehiculo de 3ro en consignacion; unidad tipo toma=Consignacion, ingresa Por Venir. NO genera movimiento comercial. Numeracion MA- (document_sequences). CHECK precio pactado > 0. find/read/create/void/print. Anular valida unidad Por Venir |
+
+| MFE | Categoría menú | Función |
+|-----|---------------|---------|
+| `mfe-used-vehicle-vouchers` | Usados (modulo DMS) | Modulo Comprobantes de Toma del Bien Usado. Pestañas 0km/Usados. Listado + Nueva Toma / Nueva Factura + acciones Visualizar/Descargar CSV/Anular/Registrar NC. Consulta read-only (1710) |
+| `mfe-mandate-vouchers` | Usados (modulo DMS) | Modulo Comprobantes de Mandato. Listado + Nuevo Mandato + Visualizar/Descargar/Anular |
+
+**Adecuaciones sobre EXISTENTES (1794 TC-3, sin repos nuevos):** `baas-stock-units`/`mfe-stock-units` (rama stage; dms_stock_units): reorg campos datos unidad + patente uppercase (1771, sin ALTER, columna existe), ocultar boton "Alta Usado" por comando nuevo stock_units.manual_used_create (1637), autocargar tipo de toma (consignment_type_id existente Propio/Consignacion) / canal (business_channel_id existente) / estado Por Venir / condicion Usado, grisar deposito, precio de toma sin impuesto + impuesto separado (1764, ALTER stock_unit_used_purchase_tax_amt). `baas-units-proforma`/`mfe-units-proforma`: integracion desde boleto (dispara toma / factura BU). Campos ya existentes en dms_stock_units verificados: consignment_type_id, business_channel_id, product_tax_code_id, status_id, license_plate, used_std_sale_price_amt, used_std_purchase_price_amt.
+
+**US nueva DMSDELIVER-1921 (Movimientos Comerciales COMPRAS):** To Be Refined -> FUERA DE ALCANCE. Gemela de 1814 (Ventas). Se retoma con review-us al pasar a RTD.
+
+**Relaciones service-to-service (1794):** ver `mapa-servicios-relaciones.md`.

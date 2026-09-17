@@ -103,3 +103,25 @@ inclusion: manual
 - El signo Deudor/Acreedor sale de la config de comprobantes (`voucher_type_account_nature_id`, US-1716/1790). Considera comprobantes de cuenta corriente y los generados por Transferencias (1768).
 
 **1815 (Facturacion venta repuestos):** `baas-spare-part-sale-invoices` consume: baas-partners (cliente, IVA, domicilio, linea credito, percepciones), baas-lookup-companies (agente percepcion, listados IVA/IIBB), baas-commercial-catalog (repuesto/precio/impuesto), baas-kardex (costo), baas-accounting-concepts (concepto/grava/ejercicio + imputaciones de venta), baas-albaranes (lotes + genera remito), baas-lookup-voucher-types (FC/formularios), baas-lookup-sale-points + baas-lookup-voucher-booklets (punto de venta/talonario), baas-iibb-padron (padron IIBB epica 1589), baas-lookup-so-payment-conditions (condicion de pago), baas-document-templates + baas-templates-merge (PDF). Integracion ARCA (numero electronico) pendiente.
+
+
+**1755 (Pedidos del Taller):** `baas-workshop-orders` consume/se relaciona con:
+- `baas-work-orders` (dms_work_orders): Orden de Reparacion origen (1:1); el flujo de creacion de la OR dispara la creacion automatica del pedido (US-1859).
+- `acm_awr_work_order_charges` (baas-lookup-work-order-charges): Cargo I/C/G del detalle (CIERRA el consumo inconcluso de 1760).
+- `rel_spare_parts_workshop_repairs` (dominio turnos): trazabilidad del repuesto/trabajo origen de la OR.
+- `baas-commercial-catalog` (dms_products_catalog): maestro de repuestos (repuesto codificado).
+- `baas-sale-orders`: reutiliza los SP de reserva/liberacion/rechazo (sp_sale_order_item_reserve_products / release_products / items_reject).
+- `baas-purchase-orders` (dms_purchase_order_items): pedir al proveedor (reutiliza flujo OC de OV, DMSDELIVER-1253); ALTER + FK purchase_order_item_workshop_order_id para ligar la linea de OC al pedido (US-1871).
+- `baas-document-templates` + `baas-templates-merge`: impresion PDF del pedido (US-1869).
+
+
+
+**1794 (Adecuaciones Unidades Usadas / Toma BU / Mandato / Movimientos Comerciales):**
+> **DECISION 16/09:** los Movimientos Comerciales (US-1814) NO son tabla/BAAS nuevo: son un ALTER + logica sobre `dms_spare_part_sale_invoices` (1815). No existe `baas-commercial-sale-movements`. Los movimientos los escribe la logica de los comprobantes que generan credito/debito de cliente.
+- `baas-used-vehicle-vouchers` escribe el movimiento en `dms_spare_part_sale_invoices` (la tabla de 1815): al confirmar Toma BU / Factura BU imputada como Credito en Ventas genera el registro de movimiento (FK `used_vehicle_voucher_movement_invoice_id`); al cargar NC BU lo reversa (US-1623/1712/1814). Debito en Proveedores NO genera movimiento.
+- `baas-used-vehicle-vouchers` -> `baas-stock-units`: genera la unidad usada (condicion Usado, tipo toma Propio, estado Por Venir); la anulacion (1751) recalcula composicion y decide baja/permanencia de la unidad.
+- `baas-used-vehicle-vouchers` -> `baas-partners` (cliente historico + proveedor emisor), `baas-accounting-periods` (valida periodo/ejercicio abierto para la FCBU), `baas-lookup-branches`/`baas-lookup-user-sectors` (sucursal/sector), `baas-lookup-currencies` (moneda), `baas-document-templates`+`baas-templates-merge` (impresion/descarga).
+- `baas-mandate-vouchers` -> `baas-stock-units`: genera unidad tipo toma Consignacion, estado Por Venir; anular (1752) valida unidad en Por Venir y la quita del stock. -> `baas-partners` (cliente propietario). Numeracion via acm_awr_document_sequences (MA-).
+- **Movimientos sobre `dms_spare_part_sale_invoices`** (ALTER 1794): datos historicos del cliente (CUIT/provincia/cond IVA) se PERSISTEN en el comprobante; `spare_part_sale_invoice_origin_module VARCHAR(50)` = codigo del modulo generador (constante por modulo, sin tabla tecnica ni FK); FK nuevas a `acm_awr_user_sectors` (sector), `acm_awr_voucher_booklets` (talonario), `acm_awr_currencies` (moneda), `users` (vendedor/anulacion). Hook `spare_part_sale_invoice_journal_entry_id` (IdAsientoContable) para la imputacion contable que trabaja Clara (DMSDISCOV-165/175).
+- `baas-units-proforma` (boleto) -> dispara Toma BU / carga de Factura BU de `baas-used-vehicle-vouchers` cuando el usado es medio de pago; canal autocargado = Tradicional (desde boleto) vs Usados (independiente).
+- **Discrepancia de nombre documentada:** `dms_spare_part_sale_invoices` (nombre de 1815, "spare_part") se usa como repositorio GENERICO de comprobantes/movimientos de cliente. El rename a un nombre generico se descarto por costo/riesgo (16/09). US-1921 (Movimientos COMPRAS) sera gemela, fuera de alcance hasta RTD.

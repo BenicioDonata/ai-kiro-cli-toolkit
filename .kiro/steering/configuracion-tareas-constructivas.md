@@ -456,6 +456,17 @@ Cuando un modulo DMS se accede desde una landing page existente (ej: `mfe-accoun
 - El BAAS devuelve todos los valores de la tabla y el FE filtra/muestra según el contexto.
 - **Excepción (flags):** Si el selector tiene exactamente **2 valores binarios** (Si/No, Activo/Inactivo, Interno/Externo, Fiscal/No Fiscal), se usa un **flag NUMERIC(1)** en la DB y el FE lo presenta como selector/toggle. No se crea tabla técnica para estos casos.
 
+#### Análisis de campos multi-valor (regla ampliada - VERIFICADO con Manuel 15/09):
+
+**La palabra "Selector" NO es obligatoria en la US para disparar el análisis.** Si al leer la tabla de campos de una US se detecta que **un campo puede tomar más de un valor**, hay que ANALIZAR ACTIVAMENTE cuál de estos 3 casos corresponde (no asumir ni por defecto tabla, ni por defecto flag):
+
+1. **¿Lo ELIGE el usuario o lo CALCULA el sistema?**
+   - Si el valor **se deriva/calcula** de otro dato (no lo elige el usuario) → **NO se persiste como selector**: se deriva en runtime. Ej.: el "Estado" No Aplicado / Parcialmente Aplicado / Aplicado de un comprobante se deriva del saldo (`applied_amt` vs `total_amt` + `paid_flag`), NO es tabla ni columna de estado (patrón `dms_supplier_invoices`). Error a evitar: crear una tabla técnica para un valor que en realidad es calculado.
+2. **Si lo elige el usuario y son exactamente 2 valores binarios ESTABLES (no van a mutar)** → **flag `NUMERIC(1)`**. Más liviano; no justifica tabla ni BAAS de lectura.
+3. **Si son más de 2 valores, O son 2 pero pueden CRECER/MUTAR a futuro** → **tabla técnica `acm_awr_`** (+ precarga + BAAS de lectura). La **extensibilidad manda sobre la cantidad actual**: ej. "Forma de Ingreso" (Repuestos/Descriptiva) eran 2 valores pero el funcional confirmó que puede sumar más → fue tabla técnica, NO flag (DMSDELIVER-1815, consulta 3).
+
+- **Criterio de mutabilidad:** 2 valores fijos que no van a cambiar → flag; 2 valores con señal de que puede crecer → tabla. **Ante la duda sobre si va a mutar, es un punto para consultar (TL/funcional), NO asumirlo.**
+
 ### Campos "Carga Automática" derivados de otro campo:
 
 - Si un campo dice "Carga Automática" y su valor viene de una relación con otro campo ya seleccionado (ej: "Moneda Origen" que viene de la Sub Cuenta), **NO se guarda en la tabla**.

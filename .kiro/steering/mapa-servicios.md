@@ -857,27 +857,31 @@ CommercialCatalog, CommercialCatalogKit, VolumeDiscount, ProductCompatiblVehicle
 
 **Relaciones service-to-service (1815):** ver `mapa-servicios-relaciones.md`.
 
-## BAAS y MFE Nuevos (Epica DMSDELIVER-1794 - Adecuaciones Unidades Usadas I-II - EN REVISION / GATE 1)
+## BAAS y MFE Nuevos (Epica DMSDELIVER-1794 - Adecuaciones Unidades Usadas I-II - BAJADA A JIRA 18/09)
 
-> **Nota:** Epica bajo DEV (segmento Usados). Analisis 14/09 + review 16/09. Mandato (TC-2) y Adecuaciones
-> stock-units (TC-3) DISEÑADOS y estables. **El bloque de Movimientos Comerciales (Bloque A/B) esta EN PAUSA
-> por 3 consultas funcionales bloqueantes (16/09 tarde):** las US 1623/1637/1712 se actualizaron e introdujeron
-> DOS movimientos: MCV (Ventas, 1814) y MCC (Compras, 1921, To Be Approved -> fuera de alcance). PENDIENTE de
-> definicion: (A) alcance de MCC/1921; (B) si el MCV es TABLA PROPIA o el ALTER sobre dms_spare_part_sale_invoices
-> del 16/09 -esto puede revertir la decision de abajo-; (C) contradiccion en 1712 (NC reversa vs genera nuevo MCV).
-> Detalle en erd-documents/DMSDELIVER-1794/CONSULTAS-FUNCIONALES + ESTADO-RETOMA-16-09-TARDE.md. NADA en Jira aun.
+> **Nota:** Epica bajo DEV-49 (segmento Usados). Analisis 14/09 + reviews 16-17-18/09. **BAJADA A JIRA en 4 TC (opcion B, todo separado):**
+> - **TC-Movimientos DEV-4742** (implements 1814/1921): L1 DEV-4743 (ventas) + L1 DEV-4744 (compras). Sin DevOps.
+> - **TC-Comprobantes BU DEV-4745** (implements 1709/1623/1742/1712/1751/1710): L1 DEV-4746 / L2 DEV-4747 / L4 DEV-4748. DevOps repos DEV-4739 + scripts DEV-4740. blocked by TC-Movimientos (DEV-4742).
+> - **TC-Mandato DEV-4749** (implements 1624/1837/1838/1752): L1 DEV-4750 / L2 DEV-4751 / L4 DEV-4752. DevOps repos DEV-4738 + scripts DEV-4741.
+> - **TC-Adecuaciones DEV-4753** (implements 1771/1637/1764): L1 DEV-4754 / L2 DEV-4755 / L4 DEV-4756. Sin DevOps.
 >
-> **DECISION 16/09 (SUJETA A REVISION por Consulta B):** Movimientos = ALTER sobre `dms_spare_part_sale_invoices`
-> (1815); NO se crea `dms_commercial_sale_movements`. Si el funcional define MCV como tabla propia (Consulta B),
-> este bloque pasa a ser tabla nueva y se rehace el ALTER.
-> **ModuloOrigen (US-1814, RESUELTO 16/09):** codigo VARCHAR(50) que aporta cada modulo generador (constante propia,
-> snake_case). NO es tabla tecnica ni FK. Si MCV pasa a tabla propia, la columna se muda a esa tabla.
+> **MODELO CERRADO (Clara/TL 18/09):**
+> - **Movimiento VENTAS (US-1814)** -> ALTER sobre `dms_spare_part_sale_invoices` (facturacion, 1815). `movimientos-comerciales-alter.sql`.
+> - **Movimiento COMPRAS (US-1921)** -> ALTER sobre `dms_supplier_invoices` (comprobantes proveedores, DEV-1055/1711). `movimientos-compras-alter.sql`.
+> - **Comprobante de Toma BU (BU/FCBU/NCBU) NO tiene tabla propia:** ES una fila de `dms_supplier_invoices` (= el Movimiento Comercial COMPRAS). Se descarto `dms_used_vehicle_vouchers`. Se comparte SOLO la tabla; el modulo BU tiene BAAS/MFE propios que operan sobre ella. Verificado contra US-1623 (columnas MCV/MCC) + prototipo: los datos de la unidad (patente/chasis/marca/etc, grisados) NO se persisten -> JOIN a dms_stock_units; CUIT/Condicion IVA del cliente SI se persisten (historico congelado, trazabilidad 1814; la Cond IVA puede mutar en la ficha).
+> Simetria: comprobante de venta = movimiento de ventas; comprobante de proveedor = movimiento de compras + comprobante de toma BU.
+> Se DESCARTARON las tablas propias `dms_commercial_sale_movements`/`dms_commercial_purchase_movements` (diseño 17/09 superado) y `dms_used_vehicle_vouchers` (superado 18/09).
+> **Regla nullabilidad (TL 18/09):** respetar NOT NULL existentes; campos nuevos por ALTER = NULL.
+> **NC = contrasiento** (US-1712): fila nueva TipoComprobante=NC, importes negativos, FK autorref origin_movement_id.
+> **ModuloOrigen:** codigo VARCHAR(50) por modulo generador (constante), sin tabla tecnica ni FK. **TipoIva (compras):** FK a `acm_awr_vat_types` (existente).
+> Detalle en erd-documents/DMSDELIVER-1794/ (comprobantes-toma-bu.sql/.erd.json, comprobantes-mandato.sql/.erd.json, movimientos-*-alter.sql, CONSULTAS-FUNCIONALES, ESTADO-18-09.md).
 
 | BAAS | Tablas principales | Función |
 |------|-------------------|---------|
-| (Movimientos, US-1814) | `dms_spare_part_sale_invoices` (ALTER, tabla de 1815) | Repositorio UNICO de movimientos comerciales por venta = la tabla de comprobante de venta de 1815. El ALTER agrega los campos de movimientos que faltaban (ModuloOrigen codigo, IdOperacionOrigen, Sector, Talonario, Vencimiento, SaldoPendiente, datos historicos cliente CUIT/provincia/cond IVA, desglose importes, Moneda/Cotizacion, Vendedor, IdAsientoContable, anulacion), todos NULL. Sin BAAS nuevo: escritura por logica de los comprobantes. Sin DevOps (ALTER sobre tabla existente) |
-| `baas-used-vehicle-vouchers` | `dms_used_vehicle_vouchers` + `acm_awr_used_vehicle_voucher_types` (tecnica: take/invoice/credit_note) | Comprobantes de Toma del Bien Usado: Toma BU (medio de pago o independiente) + Factura BU (factura de 3ro, NO emitida por el concesionario) + NC BU (sobre factura, por total). Una tabla con TIPO + FK a factura origen (NCBU) + % composicion. Datos cliente/unidad historicos. Cabecera en un solo BAAS. Anulacion (1751) recalcula composicion. Imputacion Credito Ventas -> genera movimiento en dms_spare_part_sale_invoices / Debito Proveedores -> no genera. find/read/create/create_invoice/create_credit_note/void/print |
-| `baas-mandate-vouchers` | `dms_mandate_vouchers` | Comprobantes de Mandato (US-1624/1837/1838/1752). Vehiculo de 3ro en consignacion; unidad tipo toma=Consignacion, ingresa Por Venir. NO genera movimiento comercial. Numeracion MA- (document_sequences). CHECK precio pactado > 0. find/read/create/void/print. Anular valida unidad Por Venir |
+| (Movimiento VENTAS, US-1814) | `dms_spare_part_sale_invoices` (ALTER, tabla de 1815) | Movimiento comercial por venta = la tabla de comprobante de venta de 1815. ALTER agrega campos de movimiento (ModuloOrigen codigo, IdOperacionOrigen, origin_movement_id autorref contrasiento, Sector, Talonario, Vencimiento, SaldoPendiente, datos historicos cliente CUIT/provincia/cond IVA, desglose importes, Moneda/Cotizacion, Vendedor, IdAsientoContable, movement_state, anulacion), todos NULL. Sin BAAS nuevo (escritura por logica de los modulos generadores). Sin DevOps |
+| (Movimiento COMPRAS, US-1921) | `dms_supplier_invoices` (ALTER, tabla de 1055/1711) | Movimiento comercial por compra = la tabla de comprobante de proveedor. ALTER agrega origin_module, origin_operation_id, origin_movement_id (autorref contrasiento NC), vat_type_id (FK acm_awr_vat_types), period, iva_alicuota/computable, movement_balance_amt, apply_tax_flag, movement_state, todos NULL. Sin BAAS nuevo. Sin DevOps |
+| `baas-used-vehicle-vouchers` | `dms_supplier_invoices` (ALTER, compartida - NO tabla propia) + `acm_awr_used_vehicle_voucher_types` (tecnica NUEVA: take/invoice/credit_note) | Comprobantes de Toma del Bien Usado: Toma BU + Factura FCBU (factura de 3ro) + NC NCBU. El comprobante ES una fila de dms_supplier_invoices (= Movimiento Compras). ALTER agrega 9 campos propios de toma (used_voucher_type_id FK tecnica, stock_unit_id, customer_id, sale_movement_id link al MCV, credit_sales_flag, composition_percentage, used_concept_code, client_cuit + client_iva_condition historicos). Datos de unidad por JOIN a dms_stock_units. Logica: Credito Ventas -> genera MCV en dms_spare_part_sale_invoices; Debito Proveedores -> no. NCBU contrasiento. Anulacion (1751) recalcula composicion. Comandos: used_vehicle_vouchers.find/read/create/create_invoice/create_credit_note/void/print. DevOps repos DEV-4739 + scripts DEV-4740 (tecnica) |
+| `baas-mandate-vouchers` | `dms_mandate_vouchers` (tabla NUEVA) | Comprobantes de Mandato (US-1624/1837/1838/1752). Vehiculo de 3ro en consignacion; unidad tipo toma=Consignacion, ingresa Por Venir. NO genera movimiento comercial. Numeracion MA- (document_sequences). CHECK precio pactado > 0. find/read/create/void/print. Anular valida unidad Por Venir. DevOps repos DEV-4738 + scripts DEV-4741 |
 
 | MFE | Categoría menú | Función |
 |-----|---------------|---------|
@@ -886,6 +890,6 @@ CommercialCatalog, CommercialCatalogKit, VolumeDiscount, ProductCompatiblVehicle
 
 **Adecuaciones sobre EXISTENTES (1794 TC-3, sin repos nuevos):** `baas-stock-units`/`mfe-stock-units` (rama stage; dms_stock_units): reorg campos datos unidad + patente uppercase (1771, sin ALTER, columna existe), ocultar boton "Alta Usado" por comando nuevo stock_units.manual_used_create (1637), autocargar tipo de toma (consignment_type_id existente Propio/Consignacion) / canal (business_channel_id existente) / estado Por Venir / condicion Usado, grisar deposito, precio de toma sin impuesto + impuesto separado (1764, ALTER stock_unit_used_purchase_tax_amt). `baas-units-proforma`/`mfe-units-proforma`: integracion desde boleto (dispara toma / factura BU). Campos ya existentes en dms_stock_units verificados: consignment_type_id, business_channel_id, product_tax_code_id, status_id, license_plate, used_std_sale_price_amt, used_std_purchase_price_amt.
 
-**US nueva DMSDELIVER-1921 (Movimientos Comerciales COMPRAS):** To Be Refined -> FUERA DE ALCANCE. Gemela de 1814 (Ventas). Se retoma con review-us al pasar a RTD.
+**US DMSDELIVER-1921 (Movimientos Comerciales COMPRAS):** paso a Ready To Develop (17/09) y ENTRO en alcance -> bajada en TC-Movimientos (DEV-4742) junto con 1814. ALTER sobre dms_supplier_invoices.
 
 **Relaciones service-to-service (1794):** ver `mapa-servicios-relaciones.md`.

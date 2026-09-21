@@ -168,6 +168,27 @@ PowerShell, que usa el archivo `credenciales-jira.json` de la raiz del toolkit:
 
 ---
 
+## Segundo agente: `dms-reviewer` (code review)
+
+Ademas del agente constructor `dms-dev`, la suite tiene un agente REVISOR de PRs, `dms-reviewer`
+(evaluativo, no genera TC). Se configura igual que `dms-dev` (Plan C):
+- Copiar `.kiro/agents/dms-reviewer.json.example` -> `~/.kiro/agents/dms-reviewer.json` (global) y
+  reemplazar los placeholders con los **mismos tokens Atlassian** que `dms-dev` (misma cuenta).
+- Arrancar en su propia sesion: `kiro-cli chat --agent dms-reviewer`.
+- Guia de uso completa: **`.kiro/CODE-REVIEW-ARRANQUE.md`**.
+
+> **IMPORTANTE - encoding del .json (aplica a dms-dev y dms-reviewer):** guardar el archivo como
+> **UTF-8 SIN BOM**. Si se genera con PowerShell 5 (`Out-File -Encoding UTF8` agrega BOM) o un editor
+> que mete BOM, Kiro rechaza el config con `invalid agent config: <archivo>.json / agent not found,
+> using kiro_default` (el JSON es valido, pero el BOM inicial rompe el parseo). Para PowerShell usar
+> `[System.IO.File]::WriteAllText($path, $json, (New-Object System.Text.UTF8Encoding($false)))`, o en
+> VS Code elegir "UTF-8" (no "UTF-8 with BOM") al guardar.
+
+Se recomienda usarlo en una **sesion separada** del flujo constructivo, para no mezclar contextos
+(construir TC vs revisar PRs).
+
+---
+
 ## Resumen de archivos
 
 | Archivo | Ubicacion | Versionado? | Contiene secretos? |

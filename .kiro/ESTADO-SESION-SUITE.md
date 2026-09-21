@@ -1,4 +1,33 @@
 # ================================================================
+# >>> REVIEW-PR: REGLAS NUEVAS CALIBRADAS EN SESION (17/09) <<<
+# ================================================================
+
+## Que se hizo (17/09) - calibracion del skill review-pr con casos reales
+Se corrieron varios `review-pr` sobre tickets DEV reales y de ahi salieron reglas que se documentaron en
+`.kiro/steering/checklist-code-review.md` + `.kiro/skills/review-pr/SKILL.md` (ambos NO auto-cargados; el skill
+los lee al iniciar cada review). El steering NUCLEO (proyecto-dms) NO se toco: esas reglas son del flujo
+constructivo, las de review viven en su checklist/skill.
+
+### Reglas agregadas (todas VERIFICADO 17/09)
+1. **Casuisticas de cierre sin PR reviewable** (SKILL): (a) PR ya MERGEADO sin scripts -> comentario en Jira listando SOLO los PR a stage y master (los de develop no suman) + "sin scripts para ejecutar" (NO mencionar DDP); (b) bug sin PR + dev confirma que funciona -> comentario pidiendo al informador validar en el ambiente del bug, cc informador + dev, DOBLE transicion CODE REVIEW -> RTD QA (id 13) -> IN QA (id 3), y reasignar al INFORMADOR como ULTIMO paso (la transicion "Ready to QA" pisa el assignee). Casos: DEV-4210, DEV-4622.
+2. **Validacion de traducciones contra iaas-translations** (checklist + SKILL paso 6b): el `.json` del repo es solo SEED; la fuente real es iaas-translations. Endpoint `GET http://iaas-translations.<env>.devactiva.io/domains/<code>/keys/<key>`. El `<code>` sale de la seccion "Tiene traducciones?" del DDP. ENTORNO por destino del pase: develop->stage/DDP_STAGE -> `.dev.`; stage->master/DDP_PROD|MASTER -> `.stage.`. Marcar "faltan traducciones" mirando solo el json es FALSO POSITIVO (caso DEV-4569).
+3. **Dependencia entre tickets declarada en el DDP** (checklist + SKILL paso 6c): seguir la cadena de "¿Depende de otros Tickets?" del DDP; estados de menos a mas avanzado CODE REVIEW -> RTD QA -> IN QA -> PRE-RTD. Prerrequisito igual o mas avanzado -> continuar CR; bloqueante y menos avanzado -> NO hacer CR, dejar comentario de coordinacion en Jira. Caso DEV-4554 (depende de DEV-4553; cadena termina en PRE-RTD -> se continuo).
+4. **Criterios de aceptacion en la SUBTASK tecnica** (SKILL paso 7): las subtasks DEV-XXXX traen sus propios criterios de aceptacion + notas tecnicas de riesgo en la `description` -> validar el diff contra ESOS, no solo la US linkeada. Caso DEV-4554 (US-1774/1862/1622 + nota "no pisar ovalo_plan_available_flag").
+5. **Comentarios en el PR** (checklist + SKILL GATE): comentar SOLO cuando el PR NO esta para aprobar (CAMBIOS REQUERIDOS). APROBAR / APROBAR CON SUGERENCIAS -> no se comenta el PR (detalle en el informe del chat). Cuando NO se aprueba: DOS comentarios (POSITIVO lo que cumple + NEGATIVO/BLOQUEANTE). Cada comentario PR <= 500 chars; comentario Jira <= 300 chars. Al evaluar un bloqueante, verificar impacto CROSS-SERVICE (que no rompa un consumidor).
+6. **Cache-busting `hash_version`** (checklist seccion D MFE): el `hash_version` de `settings.default.php`/`SettingsDefault.php` es el cache-busting de los assets estaticos (`public/static/`), se regenera al tocarlos (githook + `bin/update-hash-version.php`); migracion CDN -> repo. Cambio solo del hash = RUIDO ESPERADO. Tocar `public/static/` sin actualizar el hash = SUGERENCIA. Caso DEV-4670.
+
+### Reviews corridos (17/09)
+- DEV-4210 (cerrado, PRs mergeados), DEV-4622 (sin PR, a IN QA + reasignado informador), DEV-4569 (APROBAR C/SUG, traducciones OK), DEV-4670 mfe-cost-centers (APROBAR C/SUG, `|| true` de Sonar intencional), DEV-4554 L7 stock-units (APROBAR C/SUG), DEV-4666 (APROBAR), DEV-4665 (APROBAR).
+- Comentarios publicados en PRs de DEV-4569, DEV-4670, DEV-4554 (fueron antes de fijar la regla de "solo comentar si no se aprueba"; se dejan, la regla aplica de aca en adelante).
+
+### Archivos tocados (17/09)
+- EDITADOS: .kiro/steering/checklist-code-review.md, .kiro/skills/review-pr/SKILL.md, .kiro/ESTADO-SESION-SUITE.md
+- Commit: pendiente (lo maneja el TL, git manual).
+
+# ================================================================
+
+
+# ================================================================
 # >>> OPTIMIZACION DE TOKENS + PROMPT DEL AGENTE (08/09) <<<
 # ================================================================
 

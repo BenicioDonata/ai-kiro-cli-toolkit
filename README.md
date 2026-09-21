@@ -7,6 +7,8 @@ crea la TC con sus subtareas, DevOps y links en Jira.
 Todo el contexto tecnico (estandares, mapa de servicios, config de TC, ejemplos) viene
 precargado en un **agente** (`dms-dev`) mas un conjunto de **skills** invocables por comando.
 Las US, repos y DERs se leen por **MCP** (Jira + Bitbucket); no hace falta descargar ni clonar nada.
+Ademas del flujo constructivo, la suite reutiliza ese contexto para **code review** de PRs con el
+skill `review-pr` y un agente revisor propio (`dms-reviewer`).
 
 ---
 
@@ -77,6 +79,26 @@ comparando Jira contra el analisis previo** y **AMPLIA** los artefactos existent
 ejecutados, agrega subtareas/links/comentarios). Tiene sus propios 2 gates humanos: (1) destino -ampliar TC
 existente vs TC nueva-; (2) si el delta cambia el DDL, segun el DevOps de scripts previo este pendiente
 (sumar al SQL existente) o ya ejecutado (ALTER nuevo). Detalle en la seccion 5.
+
+### Extension EVALUATIVA: `review-pr` (code review) + agente `dms-reviewer`
+
+Ademas del flujo GENERATIVO (analizar US -> disenar -> bajar TC), la suite reutiliza su contexto tecnico para
+**revisar codigo**. El skill **`review-pr`** hace code review de un Pull Request de un repo DMS (BAAS/MFE/batch/SQL)
+del workspace Bitbucket `fordar`: lee el **diff** del PR (`bb_get .../pullrequests/<id>/diff`), lo clasifica por
+tipo y lo contrasta SOLO en lo que cambia contra las reglas del proyecto (patron ADR, nomenclatura, borrado
+logico, selectores=tabla tecnica, estandar de datos, seguridad) y, si el PR referencia una US/TC, tambien contra
+sus criterios de aceptacion. Emite un informe con hallazgos clasificados **BLOQUEANTE / SUGERENCIA / NIT** y un
+veredicto (APROBAR / APROBAR CON SUGERENCIAS / CAMBIOS REQUERIDOS).
+
+- **Es evaluativo, no generativo:** no crea TC ni tablas; produce un informe. Reutiliza el mismo MCP (Jira +
+  Bitbucket) y el mismo steering NUCLEO que el flujo constructivo.
+- **Gate humano:** por defecto **NO escribe en Bitbucket**. Entrega el informe y espera tu OK explicito para
+  publicar comentarios en el PR / aprobar / pedir cambios (mismo criterio que "los 3 primeros pasos no tocan Jira").
+- **Reglas del review:** viven en `.kiro/steering/checklist-code-review.md` (REFERENCIA, **no auto-cargada** — el
+  skill la lee al iniciar cada review). Derivan del steering NUCLEO; el review NO inventa reglas.
+- **Agente propio `dms-reviewer`:** rol REVISOR (separado de `dms-dev`, que es constructor). Comparte MCP + steering
+  tecnico pero con prompt de revisor. Se configura igual que `dms-dev` (`.example` en el repo -> `~/.kiro/agents/`
+  con tokens). Se invoca `kiro-cli chat --agent dms-reviewer` y luego `review-pr <repo> <id>` (o la URL del PR).
 
 ### Conocimiento acumulativo
 
@@ -279,15 +301,17 @@ El flujo maneja dos "epicas" distintas:
 ```
 kiro-cli-toolkit/
   .kiro/
-    agents/dms-dev.json.example    Plantilla del agente (sin secretos)
+    agents/dms-dev.json.example    Plantilla del agente constructor (sin secretos)
+    agents/dms-reviewer.json.example   Plantilla del agente revisor de PRs (sin secretos)
     steering/                      Contexto tecnico del agente
       - proyecto-dms.md, mapa-servicios.md, configuracion-tareas-constructivas.md   (AUTO-CARGADO)
       - generar-registro-document-sequences.txt, como-se-genera-item-categoria-menu-dms.txt   (AUTO-CARGADO)
       - configuracion-tareas-constructivas-plantillas.md   (BAJO DEMANDA: plantillas literales de subtareas/DevOps, las lee create-task)
       - mapa-servicios-relaciones.md   (BAJO DEMANDA: detalle service-to-service, no auto-cargado)
+      - checklist-code-review.md   (BAJO DEMANDA: reglas del code review, la lee review-pr)
       - ejemplos/                  Tareas de ejemplo (TC, BAAS, MFE, batch, menus, DevOps) - BAJO DEMANDA (no auto-cargado)
     assets/                        Binarios (template DDP, estandar de datos PDF, graficas)
-    skills/                        analyze-us, design-db, generate-sql, create-task, make-tc, review-us
+    skills/                        analyze-us, design-db, generate-sql, create-task, make-tc, review-us, review-pr
     SETUP-MCP-CREDENCIALES.md      Guia de setup del agente + MCP
     ESTADO-SESION-SUITE.md         Estado de trabajo entre sesiones
   scripts/                         jira-utils.ps1, generate_ddp.py, validate_sql.py, create_devops_scripts.py
@@ -370,3 +394,5 @@ Todos son **portables**: detectan su raiz por `__file__` / `$PSScriptRoot`, sin 
 - Cada dev usa su propia cuenta/tokens (trazabilidad en Jira/Bitbucket).
 - Si un token se expone, revocarlo y regenerarlo en
   https://id.atlassian.com/manage-profile/security/api-tokens
+
+  

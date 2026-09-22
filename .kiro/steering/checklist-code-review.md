@@ -103,6 +103,8 @@ Cada hallazgo cita: `archivo:linea` (del diff) + regla que aplica + por que + co
 - **Routes.php:** cada Action ruteado; verbo HTTP correcto (GET find/read, POST create, PUT update, DELETE delete).
 - **StandardResponse** con HTTP code y subcode trazable (`{entidad}_{accion}_{tipo}`). Nota: el MS suele devolver 200 con `success:false` + subcode; el **subcode** es la guia para ubicar el error personalizado en el MS.
 - **Security command atado a tkt de comandos:** si existe un tkt de comandos para la entidad (ej. DEV-4428), el Action de escritura DEBE implementar la validacion (`$this->security->canCreate($dsn, $userId)` / `hasCreate` / `hasCommand`, etc.) como primera operacion del try. Falta -> BLOQUEANTE.
+- **DONDE va la seguridad en un BAAS (VERIFICADO con el TL 21/09):** en el BAAS la validacion de comando/permiso va en el **Action** (patron `BackendSecurityCommandService->can{Create,Update,Delete,Find,Read,...}($dsn, $userId)` como primera operacion del try, + el `Security` registrado en `config/Container.php`). **`ModuleSecurityMiddleware` y `SessionManagerMiddleware` son del MFE, NO del BAAS** -> NO marcar su ausencia como hallazgo en un BAAS (eso pertenece a la seccion D/MFE). En un BAAS, si las Actions (sobre todo las de escritura) no chequean el comando y/o no hay `Security`/`BackendSecurityCommandService`, ESE es el hallazgo (BLOQUEANTE), no la falta de middlewares de sesion.
+- **Comandos en AMBAS capas MFE + BAAS (regla dura, VERIFICADO con el TL 21/09):** los comandos se validan TANTO en el MFE como en el BAAS, pero SOLO cuando (a) la US los requiere Y (b) existen los comandos registrados para ese modulo (en `objects`). Si ambas condiciones se cumplen, la ausencia del chequeo en cualquiera de las dos capas es hallazgo: en el BAAS Action de escritura sin `can{...}` -> BLOQUEANTE; en el MFE la accion protegida sin `hasCommand`/gate de UI -> hallazgo (SUGERENCIA o BLOQUEANTE segun criticidad). NO exigir ni inventar comandos que la US no pida o que no existan para el modulo. Ej. epica 1760: US-1762 C12 define work_orders.find/read/stop/print y el modulo existe -> deben validarse en MFE y BAAS; si el MFE valida `hasPrint` pero no `hasStop`, y el BAAS no valida ninguno, son hallazgos de la MISMA regla en cada capa.
 - **config/Middleware.php:** el error middleware NO debe quedar comentado -> `$errorMiddleware = $app->addErrorMiddleware(true, true, true);` y `$errorMiddleware->setDefaultErrorHandler($customErrorHandler);` activos.
 - **config/Routes.php:** validar el input en el endpoint/agrupador cuando se espera un tipo especifico (ej. `$app->group('/{id:[0-9]+}', function (RouteCollectorProxy $app) {...}`), no aceptar cualquier valor.
 - **config/SettingsProd.php:** flags en `false` -> `'display_error_details' => false` y `'log_errors' => false`.
@@ -129,6 +131,8 @@ Cada hallazgo cita: `archivo:linea` (del diff) + regla que aplica + por que + co
 - **Adecuaciones (quitar/agregar componente)** (regla 26): quitar columna de grilla = quitar `addColumn` del Component (no DROP en DB si otros la usan); quitar campo del payload de update = que el Service PRESERVE el valor (no pisar a default). Rastrear cadena Model->Action->Service.
 - **JS:** llamadas HTTP por el helper del proyecto (no `fetch()` directo); traducciones por el sistema i18n (no hardcodear); `textContent` para datos dinamicos; `===`; sin `console.log`; sin `eval()`/`Function()` (BLOQUEANTE). Deshabilitar submit durante request.
 - **Twig/accesibilidad:** templates sin logica de negocio; markup accesible; sin `|raw` con datos de usuario.
+- **Textos de UI por i18n, NO hardcodeados (regla dura, VERIFICADO con el TL 21/09):** todo texto visible al usuario (labels de menu, botones, titulos, mensajes, columnas) debe salir del sistema de traducciones (`translation->loadDomain([...])` + `->dominio('...')` en PHP, `gl_translation_class.getKey(...)` en JS), NO literales en Action/Component/Twig/JS. Si OTROS servicios/componentes DEL MISMO TIPO ya usan i18n, aca NO es excepcion -> el hardcode es HALLAZGO (no sugerencia opcional). Ej. DEV-4430: `mfe-work-orders-menu-component` hardcodea los labels del menu en `IndexAction::getMenuItems()`, mientras el otro menu-component `mfe-sps-menu-component` (mismo patron DEV-3728) los resuelve por i18n (`loadDomain(['menu_component'])` + `translate('button_label_...')`) -> hallazgo. Corolario: las keys nuevas se corroboran en iaas-translations (regla 38).
+- **COMPARACIONES/EJEMPLOS del mismo tipo (VERIFICADO con el TL 21/09):** al justificar un hallazgo citando "otro servicio ya lo hace asi", usar SIEMPRE un par del MISMO TIPO: menu-component vs menu-component, MFE de pantalla vs MFE de pantalla, BAAS vs BAAS, batch vs batch. NO comparar un menu-component contra un MFE de ABM (son distinto tipo) -> la comparacion no es valida. Verificar el ejemplo por `bb_get` antes de citarlo (no asumir que el otro repo lo hace bien).
 - **Cache-busting de assets estaticos (`hash_version`) - VERIFICADO 17/09:** el campo `hash_version` en `config/settings.default.php` / `config/SettingsDefault.php` es el cache-busting de los JS/CSS estaticos del MFE (`public/static/`). Se REGENERA (cambia su valor) cada vez que se tocan esos assets, para que el CDN/navegador no sirva la version cacheada vieja. Contexto: los assets se estan MIGRANDO de un proyecto CDN aparte a `public/static/` del propio MFE (servidos por S3/CDN por repo via el pipeline); el mecanismo (githook pre-commit + `bin/update-hash-version.php`) se vio en DEV-4670 (mfe-cost-centers). En un review: un cambio SOLO del valor de `hash_version` (+1/-1) que acompaña cambios en `public/static/` es **RUIDO ESPERADO, NO es hallazgo**. Si el PR toca assets estaticos (`public/static/`) pero NO actualiza el `hash_version` -> **SUGERENCIA** (el CDN podria servir el asset viejo). El githook regenera el hash con `random_bytes`; si se depende de el, cada dev debe tenerlo instalado (deuda: mejor generarlo en el pipeline).
 
 ### E. Cross-file consistency (cuando el PR toca varias capas)
@@ -143,11 +147,30 @@ Cada hallazgo cita: `archivo:linea` (del diff) + regla que aplica + por que + co
 ---
 
 ## Deteccion de necesidad de scripts SQL (cruzar diff -> deploy)
-Si el diff muestra CUALQUIERA de estos, se NECESITAN scripts SQL (verificar que esten en el PR o referenciados):
-- Nueva columna en el Model / nuevo campo en Entity o VwModel.
+Si el diff muestra CUALQUIERA de estos, PUEDE necesitarse un script SQL (aplicar la regla de abajo para decidir si su ausencia es hallazgo):
+- Nueva columna en el Model / nuevo campo en Entity o VwModel (ALTER sobre tabla existente).
 - Nuevos security commands en CommandConstant (INSERT en objects).
 - Referencia a SP/funcion nuevos; cambios en views; nueva tabla.
-Si faltan -> BLOQUEANTE. (Coherente con la regla DevOps de config-TC: CREATE TABLE nueva lleva DevOps de scripts; ALTER/INSERT/CREATE OR REPLACE lo lleva el dev.)
+
+### Regla de scripts en pases develop->stage / stage->master (VERIFICADO con el TL 21/09) - IMPORTANTE
+> Corrige el criterio previo de "cambio de BD sin script = BLOQUEANTE". En los PRs de PASE
+> (`develop->stage` y `stage->master`) NO todo cambio de BD lleva `.sql`:
+
+- **CREATE TABLE nuevo (con o sin precarga INSERT):** NO requiere `.sql` adjunto ni figurar en el DDP.
+  La creacion de tablas nuevas y sus precargas las lleva el **TL/DevOps** por su flujo (igual que en la TC).
+  -> Un PR/ticket cuyo unico cambio de BD sea CREATE TABLE (+ precarga) y el DDP diga "sin scripts" es
+  **CORRECTO, NO es hallazgo**. NO marcar BLOQUEANTE por "falta el script de la tabla".
+- **ALTER TABLE (agregar columna/FK/indice sobre tabla existente):** SI requiere su `.sql` **idempotente**
+  en el ticket y listado en el DDP. Su ausencia -> **BLOQUEANTE**.
+- **INSERT/UPDATE de precarga o de comandos (`objects`) sobre tablas existentes / SP-fn `CREATE OR REPLACE`:**
+  los lleva el dev en su flujo; van con `.sql` idempotente si se ejecutan en el pase, pero NO llevan ticket DevOps.
+- **Todo `.sql` adjunto (de cualquier tipo) debe ser idempotente** (`IF NOT EXISTS` / `DO $$` / `CREATE OR REPLACE`
+  / guardas de columna/indice). Un `.sql` no idempotente -> hallazgo.
+
+**Resumen para el review:** solo es BLOQUEANTE la falta de `.sql` cuando hay un **ALTER** (o cambio sobre objeto
+existente que se ejecuta en el pase) sin script. CREATE TABLE nuevo + precarga = lo coordina el TL/DevOps, sin `.sql`
+en el ticket, y el DDP puede decir "sin scripts" legitimamente. (Coherente con config-TC: CREATE TABLE nueva -> DevOps
+de scripts; ALTER/INSERT/CREATE OR REPLACE -> lo lleva el dev.)
 
 ---
 
@@ -189,7 +212,8 @@ Si faltan -> BLOQUEANTE. (Coherente con la regla DevOps de config-TC: CREATE TAB
 > solo el `.json` es un FALSO POSITIVO** (caso DEV-4569: las 3 keys nuevas no estaban en el json pero SI estaban
 > cargadas en iaas-translations).
 
-- **De donde sale el domain (`code`):** de la seccion "Tiene traducciones? / Cuales? (Nombre del Dominio)" del **DDP** del ticket. Ahi figura `code: <domain>` y `name`. Ese `code` es el que se consulta (coincide con `domain_code` del `.json`).
+- **OBLIGATORIO (regla dura, VERIFICADO con el TL 21/09):** SIEMPRE que el diff use o agregue una key de traduccion (`translation->loadDomain([...])` + `->dominio('...')`, `gl_translation_class.getKey(...)` en JS, o labels en Actions/Components/Twig), el review DEBE corroborar cada key contra iaas-translations por HTTP ANTES de emitir veredicto. NO se puede cerrar un review con "traducciones no verificadas" cuando el diff toca keys: si el host es alcanzable, se consultan; solo si el host NO responde se documenta la degradacion. El resultado (key cargada / faltante, entorno consultado) SIEMPRE va en el informe. Aplica aunque el DDP diga "traducciones: NO" (puede reutilizar keys existentes -> igual se corroboran; o puede estar mal declarado).
+- **De donde sale el domain (`code`):** de la seccion "Tiene traducciones? / Cuales? (Nombre del Dominio)" del **DDP** del ticket (ahi figura `code: <domain>` y `name`). Si el DDP dice "NO"/no trae code, el domain se deduce del propio codigo (`loadDomain([...])` / `->accounting_concepts(...)` -> domain `accounting_concepts`). Ese `code` es el `domain_code` que se consulta.
 - **Endpoint para verificar UNA key:** `GET http://iaas-translations.<env>.devactiva.io/domains/<domain_code>/keys/<key>`.
   - Respuesta OK (key cargada): `success: true`, `code: 200`, `result` con `code`, `domain_code`, `default_text`, `auditdt`.
   - Si la key NO existe -> el servicio responde error / no `success` -> ahi SI aplica el hallazgo (BLOQUEANTE si el Action la invoca y el usuario veria el code crudo).
@@ -264,4 +288,5 @@ Resumen: <2-3 lineas de que hace el PR>
 - **Comentario en Jira (cierre/coordinacion):** maximo **300 caracteres**.
 - Inline por archivo:linea: `<severidad>: <descripcion en espanol>. <sugerencia de correccion>.`
 - Encoding sin unicode (usar `->`, no flechas ni emojis que rompan). Firmar el review si se define una convencion.
+- **Comentarios AUTOCONTENIDOS (VERIFICADO con el TL 21/09):** cada comentario del PR debe leerse como el hallazgo correcto y definitivo. Al EDITAR/corregir un comentario propio, dejar solo el contenido corregido; NO agregar meta-notas del tipo "correccion de mi comentario previo", "antes dije X", "aclaracion", etc. El comentario editado debe verse como si siempre hubiera estado bien. (El TL no quiere ruido de auto-correcciones en el PR.)
 - **Publicar/aprobar/pedir cambios solo tras OK explicito del TL** (gate humano del skill review-pr). Verificar si el MCP Bitbucket de fordar aprueba bien; si falla, usar fallback curl con las credenciales del propio MCP.
